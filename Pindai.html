@@ -291,7 +291,7 @@ nav button.nav-sembunyi{display:flex}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#38e1ff"/></linearGradient><linearGradient id="gAmber" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fbbf24"/></linearGradient><filter id="fGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
-<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>Penilai Lembar Jawaban</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v169</span></div></header>
+<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>Penilai Lembar Jawaban</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v171</span></div></header>
 <div id="menuTema" class="menu-tema" role="menu" hidden><button type="button" role="menuitemradio" data-tema="neon" data-neon="cyan">✨ Neon Biru</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="ungu">✨ Neon Ungu</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="hijau">✨ Neon Hijau</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="merah">✨ Neon Merah</button><button type="button" role="menuitemradio" data-tema="light">☀ Terang</button><button type="button" role="menuitemradio" data-tema="dark">🌙 Gelap</button></div>
 <div id="panduan" class="pd" role="dialog" aria-modal="true" aria-labelledby="pdJudul" hidden>
 <div class="pd-top"><button id="pdKembali" type="button">← Kembali</button><b id="pdJudul">Panduan Penilai</b></div>
@@ -470,6 +470,7 @@ nav button.nav-sembunyi{display:flex}
   <div class="row" style="margin-top:8px"><button type="button" id="pfMinus">−</button><button type="button" id="pfPlus">+</button><button type="button" id="pfReset">Ukuran pas</button></div>
   <p class="hint">Cubit layar untuk memperbesar, atau pakai tombol + dan −. Foto baru masuk daftar setelah Pakai.</p>
 </div></div>
+<div id="berkasSiap" style="position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#fff;border-top:2px solid #0f766e;box-shadow:0 -4px 16px rgba(0,0,0,.2);padding:14px 16px;display:block" hidden><div style="font-weight:700">📄 File siap</div><div id="bsNama" style="font-size:13px;color:#555;margin:2px 0 10px;word-break:break-all"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="primary" id="bsBagikan" type="button">📤 Bagikan / Simpan ke Drive</button><button id="bsUnduh" type="button">⬇ Unduh</button><button id="bsTutup" type="button">Tutup</button></div></div>
 <div id="sheet" class="sheet-bg" hidden><div class="sheet-card"><div class="sheet-top"><span class="sheet-grip"></span><button id="sheetTutup" type="button">Tutup ✕</button></div><div id="sheetBody"></div></div></div>
 <div id="latihanBox" class="card" hidden>
   <div id="latihanPilih">
@@ -584,7 +585,7 @@ nav button.nav-sembunyi{display:flex}
     <p class="hint" id="rkInfo"></p>
   </div>
   <div class="card" style="overflow-x:auto"><div id="rkTabel"></div></div>
-  <div class="row" style="margin-top:10px"><button class="primary" id="rkExcel">⬇ Excel (.xlsx)</button><button id="rkPdf">⬇ PDF</button></div>
+  <div class="row" style="margin-top:10px"><button class="primary" id="rkExcel">📤 Excel (.xlsx)</button><button id="rkPdf">📤 PDF</button></div>
   <p class="hint">Merah: di bawah KKM. Hijau: di batas pengayaan ke atas. Ketuk nilai asli untuk mengubah. Nilai yang diubah diberi garis putus-putus; tekan ↺ untuk mengembalikan.</p>
 </section>
 <section id="tab-analisis" class="tab">
@@ -809,8 +810,8 @@ nav button.nav-sembunyi{display:flex}
       <button id="btnRestore">♻ Pulihkan dari cadangan</button>
       <button id="btnGabung">🔗 Gabung dengan cadangan lain</button>
     </div>
-    <input type="file" id="fileRestore" accept=".json,application/json" hidden>
-    <input type="file" id="fileGabung" accept=".json,application/json" hidden>
+    <input type="file" id="fileRestore" accept=".json,.txt,application/json,text/plain" hidden>
+    <input type="file" id="fileGabung" accept=".json,.txt,application/json,text/plain" hidden>
     <p class="hint">Gabung menambahkan hasil dan kelas dari cadangan lain tanpa menghapus data yang ada. Berguna jika dua HP dipakai untuk menilai.</p>
     <p class="hint">Pulihkan akan mengganti data yang ada di HP ini.</p>
   </div>
@@ -3433,18 +3434,43 @@ async function kirimBerkas(blob,fn,mime){
     /* Satu kali coba saja: Chrome hanya mengizinkan berbagi file bila klik masih berlaku.
        Tipe text/plain dipakai karena Chrome Android lebih sering menerimanya; nama tetap .json */
     try{
-      var file=new File([blob],fn,{type:mime});
-      await navigator.share({files:[file],title:fn});
+      /* Pilih bentuk file yang diizinkan peramban lebih dulu (canShare tidak memakai klik), lalu berbagi satu kali. */
+      var kandidat=[{n:fn,t:mime}];
+      if(/\.json$/i.test(fn))kandidat=[{n:fn,t:'application/json'},{n:fn,t:'text/plain'},{n:fn+'.txt',t:'text/plain'}];
+      var file=null;
+      for(var ki=0;ki<kandidat.length&&!file;ki++){
+        var f=new File([blob],kandidat[ki].n,{type:kandidat[ki].t});
+        if(!navigator.canShare||navigator.canShare({files:[f]}))file=f;
+      }
+      if(!file)throw new Error('tipe file ini tidak diizinkan untuk dibagikan');
+      await navigator.share({files:[file],title:file.name});
       return;
     }catch(e){
       if(e&&e.name==='AbortError')return;
-      gagal=(e&&e.name?e.name:'error');
+      if(e&&e.name==='NotAllowedError'&&file){tampilBerkasSiap(blob,file,fn);return}
+      gagal=(e&&e.name&&e.name!=='Error'?e.name:(e&&e.message?e.message:'error'));
     }
   }
-  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove();
-  setTimeout(function(){URL.revokeObjectURL(a.href)},60000);
+  unduhLangsung(blob,fn);
   toast(gagal?'File disimpan ke Unduhan. Berbagi tidak berhasil ('+gagal+').':'File disimpan ke Unduhan.');
 }
+function unduhLangsung(blob,fn){
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},60000);
+}
+var berkasSiap=null;
+function tampilBerkasSiap(blob,file,fn){
+  berkasSiap={blob:blob,file:file,fn:fn};
+  $('#bsNama').textContent=fn;
+  $('#berkasSiap').hidden=false;
+}
+$('#bsBagikan').addEventListener('click',async function(){
+  var b=berkasSiap;if(!b)return;
+  try{await navigator.share({files:[b.file],title:b.file.name});$('#berkasSiap').hidden=true;berkasSiap=null}
+  catch(e){if(e&&e.name==='AbortError')return;toast('Berbagi tidak berhasil. Pakai tombol Unduh.')}
+});
+$('#bsUnduh').addEventListener('click',function(){if(berkasSiap)unduhLangsung(berkasSiap.blob,berkasSiap.fn);toast('File disimpan ke Unduhan.')});
+$('#bsTutup').addEventListener('click',function(){$('#berkasSiap').hidden=true;berkasSiap=null});
 function pdfTeksBuat(blok,opsi){
   opsi=opsi||{};var dua=opsi.kolom===2;
   var J=window.jspdf&&window.jspdf.jsPDF;
@@ -3634,13 +3660,7 @@ async function pdfDanBagikan(inner,fn){
   var html='<div class="pdf-tmp" style="width:680px;padding:16px;background:#fff;color:#000">'+inner+'</div>';
   try{
     var blob=await html2pdf().set({margin:10,filename:fn,image:{type:'jpeg',quality:0.95},html2canvas:{scale:2,backgroundColor:'#ffffff',scrollX:0,scrollY:0,x:0,y:0},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}}).from(html,'string').outputPdf('blob');
-    var file=new File([blob],fn,{type:'application/pdf'});
-    if(navigator.canShare&&navigator.canShare({files:[file]})){
-      try{await navigator.share({files:[file],title:fn});return}
-      catch(e){if(e&&e.name==='AbortError')return}
-    }
-    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove();
-    setTimeout(function(){URL.revokeObjectURL(a.href)},60000);
+    await kirimBerkas(blob,fn,'application/pdf');
   }catch(e){alert('Gagal membuat PDF: '+(e&&e.message?e.message:e))}
 }
 function tombolLatihan(o){
@@ -3677,14 +3697,7 @@ async function pdfSemua(mode){
       }
     }
     var blob=doc.output('blob');
-    var file=new File([blob],fn,{type:'application/pdf'});
-    if(navigator.canShare&&navigator.canShare({files:[file]})){
-      try{await navigator.share({files:[file],title:fn});return}
-      catch(e){if(e&&e.name==='AbortError')return}
-    }
-    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove();
-    setTimeout(function(){URL.revokeObjectURL(a.href)},60000);
-    toast('PDF siap: '+list.length+' siswa');
+    await kirimBerkas(blob,fn,'application/pdf');
   }catch(e){alert('Gagal membuat PDF: '+(e&&e.message?e.message:e))}
 }
 $('#btnPdfSemuaGuru').addEventListener('click',function(){pdfSemua('guru')});
@@ -3764,14 +3777,7 @@ async function bagikanPdf(o,mode){
   var fn='Hasil_'+String(o.nama||'siswa').replace(/[^\w]+/g,'_')+(mode==='guru'?'_guru':'_orangtua')+'.pdf';
   try{
     var blob=await html2pdf().set({margin:10,filename:fn,image:{type:'jpeg',quality:0.95},html2canvas:{scale:2,backgroundColor:'#ffffff',scrollX:0,scrollY:0,x:0,y:0},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}}).from('<div class="pdf-tmp" style="width:680px;padding:16px;background:#fff;color:#000">'+wrap.innerHTML+'</div>','string').outputPdf('blob');
-    var file=new File([blob],fn,{type:'application/pdf'});
-    if(navigator.canShare&&navigator.canShare({files:[file]})){
-      try{await navigator.share({files:[file],title:fn});return}
-      catch(e){if(e&&e.name==='AbortError')return}
-    }
-    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove();
-    setTimeout(function(){URL.revokeObjectURL(a.href)},60000);
-    toast('PDF diunduh. Bagikan dari folder Unduhan.');
+    await kirimBerkas(blob,fn,'application/pdf');
   }catch(e){alert('Gagal membuat PDF: '+(e&&e.message?e.message:e))}
   finally{wrap.remove()}
 }
