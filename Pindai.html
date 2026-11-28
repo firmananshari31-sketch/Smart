@@ -291,7 +291,7 @@ nav button.nav-sembunyi{display:flex}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#38e1ff"/></linearGradient><linearGradient id="gAmber" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fbbf24"/></linearGradient><filter id="fGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
-<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>Penilai Lembar Jawaban</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v172</span></div></header>
+<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>Penilai Lembar Jawaban</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v167</span></div></header>
 <div id="menuTema" class="menu-tema" role="menu" hidden><button type="button" role="menuitemradio" data-tema="neon" data-neon="cyan">✨ Neon Biru</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="ungu">✨ Neon Ungu</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="hijau">✨ Neon Hijau</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="merah">✨ Neon Merah</button><button type="button" role="menuitemradio" data-tema="light">☀ Terang</button><button type="button" role="menuitemradio" data-tema="dark">🌙 Gelap</button></div>
 <div id="panduan" class="pd" role="dialog" aria-modal="true" aria-labelledby="pdJudul" hidden>
 <div class="pd-top"><button id="pdKembali" type="button">← Kembali</button><b id="pdJudul">Panduan Penilai</b></div>
@@ -372,7 +372,6 @@ nav button.nav-sembunyi{display:flex}
 </details>
 <details><summary>Pertanyaan yang sering muncul</summary>
 <p><b>Nilai tidak muncul atau proses gagal.</b> Periksa API key di menu Atur, lalu periksa koneksi internet. Jika masih gagal, periksa kuota akun Anthropic.</p>
-<p><b>Cara menyimpan file ke Google Drive.</b> Setelah mengekspor PDF, Word, Excel, atau ZIP, menu Bagikan HP terbuka. Pilih Drive (Simpan ke Drive), lalu pilih folder. Untuk mencoba, buka menu Atur lalu tekan Coba simpan file contoh ke Drive.</p>
 <p><b>Hasil teks kunci terpotong.</b> Pisahkan kunci menjadi beberapa bagian yang lebih pendek. Aplikasi juga memberi pesan jika teks terlalu panjang.</p>
 <p><b>Nama siswa atau nama materi salah tulis.</b> Buka menu Atur, lalu pilih Kelola nama. Perubahan otomatis mengikuti menu lain.</p>
 <p><b>Foto lembar jawaban kurang jelas.</b> Foto ulang dengan cahaya yang cukup dan kertas lurus. Nilai yang ragu tetap ditandai agar Bapak/Ibu dapat memeriksanya.</p>
@@ -470,7 +469,6 @@ nav button.nav-sembunyi{display:flex}
   <div class="row" style="margin-top:8px"><button type="button" id="pfMinus">−</button><button type="button" id="pfPlus">+</button><button type="button" id="pfReset">Ukuran pas</button></div>
   <p class="hint">Cubit layar untuk memperbesar, atau pakai tombol + dan −. Foto baru masuk daftar setelah Pakai.</p>
 </div></div>
-<div id="berkasSiap" style="position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#fff;border-top:2px solid #0f766e;box-shadow:0 -4px 16px rgba(0,0,0,.2);padding:14px 16px;display:block" hidden><div style="font-weight:700">📄 File siap</div><div id="bsNama" style="font-size:13px;color:#555;margin:2px 0 10px;word-break:break-all"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="primary" id="bsBagikan" type="button">📤 Bagikan / Simpan ke Drive</button><button id="bsUnduh" type="button">⬇ Unduh</button><button id="bsTutup" type="button">Tutup</button></div></div>
 <div id="sheet" class="sheet-bg" hidden><div class="sheet-card"><div class="sheet-top"><span class="sheet-grip"></span><button id="sheetTutup" type="button">Tutup ✕</button></div><div id="sheetBody"></div></div></div>
 <div id="latihanBox" class="card" hidden>
   <div id="latihanPilih">
@@ -585,7 +583,7 @@ nav button.nav-sembunyi{display:flex}
     <p class="hint" id="rkInfo"></p>
   </div>
   <div class="card" style="overflow-x:auto"><div id="rkTabel"></div></div>
-  <div class="row" style="margin-top:10px"><button class="primary" id="rkExcel">📤 Excel (.xlsx)</button><button id="rkPdf">📤 PDF</button></div>
+  <div class="row" style="margin-top:10px"><button class="primary" id="rkExcel">⬇ Excel (.xlsx)</button><button id="rkPdf">⬇ PDF</button></div>
   <p class="hint">Merah: di bawah KKM. Hijau: di batas pengayaan ke atas. Ketuk nilai asli untuk mengubah. Nilai yang diubah diberi garis putus-putus; tekan ↺ untuk mengembalikan.</p>
 </section>
 <section id="tab-analisis" class="tab">
@@ -760,7 +758,6 @@ nav button.nav-sembunyi{display:flex}
   <div class="card" style="margin-bottom:12px"><label for="batasPengayaan">Batas nilai pengayaan (%)</label><input type="number" id="batasPengayaan" min="0" max="100" step="1"><p class="hint">Siswa dengan nilai sama dengan atau di atas angka ini masuk daftar pengayaan. Yang di bawah KKM masuk daftar remedial.</p></div>
   <div class="card" style="margin-bottom:12px"><label for="tema">Tampilan</label><select id="tema"><option value="neon">Futuristik neon</option><option value="">Ikuti pengaturan HP</option><option value="light">Terang</option><option value="dark">Gelap</option></select><label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px"><input type="checkbox" id="kurangiAnimasi" style="width:auto;margin:0">Kurangi animasi dan efek cahaya (lebih ringan untuk HP lama)</label></div>
   <div class="card" style="margin-bottom:12px"><label for="namaGuru">Nama guru (untuk kop cetak dan Excel)</label><input type="text" id="namaGuru" placeholder="Contoh: Ust. Ahmad, S.Pd."></div>
-<div class="card" style="margin-bottom:12px"><b>Simpan ke Google Drive</b><p class="hint small">Semua file hasil ekspor (PDF, Word, Excel, ZIP, rekap, dan cadangan data) membuka menu Bagikan di HP. Pilih <b>Drive</b> (Simpan ke Drive), lalu pilih akun dan folder, misalnya Penilai Lembar. Setelah dipakai beberapa kali, Drive biasanya muncul di baris pertama menu. Folder Drive dipilih lewat HP, bukan oleh aplikasi.</p><div class="row"><button type="button" id="btnTesDrive">Coba simpan file contoh ke Drive</button></div></div>
 <div class="card" style="margin-bottom:12px"><b>Apresiasi di laporan</b><p class="hint small">Kalimat dipilih otomatis dari nilai siswa, lalu ditulis dengan kata tayyibah di depannya.</p><div class="row"><label>Batas 1 (nilai)</label><input type="number" id="apBatas1" min="0" max="100"><label>Batas 2 (nilai)</label><input type="number" id="apBatas2" min="0" max="100"></div><div style="margin-top:8px"><b class="small">Baris 1: nilai mulai dari batas 1</b><div class="row"><input type="text" id="apTay0" placeholder="Tayyibah, mis. Masya Allah"><input type="text" id="apKal0" placeholder="Kalimat apresiasi"></div></div><div style="margin-top:8px"><b class="small">Baris 2: nilai mulai dari batas 2</b><div class="row"><input type="text" id="apTay1" placeholder="Tayyibah, mis. Masya Allah"><input type="text" id="apKal1" placeholder="Kalimat apresiasi"></div></div><div style="margin-top:8px"><b class="small">Baris 3: nilai mulai dari KKM</b><div class="row"><input type="text" id="apTay2" placeholder="Tayyibah, mis. Masya Allah"><input type="text" id="apKal2" placeholder="Kalimat apresiasi"></div></div><div style="margin-top:8px"><b class="small">Baris 4: nilai di bawah KKM</b><div class="row"><input type="text" id="apTay3" placeholder="Tayyibah, mis. Masya Allah"><input type="text" id="apKal3" placeholder="Kalimat apresiasi"></div></div></div>
   <div class="card" style="margin-bottom:12px"><h3>Gabungkan kelompok</h3>
   <p class="hint">Dipakai untuk menyambung hasil yang terpisah karena label kelas, mapel, bab, atau materi berbeda. Pilih asal sampai materi (kosongkan materi untuk semua materi), lalu pilih tujuan. Cadangkan data dulu.</p>
@@ -810,8 +807,8 @@ nav button.nav-sembunyi{display:flex}
       <button id="btnRestore">♻ Pulihkan dari cadangan</button>
       <button id="btnGabung">🔗 Gabung dengan cadangan lain</button>
     </div>
-    <input type="file" id="fileRestore" accept=".json,.txt,application/json,text/plain" hidden>
-    <input type="file" id="fileGabung" accept=".json,.txt,application/json,text/plain" hidden>
+    <input type="file" id="fileRestore" accept=".json,application/json" hidden>
+    <input type="file" id="fileGabung" accept=".json,application/json" hidden>
     <p class="hint">Gabung menambahkan hasil dan kelas dari cadangan lain tanpa menghapus data yang ada. Berguna jika dua HP dipakai untuk menilai.</p>
     <p class="hint">Pulihkan akan mengganti data yang ada di HP ini.</p>
   </div>
@@ -1793,7 +1790,6 @@ $('#ulangSonnet').addEventListener('change',function(){store.set('ulangSonnet',t
   $('#'+id).addEventListener('change',function(){store.set(id,this.value)});
 });
 $('#namaGuru').addEventListener('input',function(){store.set('namaGuru',this.value.trim())});
-$('#btnTesDrive').addEventListener('click',function(){kirimBerkas(new Blob(['Tes simpan ke Google Drive dari Penilai Lembar.\n'],{type:'text/plain'}),'tes-simpan-drive.txt','text/plain')});
 ['#apBatas1','#apBatas2','#apTay0','#apKal0','#apTay1','#apKal1','#apTay2','#apKal2','#apTay3','#apKal3'].forEach(function(s){$(s).addEventListener('input',apresiasiSimpan)});
 $('#kkm').addEventListener('change',function(){store.set('kkm',Math.max(0,Math.min(100,+this.value||70)));renderHasil()});
 $('#roster').addEventListener('input',function(){
@@ -3115,22 +3111,6 @@ function usulanHTML(x,attr){
   return '';
 }
 var ulangSoal=null;
-$('#tab-hasil').addEventListener('change',function(e){
-  var t=e.target;if(!t.classList||!t.classList.contains('tr-ed'))return;
-  var it=t.closest('.item'),cd=t.closest('.sis');if(!it||!cd)return;
-  var o=hasil[+cd.dataset.i],x=o&&o.jawaban[+it.dataset.j];if(!x||x.usulan)return;
-  store.set('hasil',hasil);
-  if(!it.querySelector('.tulis-ulang')){var tmp=document.createElement('div');tmp.innerHTML=usulanHTML(x,'');while(tmp.firstChild)it.insertBefore(tmp.firstChild,it.querySelector('.jdk'))}
-});
-$('#tab-rm').addEventListener('change',function(e){
-  var t=e.target;if(!t.matches||!t.matches('textarea[data-rm-tr]'))return;
-  var kot=t.closest('.rm-rincian'),hid=kot&&kot.querySelector('[data-hid]');if(!hid)return;
-  var all=hasilRPAmbil(),hh=all.filter(function(z){return String(z.id)===hid.getAttribute('data-hid')})[0];
-  var xx=hh&&hh.jawaban[+t.getAttribute('data-rm-tr')];if(!xx)return;
-  if(xx.transkripsi!==t.value){xx.transkripsi=t.value;xx.diubahGuru=true;store.set('hasilRP',all)}
-  var rj=t.closest('.rm-j');
-  if(rj&&!rj.querySelector('.tulis-ulang')&&!xx.usulan){var tmp2=document.createElement('div');tmp2.innerHTML=usulanHTML(xx,'data-hid="'+hid.getAttribute('data-hid')+'" data-i="'+t.getAttribute('data-rm-tr')+'"');while(tmp2.firstChild)rj.appendChild(tmp2.firstChild)}
-});
 $('#tab-hasil').addEventListener('click',async function(e){
   var bu=e.target.closest('.tulis-ulang,.usul-terima,.usul-tolak');
   if(bu){
@@ -3434,45 +3414,18 @@ async function kirimBerkas(blob,fn,mime){
     /* Satu kali coba saja: Chrome hanya mengizinkan berbagi file bila klik masih berlaku.
        Tipe text/plain dipakai karena Chrome Android lebih sering menerimanya; nama tetap .json */
     try{
-      /* Pilih bentuk file yang diizinkan peramban lebih dulu (canShare tidak memakai klik), lalu berbagi satu kali. */
-      var kandidat=[{n:fn,t:mime}];
-      if(/\.json$/i.test(fn))kandidat=[{n:fn,t:'application/json'},{n:fn,t:'text/plain'},{n:fn+'.txt',t:'text/plain'}];
-      else if(!/\.pdf$/i.test(fn))kandidat.push({n:fn,t:'application/octet-stream'});
-      var file=null;
-      for(var ki=0;ki<kandidat.length&&!file;ki++){
-        var f=new File([blob],kandidat[ki].n,{type:kandidat[ki].t});
-        if(!navigator.canShare||navigator.canShare({files:[f]}))file=f;
-      }
-      /* Bila semua bentuk ditolak canShare, tetap coba bentuk terakhir; peramban yang memutuskan. */
-      if(!file){var kk=kandidat[kandidat.length-1];file=new File([blob],kk.n,{type:kk.t})}
-      await navigator.share({files:[file],title:file.name});
+      var file=new File([blob],fn,{type:mime});
+      await navigator.share({files:[file],title:fn});
       return;
     }catch(e){
       if(e&&e.name==='AbortError')return;
-      if(e&&e.name==='NotAllowedError'&&file){tampilBerkasSiap(blob,file,fn);return}
-      gagal=(e&&e.name&&e.name!=='Error'?e.name:(e&&e.message?e.message:'error'));
+      gagal=(e&&e.name?e.name:'error');
     }
-  }
-  unduhLangsung(blob,fn);
-  toast(gagal?'File disimpan ke Unduhan. Berbagi tidak berhasil ('+gagal+').':'File disimpan ke Unduhan.');
-}
-function unduhLangsung(blob,fn){
+  }else{gagal='browser tidak mendukung berbagi (buka lewat https)'}
   var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove();
   setTimeout(function(){URL.revokeObjectURL(a.href)},60000);
+  toast('File disimpan ke Unduhan. Berbagi tidak berhasil ('+gagal+').');
 }
-var berkasSiap=null;
-function tampilBerkasSiap(blob,file,fn){
-  berkasSiap={blob:blob,file:file,fn:fn};
-  $('#bsNama').textContent=fn;
-  $('#berkasSiap').hidden=false;
-}
-$('#bsBagikan').addEventListener('click',async function(){
-  var b=berkasSiap;if(!b)return;
-  try{await navigator.share({files:[b.file],title:b.file.name});$('#berkasSiap').hidden=true;berkasSiap=null}
-  catch(e){if(e&&e.name==='AbortError')return;toast('Berbagi tidak berhasil. Pakai tombol Unduh.')}
-});
-$('#bsUnduh').addEventListener('click',function(){if(berkasSiap)unduhLangsung(berkasSiap.blob,berkasSiap.fn);toast('File disimpan ke Unduhan.')});
-$('#bsTutup').addEventListener('click',function(){$('#berkasSiap').hidden=true;berkasSiap=null});
 function pdfTeksBuat(blok,opsi){
   opsi=opsi||{};var dua=opsi.kolom===2;
   var J=window.jspdf&&window.jspdf.jsPDF;
@@ -3662,7 +3615,13 @@ async function pdfDanBagikan(inner,fn){
   var html='<div class="pdf-tmp" style="width:680px;padding:16px;background:#fff;color:#000">'+inner+'</div>';
   try{
     var blob=await html2pdf().set({margin:10,filename:fn,image:{type:'jpeg',quality:0.95},html2canvas:{scale:2,backgroundColor:'#ffffff',scrollX:0,scrollY:0,x:0,y:0},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}}).from(html,'string').outputPdf('blob');
-    await kirimBerkas(blob,fn,'application/pdf');
+    var file=new File([blob],fn,{type:'application/pdf'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      try{await navigator.share({files:[file],title:fn});return}
+      catch(e){if(e&&e.name==='AbortError')return}
+    }
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},60000);
   }catch(e){alert('Gagal membuat PDF: '+(e&&e.message?e.message:e))}
 }
 function tombolLatihan(o){
@@ -3699,7 +3658,14 @@ async function pdfSemua(mode){
       }
     }
     var blob=doc.output('blob');
-    await kirimBerkas(blob,fn,'application/pdf');
+    var file=new File([blob],fn,{type:'application/pdf'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      try{await navigator.share({files:[file],title:fn});return}
+      catch(e){if(e&&e.name==='AbortError')return}
+    }
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},60000);
+    toast('PDF siap: '+list.length+' siswa');
   }catch(e){alert('Gagal membuat PDF: '+(e&&e.message?e.message:e))}
 }
 $('#btnPdfSemuaGuru').addEventListener('click',function(){pdfSemua('guru')});
@@ -3779,7 +3745,14 @@ async function bagikanPdf(o,mode){
   var fn='Hasil_'+String(o.nama||'siswa').replace(/[^\w]+/g,'_')+(mode==='guru'?'_guru':'_orangtua')+'.pdf';
   try{
     var blob=await html2pdf().set({margin:10,filename:fn,image:{type:'jpeg',quality:0.95},html2canvas:{scale:2,backgroundColor:'#ffffff',scrollX:0,scrollY:0,x:0,y:0},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}}).from('<div class="pdf-tmp" style="width:680px;padding:16px;background:#fff;color:#000">'+wrap.innerHTML+'</div>','string').outputPdf('blob');
-    await kirimBerkas(blob,fn,'application/pdf');
+    var file=new File([blob],fn,{type:'application/pdf'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      try{await navigator.share({files:[file],title:fn});return}
+      catch(e){if(e&&e.name==='AbortError')return}
+    }
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},60000);
+    toast('PDF diunduh. Bagikan dari folder Unduhan.');
   }catch(e){alert('Gagal membuat PDF: '+(e&&e.message?e.message:e))}
   finally{wrap.remove()}
 }
@@ -3974,9 +3947,9 @@ function buildRows(list){
   return {rekap:rekap,detail:detail,ringkasan:ringkasan,analisis:analisis};
 }
 function unduhFile(blob,nama){
-  var ext=(String(nama).split('.').pop()||'').toLowerCase();
-  var mime={xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',csv:'text/csv',json:'text/plain'}[ext]||blob.type||'application/octet-stream';
-  return kirimBerkas(blob,nama,mime);
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nama;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
 }
 function csvCell(v){v=String(v==null?'':v);if(/^[=+\-@]/.test(v)&&isNaN(Number(v)))v="'"+v;return /[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
 $('#btnCsv').addEventListener('click',function(){
