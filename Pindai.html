@@ -291,7 +291,7 @@ nav button.nav-sembunyi{display:flex}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#38e1ff"/></linearGradient><linearGradient id="gAmber" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fbbf24"/></linearGradient><filter id="fGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
-<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>Penilai Lembar Jawaban</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v170</span></div></header>
+<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>Penilai Lembar Jawaban</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v171</span></div></header>
 <div id="menuTema" class="menu-tema" role="menu" hidden><button type="button" role="menuitemradio" data-tema="neon" data-neon="cyan">✨ Neon Biru</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="ungu">✨ Neon Ungu</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="hijau">✨ Neon Hijau</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="merah">✨ Neon Merah</button><button type="button" role="menuitemradio" data-tema="light">☀ Terang</button><button type="button" role="menuitemradio" data-tema="dark">🌙 Gelap</button></div>
 <div id="panduan" class="pd" role="dialog" aria-modal="true" aria-labelledby="pdJudul" hidden>
 <div class="pd-top"><button id="pdKembali" type="button">← Kembali</button><b id="pdJudul">Panduan Penilai</b></div>
@@ -1310,7 +1310,7 @@ function renderRekap(){
     var rata=ada.length?Math.round(ada.reduce(function(a,b){return a+b},0)/ada.length*10)/10:null;
     return {nama:nama,cel:cel,rata:rata};
   });
-  var t='<table class="rk-tabel"><thead><tr><th>Nama</th>'+kolom.map(function(lb){return '<th>'+esc(rkKolomLabel(lb))+'</th>'}).join('')+'<th>Rata-rata</th></tr></thead><tbody>';
+  var t='<table class="rk-tabel"><thead><tr><th>Nama</th>'+kolom.map(function(lb){return '<th><label style="display:block;font-weight:normal"><input type="checkbox" class="rkCentang" data-lb="'+esc(lb)+'"'+(rkKolomOff[lb]?'':' checked')+'> '+esc(rkKolomLabel(lb))+'</label></th>'}).join('')+'<th>Rata-rata</th></tr></thead><tbody>';
   baris.forEach(function(br){
     t+='<tr><td>'+esc(br.nama)+'</td>';
     br.cel.forEach(function(c,i){
@@ -1338,12 +1338,35 @@ function renderRekap(){
   t+='</tbody></table>';
   $('#rkTabel').innerHTML=t;
   $('#rkInfo').textContent=kelas+' · KKM '+kkm+' · '+siswa.length+' siswa'+(cari?' (hasil pencarian)':'')+(jenis==='remedial'?' · nilai remedial hanya tampil jika sudah dipindai':'');
-  rkData={kelas:kelas,jenis:jenis,head:head,rows:baris.map(function(br){
+  rkData={kelas:kelas,jenis:jenis,kolom:kolom,baris:baris,jenisLabel:{asli:'Nilai asli',remedial:'Nilai remedial',akhir:'Nilai akhir'}[jenis],head:head,rows:baris.map(function(br){
     return [br.nama].concat(br.cel.map(function(c){return c.v===null||c.v===undefined?'':c.v})).concat([br.rata===null?'':br.rata]);
   }),sum:[''].concat(sumRata.map(function(v){return v===null?'':v})).concat(['']),tuntas:[''].concat(sumTuntas.map(function(v){return v})).concat([''])};
 }
+var rkKolomOff={};
+$('#rkTabel').addEventListener('change',function(e){
+  var t=e.target;if(!t.classList||!t.classList.contains('rkCentang'))return;
+  if(t.checked)delete rkKolomOff[t.getAttribute('data-lb')];else rkKolomOff[t.getAttribute('data-lb')]=1;
+  renderRekap();
+});
+/* Daftar hasil untuk ekspor: satu baris per siswa per label yang dicentang */
+function rkDaftarEkspor(){
+  if(!rkData){alert('Belum ada data untuk diekspor.');return null}
+  var kolomDipilih=rkData.kolom.filter(function(lb){return !rkKolomOff[lb]});
+  if(!kolomDipilih.length){alert('Centang minimal satu label.');return null}
+  var kkm=KKM(),batas=batasPengayaan(),rows=[];
+  rkData.baris.forEach(function(br){
+    kolomDipilih.forEach(function(lb){
+      var c=br.cel[rkData.kolom.indexOf(lb)];
+      if(!c||c.v===null||c.v===undefined)return;
+      var p=pisahLabel(lb);
+      rows.push([br.nama,p.kelas,p.mapel,p.bab,rkData.jenisLabel,c.v,c.v<kkm?'Belum tuntas':(c.v>=batas?'Pengayaan':'Tuntas')]);
+    });
+  });
+  if(!rows.length){alert('Tidak ada nilai pada label yang dicentang.');return null}
+  return {head:['Nama','Kelas','Mapel','Bab','Jenis nilai','Nilai','Keterangan'],rows:rows};
+}
 function rkSimpan(){store.set('hasil',hasil)}
-$('#rkKelas').addEventListener('change',function(){rkIsiFilter();renderRekap();dorongRekap()});
+$('#rkKelas').addEventListener('change',function(){rkKolomOff={};rkIsiFilter();renderRekap();dorongRekap()});
 $('#rkMapel').addEventListener('change',function(){$('#rkBab').value='Semua';rkIsiFilter();renderRekap();dorongRekap()});
 $('#rkBab').addEventListener('change',function(){renderRekap();dorongRekap()});
 $('#rkMateri').addEventListener('change',function(){renderRekap();dorongRekap()});
@@ -1499,17 +1522,18 @@ function buatXlsx(baris){
   return z.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
 }
 $('#rkExcel').addEventListener('click',async function(){
-  if(!rkData){alert('Belum ada data untuk diekspor.');return}
+  var ek=rkDaftarEkspor();if(!ek)return;
   if(!window.JSZip){alert('Pembuat Excel belum termuat. Periksa koneksi internet.');return}
   try{
-    var blob=await buatXlsx([rkData.head].concat(rkData.rows,[rkData.sum,rkData.tuntas]));
+    var blob=await buatXlsx([ek.head].concat(ek.rows));
     unduhFile(blob,rkNamaFile('xlsx'));
   }catch(err){alert('Gagal membuat Excel: '+(err&&err.message?err.message:err))}
 });
 $('#rkPdf').addEventListener('click',function(){
-  if(!rkData){alert('Belum ada data untuk diekspor.');return}
-  var jenisLabel={asli:'asli',remedial:'remedial',akhir:'akhir'}[rkData.jenis];
-  pdfTabelBagikan({kelas:rkData.kelas,jenisLabel:jenisLabel,kkm:KKM(),batas:batasPengayaan(),tanggal:tglIndo(new Date().toISOString()),head:rkData.head,rows:rkData.rows,sum:rkData.sum,tuntas:rkData.tuntas},rkNamaFile('pdf'));
+  var ek=rkDaftarEkspor();if(!ek)return;
+  var blok=[{k:'kop'},{k:'judul',s:'Daftar Nilai '+rkData.kelas},{k:'isi',s:'Jenis nilai: '+rkData.jenisLabel+' · KKM '+KKM()+' · dicetak '+tglIndo(new Date().toISOString())},{k:'',s:''}];
+  ek.rows.forEach(function(r){blok.push({k:'isi',s:r[0]+' · '+r[2]+' · '+r[3]+' · nilai '+r[5]+' ('+r[6]+')'})});
+  pdfTeksBagikan(blok,rkNamaFile('pdf'));
 });
 
 /* ---------- Pengaturan ---------- */
