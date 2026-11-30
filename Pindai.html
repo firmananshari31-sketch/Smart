@@ -291,7 +291,7 @@ nav button.nav-sembunyi{display:flex}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#38e1ff"/></linearGradient><linearGradient id="gAmber" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fbbf24"/></linearGradient><filter id="fGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
-<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>Penilai Lembar Jawaban</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v168</span></div></header>
+<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>Penilai Lembar Jawaban</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v169</span></div></header>
 <div id="menuTema" class="menu-tema" role="menu" hidden><button type="button" role="menuitemradio" data-tema="neon" data-neon="cyan">✨ Neon Biru</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="ungu">✨ Neon Ungu</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="hijau">✨ Neon Hijau</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="merah">✨ Neon Merah</button><button type="button" role="menuitemradio" data-tema="light">☀ Terang</button><button type="button" role="menuitemradio" data-tema="dark">🌙 Gelap</button></div>
 <div id="panduan" class="pd" role="dialog" aria-modal="true" aria-labelledby="pdJudul" hidden>
 <div class="pd-top"><button id="pdKembali" type="button">← Kembali</button><b id="pdJudul">Panduan Penilai</b></div>
@@ -395,7 +395,8 @@ nav button.nav-sembunyi{display:flex}
   <button data-no="6" data-tab="rapor"><span class="ic">📄</span><span class="nm">Rapor</span></button>
   <button data-no="7" data-tab="rm"><span class="ic">🎯</span><span class="nm">Remedial</span></button>
   <button data-no="8" data-tab="soal"><span class="ic">📚</span><span class="nm">Soal</span></button>
-  <button data-no="9" data-tab="set"><span class="ic">⚙</span><span class="nm">Atur</span></button>
+  <button data-no="9" data-tab="label"><span class="ic">🏷</span><span class="nm">Label</span></button>
+  <button data-no="10" data-tab="set"><span class="ic">⚙</span><span class="nm">Atur</span></button>
   <span id="halDot" class="hal-dot"></span>
 </nav>
 <main>
@@ -706,6 +707,16 @@ nav button.nav-sembunyi{display:flex}
   </div>
 </section>
 
+<section id="tab-label" class="tab">
+  <div class="card">
+    <label>Daftar label (kelas · mapel · bab)</label>
+    <p class="hint" style="margin:4px 0 8px">Semua label yang pernah dibuat, termasuk yang belum ada nilainya. Materi dan TP dihitung per mapel dan bab.</p>
+    <div class="row"><input type="text" id="lbCari" placeholder="Cari label" style="flex:2"><select id="lbStatus" style="flex:1"><option value="">Semua</option><option value="kosong">Kosong</option><option value="terisi">Terisi</option></select></div>
+    <div class="row" style="margin-top:8px"><button type="button" id="lbHapusCentang">🗑 Hapus yang dicentang (kosong saja)</button></div>
+    <div class="msg" id="lbMsg"></div>
+  </div>
+  <div id="lbDaftar"></div>
+</section>
 <section id="tab-set" class="tab">
   <div class="card">
     <label for="key">API key Anthropic</label>
@@ -1648,6 +1659,7 @@ function updateLabel(){
   if($('#hdrCtx'))$('#hdrCtx').textContent=ctx||'Belum ada kelas dan mapel';
   store.set('label',v);
   store.set('labelDetail',d);
+  if(d.kelas&&d.mapel&&d.bab)catatLabel(v);
   $('#labelHint').textContent=v?'Label: '+v:'Isi kelas dan mapel agar hasil mudah dikenali.';
 }
 ['#kelas','#rombel','#mapel','#bab','#tp'].forEach(function(s){
@@ -1745,6 +1757,127 @@ $('#tpBankBox').addEventListener('click',function(e){
     this.hidden=true;toast('TP dimasukkan: '+pilih.length);
   }
 });
+/* ---------- Halaman Label ---------- */
+var undoSnapLabel=null;
+function catatLabel(v){
+  var lc=store.get('labelCatat',[])||[];
+  if(lc.indexOf(v)<0){lc.push(v);store.set('labelCatat',lc)}
+}
+function labelSemua(){
+  var set={};
+  (store.get('labelCatat',[])||[]).forEach(function(l){if(l)set[l]=1});
+  hasil.forEach(function(o){if(o.label)set[o.label]=1});
+  (store.get('hasilRP',[])||[]).forEach(function(h){if(h&&h.label)set[h.label]=1});
+  return Object.keys(set).sort(function(x,y){return x.localeCompare(y,'id')});
+}
+function infoLabel(L){
+  var p=pisahLabel(L),mb=p.mapel+'|'+p.bab;
+  var hl=hasil.filter(function(o){return o.label===L});
+  var terakhir='';hl.forEach(function(o){if(o.waktu&&o.waktu>terakhir)terakhir=o.waktu});
+  return {L:L,p:p,n:hl.length,st:hl.length?statKM(hl):null,
+    materi:((store.get('daftarMateri',{})||{})[mb]||[]).length,
+    tp:((store.get('tpBab',{})||{})[mb]||[]).length,terakhir:terakhir};
+}
+function renderLabel(){
+  var cari=$('#lbCari').value.trim().toLowerCase(),st=$('#lbStatus').value;
+  var list=labelSemua().map(infoLabel).filter(function(i){
+    if(cari&&i.L.toLowerCase().indexOf(cari)<0)return false;
+    if(st==='kosong'&&i.n>0)return false;
+    if(st==='terisi'&&i.n===0)return false;
+    return true;
+  });
+  $('#lbDaftar').innerHTML=list.length?list.map(function(i){
+    var ket=i.n?('Terisi · '+i.n+' siswa · rata-rata '+i.st.rata+' · tuntas '+i.st.tuntas+' ('+Math.round(i.st.tuntas/i.n*100)+'%)'):'Kosong · belum ada nilai';
+    return '<div class="card lbBaris" data-l="'+esc(i.L)+'" style="margin-bottom:8px">'+
+      '<label style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" class="lbCentang" value="'+esc(i.L)+'"'+(i.n?' disabled title="Punya hasil, hapus lewat tombol Hapus"':'')+'><b>'+esc(i.L)+'</b></label>'+
+      '<div class="small" style="margin-top:4px">Mapel: '+esc(i.p.mapel||'-')+' · Bab: '+esc(i.p.bab||'-')+'</div>'+
+      '<div class="small">'+esc(ket)+'</div>'+
+      '<div class="small">Materi: '+i.materi+' · TP tersimpan: '+i.tp+(i.terakhir?' · terakhir dinilai '+esc(tglIndo(i.terakhir)):'')+'</div>'+
+      '<div class="row" style="margin-top:6px"><button type="button" class="lbHapus">Hapus</button></div>'+
+      '<div class="lbPanel" hidden></div></div>';
+  }).join(''):'<div class="card"><div class="msg">Tidak ada label yang cocok.</div></div>';
+}
+function segarkanLabel(){
+  isiDaftarLabel();isiDaftarMateri();
+  if(typeof isiGabung==='function')isiGabung();
+  renderHasil();rkIsiFilter();renderRekap();isiNamaItem();renderLabel();
+}
+function hapusLabelBanyak(daftarL,mode,tujuan){
+  var snap={hasil:JSON.stringify(hasil),hasilRP:JSON.stringify(store.get('hasilRP',[])||[]),labelCatat:JSON.stringify(store.get('labelCatat',[])||[]),
+    daftarMateri:JSON.stringify(store.get('daftarMateri',{})||{}),tpBab:JSON.stringify(store.get('tpBab',{})||{}),tpMateri:JSON.stringify(store.get('tpMateri',{})||{})};
+  var buang={};daftarL.forEach(function(L){buang[L]=1});
+  var rp=(store.get('hasilRP',[])||[]);
+  if(mode==='pindah'){
+    hasil.forEach(function(o){if(buang[o.label])o.label=tujuan});
+    rp.forEach(function(h){if(h&&buang[h.label])h.label=tujuan});
+  }else{
+    hasil=hasil.filter(function(o){return !buang[o.label]});
+    rp=rp.filter(function(h){return !(h&&buang[h.label])});
+  }
+  store.set('hasil',hasil);store.set('hasilRP',rp);
+  var lc=(store.get('labelCatat',[])||[]).filter(function(l){return !buang[l]});
+  if(mode==='pindah'&&lc.indexOf(tujuan)<0)lc.push(tujuan);
+  store.set('labelCatat',lc);
+  /* Materi dan TP bab dibersihkan hanya bila tidak ada label lain yang memakainya */
+  var sisa=labelSemua(),dm=store.get('daftarMateri',{})||{},tb=store.get('tpBab',{})||{},tm=store.get('tpMateri',{})||{};
+  daftarL.forEach(function(L){
+    var q=pisahLabel(L),mb=q.mapel+'|'+q.bab;
+    var masih=sisa.some(function(x){var r=pisahLabel(x);return r.mapel+'|'+r.bab===mb});
+    if(!masih){
+      delete dm[mb];delete tb[mb];
+      Object.keys(tm).forEach(function(k){if(k.indexOf(mb+'|')===0)delete tm[k]});
+    }
+  });
+  store.set('daftarMateri',dm);store.set('tpBab',tb);store.set('tpMateri',tm);
+  /* Label yang sedang ada di formulir dikosongkan agar tidak tercatat lagi */
+  var aktif=$('#label').value;
+  if(daftarL.indexOf(aktif)>=0){$('#bab').value='';$('#babPilih').value=''}
+  undoSnapLabel=snap;undoPasangan=null;undoKunciTeks=null;
+  clearTimeout(undoTimer);
+  $('#undoTeks').textContent=daftarL.length+' label '+(mode==='pindah'?'dipindahkan':'dihapus')+'.';
+  $('#undoBar').hidden=false;
+  undoTimer=setTimeout(function(){$('#undoBar').hidden=true;undoSnapLabel=null},10000);
+  segarkanLabel();
+}
+$('#lbCari').addEventListener('input',renderLabel);
+$('#lbStatus').addEventListener('change',renderLabel);
+$('#lbDaftar').addEventListener('click',function(e){
+  var t=e.target,baris=t.closest('.lbBaris');if(!baris)return;
+  var L=baris.getAttribute('data-l'),panel=baris.querySelector('.lbPanel');
+  if(t.classList.contains('lbHapus')){
+    var info=infoLabel(L);
+    if(!info.n){
+      if(!confirm('Hapus label "'+L+'"?'))return;
+      hapusLabelBanyak([L],'hapus');return;
+    }
+    var lain=labelSemua().filter(function(x){return x!==L});
+    panel.hidden=false;
+    panel.innerHTML='<div class="msg">Label ini punya '+info.n+' hasil siswa. Pilih tindakan:</div>'+
+      '<div class="row" style="margin-top:6px">'+(lain.length?'<select class="lbTujuan" style="flex:2">'+lain.map(function(x){return '<option value="'+esc(x)+'">'+esc(x)+'</option>'}).join('')+'</select><button type="button" class="lbPindah">Pindahkan hasil</button>':'')+'</div>'+
+      '<div class="row" style="margin-top:6px"><button type="button" class="lbHapusHasil" style="color:var(--danger)">Hapus beserta hasilnya</button><button type="button" class="lbBatal">Batal</button></div>';
+    return;
+  }
+  if(t.classList.contains('lbBatal')){panel.hidden=true;return}
+  if(t.classList.contains('lbPindah')){
+    var tj=baris.querySelector('.lbTujuan').value;
+    if(!tj)return;
+    if(!confirm('Pindahkan semua hasil "'+L+'" ke "'+tj+'"?'))return;
+    hapusLabelBanyak([L],'pindah',tj);return;
+  }
+  if(t.classList.contains('lbHapusHasil')){
+    if(!confirm('Hapus label "'+L+'" beserta semua hasil siswanya? Bisa dibatalkan selama 10 detik.'))return;
+    hapusLabelBanyak([L],'hapus');return;
+  }
+});
+$('#lbHapusCentang').addEventListener('click',function(){
+  var dipilih=[].slice.call(document.querySelectorAll('#lbDaftar .lbCentang:checked')).map(function(c){return c.value});
+  var msg=$('#lbMsg');
+  if(!dipilih.length){msg.textContent='Centang label kosong yang mau dihapus.';return}
+  if(!confirm('Hapus '+dipilih.length+' label yang dicentang? Bisa dibatalkan selama 10 detik.'))return;
+  hapusLabelBanyak(dipilih,'hapus');
+  msg.textContent='';
+});
+
 /* ---------- Kelola nama (mapel, bab, materi) ---------- */
 function pisahLabel(label){var a=String(label||'').split(' - ');return {kelas:a[0]||'',mapel:a[1]||'',bab:a.slice(2).join(' - ')}}
 function buatLabel(p){return [p.kelas,p.mapel,p.bab].filter(Boolean).join(' - ')}
@@ -1792,6 +1925,7 @@ function ubahNama(tf){
     bt[q.mapel+'|'+q.bab+'|'+(q.materi||'')]=tm[k];
   });
   store.set('daftarMateri',bm);store.set('tpMateri',bt);
+  var lcR=store.get('labelCatat',[])||[];if(lcR.length)store.set('labelCatat',rkUnik(lcR.map(function(l){return buatLabel(tf(pisahLabel(l)))})));
   var tb=store.get('tpBab',{})||{},bb2={};
   Object.keys(tb).forEach(function(k){
     var a=k.split('|');var q=tf({kelas:'',mapel:a[0]||'',bab:a[1]||'',materi:''});
@@ -3339,6 +3473,7 @@ $('#btnHapusFilter').addEventListener('click',function(){
 var undoKunciTeks=null;
 function tampilUndoKunci(teksAsli){
   clearTimeout(undoTimer);
+  undoSnapLabel=null;
   undoPasangan=null;
   undoKunciTeks=teksAsli;
   $('#undoTeks').textContent='Kunci dirapikan.';
@@ -3347,6 +3482,7 @@ function tampilUndoKunci(teksAsli){
 }
 function tampilUndo(pasangan){
   clearTimeout(undoTimer);
+  undoSnapLabel=null;
   undoKunciTeks=null;
   undoPasangan=pasangan;
   $('#undoTeks').textContent=pasangan.length+' hasil dihapus.';
@@ -3354,6 +3490,15 @@ function tampilUndo(pasangan){
   undoTimer=setTimeout(function(){$('#undoBar').hidden=true;undoPasangan=null},10000);
 }
 $('#btnBatalHapus').addEventListener('click',function(){
+  if(undoSnapLabel){
+    var sn=undoSnapLabel;undoSnapLabel=null;
+    hasil=JSON.parse(sn.hasil);store.set('hasil',hasil);
+    store.set('hasilRP',JSON.parse(sn.hasilRP));store.set('labelCatat',JSON.parse(sn.labelCatat));
+    store.set('daftarMateri',JSON.parse(sn.daftarMateri));store.set('tpBab',JSON.parse(sn.tpBab));store.set('tpMateri',JSON.parse(sn.tpMateri));
+    clearTimeout(undoTimer);$('#undoBar').hidden=true;
+    segarkanLabel();toast('Label dikembalikan.');
+    return;
+  }
   if(undoKunciTeks!==null){
     $('#rubrik').value=undoKunciTeks;
     simpanRubrikAktif(undoKunciTeks);
@@ -4031,7 +4176,7 @@ $('#btnXlsx').addEventListener('click',function(){
 
 /* ---------- Cadangan ---------- */
 function blobCadangan(){
-  var data={app:APP,versi:6,dibuat:new Date().toISOString(),label:store.get('label',''),labelDetail:store.get('labelDetail',null),daftarMateri:store.get('daftarMateri',{}),tpMateri:store.get('tpMateri',{}),tpBab:store.get('tpBab',{}),rubriks:store.get('rubriks',{}),rubrikAktif:store.get('rubrikAktif',''),kebijakanStandar:ambilKebijakanStandar(),hasilRP:store.get('hasilRP',[]),lembarRP:store.get('lembarRP',[]),jejakRP:store.get('jejakRP',{}),bandingRP:store.get('bandingRP',{}),daftarNama:store.get('roster',''),rosterKelas:rosterKelasObj(),model:store.get('model','claude-haiku-5-5'),hasil:hasil};
+  var data={app:APP,versi:6,dibuat:new Date().toISOString(),label:store.get('label',''),labelDetail:store.get('labelDetail',null),daftarMateri:store.get('daftarMateri',{}),tpMateri:store.get('tpMateri',{}),tpBab:store.get('tpBab',{}),labelCatat:store.get('labelCatat',[]),rubriks:store.get('rubriks',{}),rubrikAktif:store.get('rubrikAktif',''),kebijakanStandar:ambilKebijakanStandar(),hasilRP:store.get('hasilRP',[]),lembarRP:store.get('lembarRP',[]),jejakRP:store.get('jejakRP',{}),bandingRP:store.get('bandingRP',{}),daftarNama:store.get('roster',''),rosterKelas:rosterKelasObj(),model:store.get('model','claude-haiku-5-5'),hasil:hasil};
   return new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
 }
 $('#btnBackup').addEventListener('click',function(){unduhFile(blobCadangan(),'cadangan-penilai-'+hari()+'.json')});
@@ -4048,6 +4193,7 @@ $('#fileRestore').addEventListener('change',async function(){
     if(data.daftarMateri)store.set('daftarMateri',data.daftarMateri);
     if(data.tpMateri)store.set('tpMateri',data.tpMateri);
     if(data.tpBab)store.set('tpBab',data.tpBab);
+    if(data.labelCatat)store.set('labelCatat',data.labelCatat);
     store.set('rubriks',data.rubriks||(data.rubrik!=null?{'rb-pulih':{nama:'Kunci 1',teks:data.rubrik}}:{}));
     store.set('rubrikAktif',data.rubrikAktif||'');
     if(data.kebijakanStandar)store.set('kebijakanStandar',data.kebijakanStandar);
@@ -6069,6 +6215,7 @@ function segarkanTab(t){
   if(t==='rm'){isiPilihanKM($('#rmKelas'));rmIsiBab();renderRM()}
   if(t==='rekap'){rkIsiFilter();renderRekap()}
   if(t==='set'){isiGabung();isiNamaItem()}
+  if(t==='label')renderLabel();
   if(t==='soal'){renderBank();if(!$('#soalLabel').value&&$('#label').value)$('#soalLabel').value=$('#label').value}
 }
 
