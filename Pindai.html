@@ -291,7 +291,7 @@ nav button.nav-sembunyi{display:flex}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#38e1ff"/></linearGradient><linearGradient id="gAmber" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fbbf24"/></linearGradient><filter id="fGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
-<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>Penilai Lembar Jawaban</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v167</span></div></header>
+<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>Penilai Lembar Jawaban</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v168</span></div></header>
 <div id="menuTema" class="menu-tema" role="menu" hidden><button type="button" role="menuitemradio" data-tema="neon" data-neon="cyan">✨ Neon Biru</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="ungu">✨ Neon Ungu</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="hijau">✨ Neon Hijau</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="merah">✨ Neon Merah</button><button type="button" role="menuitemradio" data-tema="light">☀ Terang</button><button type="button" role="menuitemradio" data-tema="dark">🌙 Gelap</button></div>
 <div id="panduan" class="pd" role="dialog" aria-modal="true" aria-labelledby="pdJudul" hidden>
 <div class="pd-top"><button id="pdKembali" type="button">← Kembali</button><b id="pdJudul">Panduan Penilai</b></div>
@@ -413,6 +413,8 @@ nav button.nav-sembunyi{display:flex}
     <input type="text" id="mapel" placeholder="Tulis mapel baru, contoh: IPAS" style="margin-top:8px" hidden>
     <select id="babPilih" style="margin-top:8px"></select>
     <input type="text" id="bab" placeholder="Tulis bab baru, contoh: Bab 2 Tumbuhan" style="margin-top:8px" hidden>
+    <div class="row" style="margin-top:8px"><button type="button" id="tpAmbil">📋 Ambil TP bab</button><button type="button" id="tpSimpan">💾 Simpan TP ke bab</button></div>
+    <div id="tpBankBox" class="card" style="margin-top:8px" hidden></div>
     <select id="materiPilih" style="margin-top:8px"></select>
     <input type="text" id="materi" placeholder="Tulis materi baru, contoh: Fotosintesis" style="margin-top:8px" hidden>
     <textarea id="tp" rows="2" placeholder="Tujuan pembelajaran (opsional), contoh: Siswa dapat menjelaskan proses fotosintesis." style="margin-top:8px"></textarea>
@@ -1699,6 +1701,50 @@ $('#tp').addEventListener('input',function(){
   var k=kunciMateriAktif();if(!k)return;
   var t=store.get('tpMateri',{})||{};t[k]=this.value;store.set('tpMateri',t);
 });
+/* ---------- Bank TP per mapel dan bab ---------- */
+function kunciBabAktif(){
+  var m=kanonikDari($('#mapel').value,daftarMapel()),b=kanonikDari($('#bab').value,daftarBab(m));
+  return (m&&b)?m+'|'+b:'';
+}
+function bankTpAmbil(){return store.get('tpBab',{})||{}}
+$('#tpSimpan').addEventListener('click',function(){
+  var k=kunciBabAktif();
+  if(!k){alert('Pilih mapel dan bab dulu.');return}
+  var baris=tpBaris($('#tp').value);
+  if(!baris.length){alert('Kotak TP masih kosong. Isi TP dulu, lalu simpan.');return}
+  var bank=bankTpAmbil(),lama=bank[k]||[];
+  if(lama.length&&!confirm('Bab ini sudah punya '+lama.length+' TP tersimpan. Ganti dengan isi kotak TP sekarang ('+baris.length+' TP)?'))return;
+  bank[k]=baris;store.set('tpBab',bank);
+  toast('TP bab disimpan: '+baris.length+' TP');
+});
+$('#tpAmbil').addEventListener('click',function(){
+  var box=$('#tpBankBox');
+  if(!box.hidden){box.hidden=true;return}
+  var k=kunciBabAktif();
+  if(!k){alert('Pilih mapel dan bab dulu.');return}
+  var daftar=bankTpAmbil()[k]||[];
+  if(!daftar.length){box.innerHTML='<div class="msg">Belum ada TP tersimpan untuk bab ini. Isi kotak TP, lalu tekan "Simpan TP ke bab".</div>';box.hidden=false;return}
+  box.innerHTML='<div style="font-weight:700;margin-bottom:6px">Pilih TP untuk materi ini</div>'+
+    daftar.map(function(t,i){return '<label style="display:block;padding:4px 0"><input type="checkbox" class="tpCentang" value="'+i+'" checked> '+esc(t)+'</label>'}).join('')+
+    '<div class="row" style="margin-top:8px"><button type="button" class="primary" id="tpPakai">Masukkan TP terpilih</button><button type="button" id="tpHapusBank">Hapus daftar bab ini</button><button type="button" id="tpTutup">Tutup</button></div>';
+  box.hidden=false;
+});
+$('#tpBankBox').addEventListener('click',function(e){
+  var k=kunciBabAktif();if(!k)return;
+  if(e.target.id==='tpTutup'){this.hidden=true;return}
+  if(e.target.id==='tpHapusBank'){
+    if(!confirm('Hapus semua TP tersimpan untuk bab ini? Isi kotak TP tidak ikut terhapus.'))return;
+    var bank=bankTpAmbil();delete bank[k];store.set('tpBab',bank);this.hidden=true;toast('Daftar TP bab dihapus');return;
+  }
+  if(e.target.id==='tpPakai'){
+    var daftar=bankTpAmbil()[k]||[];
+    var pilih=[].slice.call(this.querySelectorAll('.tpCentang:checked')).map(function(c){return daftar[+c.value]}).filter(Boolean);
+    if(!pilih.length){alert('Centang minimal satu TP.');return}
+    $('#tp').value=pilih.map(function(t,i){return (i+1)+'. '+t}).join('\n');
+    $('#tp').dispatchEvent(new Event('input'));
+    this.hidden=true;toast('TP dimasukkan: '+pilih.length);
+  }
+});
 /* ---------- Kelola nama (mapel, bab, materi) ---------- */
 function pisahLabel(label){var a=String(label||'').split(' - ');return {kelas:a[0]||'',mapel:a[1]||'',bab:a.slice(2).join(' - ')}}
 function buatLabel(p){return [p.kelas,p.mapel,p.bab].filter(Boolean).join(' - ')}
@@ -1746,6 +1792,12 @@ function ubahNama(tf){
     bt[q.mapel+'|'+q.bab+'|'+(q.materi||'')]=tm[k];
   });
   store.set('daftarMateri',bm);store.set('tpMateri',bt);
+  var tb=store.get('tpBab',{})||{},bb2={};
+  Object.keys(tb).forEach(function(k){
+    var a=k.split('|');var q=tf({kelas:'',mapel:a[0]||'',bab:a[1]||'',materi:''});
+    bb2[q.mapel+'|'+q.bab]=tb[k];
+  });
+  store.set('tpBab',bb2);
   var pre=tf({kelas:'',mapel:$('#mapel').value.trim(),bab:$('#bab').value.trim(),materi:$('#materi').value.trim()});
   $('#mapel').value=pre.mapel;$('#bab').value=pre.bab;$('#materi').value=pre.materi||'';
   sudahSinkron={};
@@ -3979,7 +4031,7 @@ $('#btnXlsx').addEventListener('click',function(){
 
 /* ---------- Cadangan ---------- */
 function blobCadangan(){
-  var data={app:APP,versi:6,dibuat:new Date().toISOString(),label:store.get('label',''),labelDetail:store.get('labelDetail',null),daftarMateri:store.get('daftarMateri',{}),tpMateri:store.get('tpMateri',{}),rubriks:store.get('rubriks',{}),rubrikAktif:store.get('rubrikAktif',''),kebijakanStandar:ambilKebijakanStandar(),hasilRP:store.get('hasilRP',[]),lembarRP:store.get('lembarRP',[]),jejakRP:store.get('jejakRP',{}),bandingRP:store.get('bandingRP',{}),daftarNama:store.get('roster',''),rosterKelas:rosterKelasObj(),model:store.get('model','claude-haiku-5-5'),hasil:hasil};
+  var data={app:APP,versi:6,dibuat:new Date().toISOString(),label:store.get('label',''),labelDetail:store.get('labelDetail',null),daftarMateri:store.get('daftarMateri',{}),tpMateri:store.get('tpMateri',{}),tpBab:store.get('tpBab',{}),rubriks:store.get('rubriks',{}),rubrikAktif:store.get('rubrikAktif',''),kebijakanStandar:ambilKebijakanStandar(),hasilRP:store.get('hasilRP',[]),lembarRP:store.get('lembarRP',[]),jejakRP:store.get('jejakRP',{}),bandingRP:store.get('bandingRP',{}),daftarNama:store.get('roster',''),rosterKelas:rosterKelasObj(),model:store.get('model','claude-haiku-5-5'),hasil:hasil};
   return new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
 }
 $('#btnBackup').addEventListener('click',function(){unduhFile(blobCadangan(),'cadangan-penilai-'+hari()+'.json')});
@@ -3995,6 +4047,7 @@ $('#fileRestore').addEventListener('change',async function(){
     store.set('labelDetail',data.labelDetail||null);
     if(data.daftarMateri)store.set('daftarMateri',data.daftarMateri);
     if(data.tpMateri)store.set('tpMateri',data.tpMateri);
+    if(data.tpBab)store.set('tpBab',data.tpBab);
     store.set('rubriks',data.rubriks||(data.rubrik!=null?{'rb-pulih':{nama:'Kunci 1',teks:data.rubrik}}:{}));
     store.set('rubrikAktif',data.rubrikAktif||'');
     if(data.kebijakanStandar)store.set('kebijakanStandar',data.kebijakanStandar);
