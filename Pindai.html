@@ -291,7 +291,7 @@ nav button.nav-sembunyi{display:flex}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#38e1ff"/></linearGradient><linearGradient id="gAmber" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fbbf24"/></linearGradient><filter id="fGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
-<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>Penilai Lembar Jawaban</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v169</span></div></header>
+<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>Penilai Lembar Jawaban</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v170</span></div></header>
 <div id="menuTema" class="menu-tema" role="menu" hidden><button type="button" role="menuitemradio" data-tema="neon" data-neon="cyan">✨ Neon Biru</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="ungu">✨ Neon Ungu</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="hijau">✨ Neon Hijau</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="merah">✨ Neon Merah</button><button type="button" role="menuitemradio" data-tema="light">☀ Terang</button><button type="button" role="menuitemradio" data-tema="dark">🌙 Gelap</button></div>
 <div id="panduan" class="pd" role="dialog" aria-modal="true" aria-labelledby="pdJudul" hidden>
 <div class="pd-top"><button id="pdKembali" type="button">← Kembali</button><b id="pdJudul">Panduan Penilai</b></div>
@@ -1780,6 +1780,7 @@ function infoLabel(L){
 }
 function renderLabel(){
   var cari=$('#lbCari').value.trim().toLowerCase(),st=$('#lbStatus').value;
+  var terbuka={};[].forEach.call(document.querySelectorAll('.lbBaris'),function(r){var bx=r.querySelector('.lbMateriBox');if(bx&&!bx.hidden)terbuka[r.getAttribute('data-l')]=1});
   var list=labelSemua().map(infoLabel).filter(function(i){
     if(cari&&i.L.toLowerCase().indexOf(cari)<0)return false;
     if(st==='kosong'&&i.n>0)return false;
@@ -1793,9 +1794,50 @@ function renderLabel(){
       '<div class="small" style="margin-top:4px">Mapel: '+esc(i.p.mapel||'-')+' · Bab: '+esc(i.p.bab||'-')+'</div>'+
       '<div class="small">'+esc(ket)+'</div>'+
       '<div class="small">Materi: '+i.materi+' · TP tersimpan: '+i.tp+(i.terakhir?' · terakhir dinilai '+esc(tglIndo(i.terakhir)):'')+'</div>'+
-      '<div class="row" style="margin-top:6px"><button type="button" class="lbHapus">Hapus</button></div>'+
-      '<div class="lbPanel" hidden></div></div>';
+      '<div class="row" style="margin-top:6px"><button type="button" class="lbBukaMateri">Lihat materi</button><button type="button" class="lbHapus">Hapus</button></div>'+
+      '<div class="lbPanel" hidden></div><div class="lbMateriBox" hidden></div></div>';
   }).join(''):'<div class="card"><div class="msg">Tidak ada label yang cocok.</div></div>';
+  [].forEach.call(document.querySelectorAll('.lbBaris'),function(r){
+    var L=r.getAttribute('data-l');
+    if(terbuka[L]){var bx=r.querySelector('.lbMateriBox');bx.innerHTML=materiHTML(L);bx.hidden=false}
+  });
+}
+function materiLabel(L){
+  var p=pisahLabel(L),mb=p.mapel+'|'+p.bab,set={};
+  ((store.get('daftarMateri',{})||{})[mb]||[]).forEach(function(x){if(x)set[x]=1});
+  hasil.forEach(function(o){if(o.label===L&&o.materi)set[o.materi]=1});
+  (store.get('hasilRP',[])||[]).forEach(function(h){if(h&&h.label===L&&h.materi)set[h.materi]=1});
+  var tm=store.get('tpMateri',{})||{};
+  Object.keys(tm).forEach(function(k){if(k.indexOf(mb+'|')===0){var x=k.slice(mb.length+1);if(x)set[x]=1}});
+  return Object.keys(set).sort(function(a,b){return a.localeCompare(b,'id')});
+}
+function materiHTML(L){
+  var p=pisahLabel(L),mb=p.mapel+'|'+p.bab,tm=store.get('tpMateri',{})||{};
+  var daftar=materiLabel(L);
+  if(!daftar.length)return '<div class="small" style="padding-top:6px">Belum ada materi untuk mapel dan bab ini.</div>';
+  return daftar.map(function(x){
+    var n=hasil.filter(function(o){return o.label===L&&o.materi===x}).length;
+    var tpN=tpBaris(tm[mb+'|'+x]||'').length;
+    return '<div class="lbMat" style="border-top:1px solid var(--line);padding:6px 0"><div><b>'+esc(x)+'</b> · '+(n?'Terisi · '+n+' hasil':'Kosong')+' · '+(tpN?'TP '+tpN:'TP belum diisi')+'</div>'+
+      '<div class="row" style="margin-top:4px"><button type="button" class="lbHapusMateri" data-x="'+esc(x)+'">Hapus materi</button></div><div class="lbMatPanel" hidden></div></div>';
+  }).join('');
+}
+function hapusMateriLabel(L,x,beserta){
+  var snap={hasil:JSON.stringify(hasil),hasilRP:JSON.stringify(store.get('hasilRP',[])||[]),labelCatat:JSON.stringify(store.get('labelCatat',[])||[]),
+    daftarMateri:JSON.stringify(store.get('daftarMateri',{})||{}),tpBab:JSON.stringify(store.get('tpBab',{})||{}),tpMateri:JSON.stringify(store.get('tpMateri',{})||{})};
+  var p=pisahLabel(L),mb=p.mapel+'|'+p.bab;
+  if(beserta){
+    hasil=hasil.filter(function(o){return !(o.label===L&&o.materi===x)});store.set('hasil',hasil);
+    store.set('hasilRP',(store.get('hasilRP',[])||[]).filter(function(h){return !(h&&h.label===L&&h.materi===x)}));
+  }
+  var dm=store.get('daftarMateri',{})||{};dm[mb]=(dm[mb]||[]).filter(function(y){return y!==x});store.set('daftarMateri',dm);
+  var tm=store.get('tpMateri',{})||{};delete tm[mb+'|'+x];store.set('tpMateri',tm);
+  undoSnapLabel=snap;undoPasangan=null;undoKunciTeks=null;
+  clearTimeout(undoTimer);
+  $('#undoTeks').textContent='Materi "'+x+'" dihapus.';
+  $('#undoBar').hidden=false;
+  undoTimer=setTimeout(function(){$('#undoBar').hidden=true;undoSnapLabel=null},10000);
+  segarkanLabel();
 }
 function segarkanLabel(){
   isiDaftarLabel();isiDaftarMateri();
@@ -1844,6 +1886,30 @@ $('#lbStatus').addEventListener('change',renderLabel);
 $('#lbDaftar').addEventListener('click',function(e){
   var t=e.target,baris=t.closest('.lbBaris');if(!baris)return;
   var L=baris.getAttribute('data-l'),panel=baris.querySelector('.lbPanel');
+  if(t.classList.contains('lbBukaMateri')){
+    var box=baris.querySelector('.lbMateriBox');
+    if(box.hidden){box.innerHTML=materiHTML(L);box.hidden=false}else box.hidden=true;
+    return;
+  }
+  if(t.classList.contains('lbHapusMateri')){
+    var x=t.getAttribute('data-x'),mat=t.closest('.lbMat'),pm=mat.querySelector('.lbMatPanel');
+    var n=hasil.filter(function(o){return o.label===L&&o.materi===x}).length+
+      (store.get('hasilRP',[])||[]).filter(function(h){return h&&h.label===L&&h.materi===x}).length;
+    if(!n){
+      if(!confirm('Hapus materi "'+x+'" dari daftar? TP materi ini ikut terhapus.'))return;
+      hapusMateriLabel(L,x,false);return;
+    }
+    pm.hidden=false;
+    pm.innerHTML='<div class="msg">Materi ini punya '+n+' hasil di label ini. Hapus materi beserta hasilnya?</div>'+
+      '<div class="row" style="margin-top:4px"><button type="button" class="lbMatHapusHasil" data-x="'+esc(x)+'" style="color:var(--danger)">Hapus beserta hasilnya</button><button type="button" class="lbMatBatal">Batal</button></div>';
+    return;
+  }
+  if(t.classList.contains('lbMatBatal')){t.closest('.lbMatPanel').hidden=true;return}
+  if(t.classList.contains('lbMatHapusHasil')){
+    var xh=t.getAttribute('data-x');
+    if(!confirm('Hapus materi "'+xh+'" beserta semua hasil siswanya di label ini? Bisa dibatalkan selama 10 detik.'))return;
+    hapusMateriLabel(L,xh,true);return;
+  }
   if(t.classList.contains('lbHapus')){
     var info=infoLabel(L);
     if(!info.n){
