@@ -291,7 +291,7 @@ nav button.nav-sembunyi{display:flex}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#38e1ff"/></linearGradient><linearGradient id="gAmber" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fbbf24"/></linearGradient><filter id="fGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
-<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>Penilai Lembar Jawaban</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v176</span></div></header>
+<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>Penilai Lembar Jawaban</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v177</span></div></header>
 <div id="menuTema" class="menu-tema" role="menu" hidden><button type="button" role="menuitemradio" data-tema="neon" data-neon="cyan">✨ Neon Biru</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="ungu">✨ Neon Ungu</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="hijau">✨ Neon Hijau</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="merah">✨ Neon Merah</button><button type="button" role="menuitemradio" data-tema="light">☀ Terang</button><button type="button" role="menuitemradio" data-tema="dark">🌙 Gelap</button></div>
 <div id="panduan" class="pd" role="dialog" aria-modal="true" aria-labelledby="pdJudul" hidden>
 <div class="pd-top"><button id="pdKembali" type="button">← Kembali</button><b id="pdJudul">Panduan Penilai</b></div>
@@ -3359,7 +3359,7 @@ function renderHasil(){
             '<textarea class="al-ed" rows="2" placeholder="Deskripsi penilaian">'+esc(x.alasan)+'</textarea>'+
             (x.tips?'<div class="small" style="margin:4px 0"><b>Tips:</b> '+esc(x.tips)+'</div>':'')+
             usulanHTML(x,'')+
-            '<button class="jdk" style="margin-top:4px">Jadikan contoh penilaian</button>'+(o.ragu&&o.ragu.some(function(r){return raguUntukNo(r,x.no)})?'<button class="ulang-soal" style="margin-top:4px;margin-left:6px">✨ Nilai ulang soal ini (AI)</button>':'')+'</div>';
+            '<div class="row" style="margin-top:4px;flex-wrap:wrap"><button class="ulang-soal">✨ Nilai ulang soal ini (AI)</button><button class="jdk">Jadikan contoh penilaian</button></div>'+'</div>';
         }).join('')+
         '<label style="margin-top:10px">Catatan perbaikan untuk siswa</label>'+
         '<textarea class="pb" rows="3" placeholder="Saran perbaikan untuk siswa">'+esc(o.perbaikan||'')+'</textarea>'+
@@ -3458,12 +3458,29 @@ async function tulisUlangBacaan(kunci,no,skorMaks,transkripsi,model){
   return {skor:v,alasan:String(j.alasan||'').trim()};
 }
 function usulanHTML(x,attr){
-  if(x.usulan)return '<div class="flag">Usulan AI: skor '+(x.usulan.skor==null?'kosong':x.usulan.skor)+' (sekarang '+(x.skor==null?'kosong':x.skor)+'). Alasan: '+esc(x.usulan.alasan)+'</div>'+
+  if(x.usulan)return '<div class="flag">'+(x.usulan.baru?'<b>Usulan baru.</b> ':'')+'Usulan AI: skor '+(x.usulan.skor==null?'kosong':x.usulan.skor)+' (sekarang '+(x.skor==null?'kosong':x.skor)+'). Alasan: '+esc(x.usulan.alasan)+'</div>'+
     '<div class="row" style="margin-top:4px"><button type="button" class="usul-terima" '+attr+'>Terima usulan</button><button type="button" class="usul-tolak" '+attr+'>Tolak</button></div>';
-  if(x.diubahGuru)return '<button type="button" class="tulis-ulang" '+attr+' style="margin-top:4px">✨ Tulis ulang alasan dan skor (AI)</button>';
+  if(x.transkripsi)return '<button type="button" class="tulis-ulang" '+attr+' style="margin-top:4px">✨ Tulis ulang alasan dan skor (AI)</button>';
   return '';
 }
 var ulangSoal=null;
+/* Indikator proses AI: bilah kecil di bawah layar */
+function sibukBar(teks){
+  var el=$('#sibukBar');
+  if(!el){
+    el=document.createElement('div');el.id='sibukBar';
+    el.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:10000;background:#0f172a;color:#fff;padding:10px 14px;border-radius:12px;font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.3);max-width:90vw';
+    document.body.appendChild(el);
+  }
+  if(teks){el.textContent=teks;el.hidden=false}else{el.hidden=true}
+}
+/* Perbarui daftar dan, bila lembar detail sedang terbuka, tampilkan ulang di tempat yang sama tanpa ditutup */
+function segarkanDetail(i){
+  var terbuka=!$('#sheet').hidden;
+  var sc=terbuka?$('#sheet .sheet-card'):null,y=sc?sc.scrollTop:0;
+  renderHasil();
+  if(terbuka){bukaSheet(i);var sc2=$('#sheet .sheet-card');if(sc2)sc2.scrollTop=y}
+}
 $('#tab-hasil').addEventListener('click',async function(e){
   var bu=e.target.closest('.tulis-ulang,.usul-terima,.usul-tolak');
   if(bu){
@@ -3472,9 +3489,17 @@ $('#tab-hasil').addEventListener('click',async function(e){
     if(bu.classList.contains('usul-terima')){xu.skor=xu.usulan.skor;xu.alasan=xu.usulan.alasan;xu.diubahGuru=false;delete xu.usulan;hitung(ou);store.set('hasil',hasil);renderHasil();toast('Skor dan alasan diperbarui');return}
     if(bu.classList.contains('usul-tolak')){delete xu.usulan;store.set('hasil',hasil);renderHasil();return}
     if(!store.get('key','')){alert('Isi API key dulu di tab Pengaturan.');return}
-    bu.disabled=true;toast('Menulis ulang soal '+xu.no+'...');
-    try{xu.usulan=await tulisUlangBacaan(kunciRubrik(ou.rubrikId),xu.no,xu.skor_maks||0,xu.transkripsi,store.get('model','claude-haiku-5-5'));store.set('hasil',hasil);renderHasil()}
-    catch(err){alert('Gagal: '+err.message);bu.disabled=false}
+    var labelAsli=bu.textContent;
+    bu.disabled=true;bu.textContent='⏳ Menulis ulang… (10–30 detik)';
+    sibukBar('Menulis ulang soal '+xu.no+'… mohon tunggu');
+    try{
+      var hasilUlang=await tulisUlangBacaan(kunciRubrik(ou.rubrikId),xu.no,xu.skor_maks||0,xu.transkripsi,store.get('model','claude-haiku-5-5'));
+      xu.usulan=Object.assign({baru:true},hasilUlang);
+      store.set('hasil',hasil);
+      sibukBar(null);
+      segarkanDetail(+cu.dataset.i);
+      toast('Usulan baru untuk soal '+xu.no+' siap. Periksa, lalu terima atau tolak.');
+    }catch(err){sibukBar(null);bu.disabled=false;bu.textContent=labelAsli;alert('Gagal: '+err.message)}
     return;
   }
   var b=e.target.closest('.ulang-soal');if(!b)return;
@@ -3490,7 +3515,7 @@ $('#fileUlangSoal').addEventListener('change',async function(){
   if(!files.length||!t)return;
   var o=hasil[t.i],x=o&&o.jawaban[t.j];
   if(!x)return;
-  toast('Menilai ulang soal '+x.no+'...');
+  sibukBar('Menilai ulang soal '+x.no+'… mohon tunggu (10–30 detik)');
   try{
     var pages=[];
     for(var f=0;f<files.length;f++)pages.push(await readBlobURL(files[f],maxSisi()));
@@ -3513,9 +3538,11 @@ $('#fileUlangSoal').addEventListener('change',async function(){
     o.ragu=(o.ragu||[]).filter(function(q){return !raguUntukNo(q,x.no)});
     hitung(o);
     store.set('hasil',hasil);
-    tutupSheet();renderHasil();bukaSheet(t.i);
+    sibukBar(null);
+    segarkanDetail(t.i);
     toast('Soal '+x.no+' sudah dinilai ulang. Periksa hasilnya.');
   }catch(err){
+    sibukBar(null);
     alert('Gagal menilai ulang soal: '+err.message);
   }
 });
