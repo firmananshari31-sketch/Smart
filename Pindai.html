@@ -291,7 +291,7 @@ nav button.nav-sembunyi{display:flex}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#38e1ff"/></linearGradient><linearGradient id="gAmber" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fbbf24"/></linearGradient><filter id="fGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
-<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>Penilai Lembar Jawaban</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v178</span></div></header>
+<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>Penilai Lembar Jawaban</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v179</span></div></header>
 <div id="menuTema" class="menu-tema" role="menu" hidden><button type="button" role="menuitemradio" data-tema="neon" data-neon="cyan">✨ Neon Biru</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="ungu">✨ Neon Ungu</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="hijau">✨ Neon Hijau</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="merah">✨ Neon Merah</button><button type="button" role="menuitemradio" data-tema="light">☀ Terang</button><button type="button" role="menuitemradio" data-tema="dark">🌙 Gelap</button></div>
 <div id="panduan" class="pd" role="dialog" aria-modal="true" aria-labelledby="pdJudul" hidden>
 <div class="pd-top"><button id="pdKembali" type="button">← Kembali</button><b id="pdJudul">Panduan Penilai</b></div>
@@ -625,20 +625,20 @@ nav button.nav-sembunyi{display:flex}
     <label for="rpKelas">Kelas dan mapel</label>
     <select id="rpKelas"></select>
     <div class="row" style="margin-top:8px"><select id="rpBab"><option value="">Semua bab</option></select><select id="rpMateri"><option value="Semua">Semua materi</option></select></div>
-    <div class="row" style="margin-top:10px"><button class="primary" id="rpBuat">✨ Buat catatan untuk siswa yang belum punya</button></div>
-    <p class="hint">Catatan dibuat dari nilai dan catatan perbaikan yang sudah ada. Periksa dan edit sebelum dibagikan. Nama siswa ikut dikirim ke AI agar catatannya personal.</p>
+    <div class="row" style="margin-top:10px" hidden><button class="primary" id="rpBuat">✨ Buat catatan untuk siswa yang belum punya</button></div>
+    <p class="hint" hidden>Catatan dibuat dari nilai dan catatan perbaikan yang sudah ada. Periksa dan edit sebelum dibagikan. Nama siswa ikut dikirim ke AI agar catatannya personal.</p>
     <div class="msg" id="rpMsg"></div>
   </div>
   <div class="card">
     <label for="rpCari">Pilih siswa dan saring</label>
     <select id="rpCari"><option value="">Semua siswa</option></select>
-    <div class="row" style="margin-top:8px"><select id="rpStatus"><option value="semua">Semua status</option><option value="belum">Belum ada catatan</option><option value="sudah">Sudah ada catatan</option></select><select id="rpUrut"><option value="nama">Nama A–Z</option><option value="tinggi">Nilai tertinggi</option><option value="rendah">Nilai terendah</option></select></div>
+    <div class="row" style="margin-top:8px"><select id="rpStatus" hidden><option value="semua">Semua status</option><option value="belum">Belum ada catatan</option><option value="sudah">Sudah ada catatan</option></select><select id="rpUrut"><option value="nama">Nama A–Z</option><option value="tinggi">Nilai tertinggi</option><option value="rendah">Nilai terendah</option></select></div>
     <div class="row" style="margin-top:8px"><button class="primary" id="rpPdfSatu">📄 PDF satu berkas</button><button id="rpZip">📦 ZIP per siswa</button><button id="rpXlsx">📊 Excel</button></div>
     <p class="hint" id="rpJumlah"></p>
   </div>
   <div class="card"><label>Kategori capaian per materi</label><p class="hint" id="rpKatInfo"></p><div id="rpKatBox" class="chips"></div></div>
-  <div class="card"><label>Catatan kolom untuk rapor</label><p class="hint">Kolom kiri untuk capaian tertinggi, kolom kanan untuk bab atau materi yang perlu ditingkatkan. Bisa disalin langsung ke rapor.</p><div id="rpKolom"></div></div>
-  <div id="rpDaftar"></div>
+  <div class="card"><label>Catatan holistik per siswa</label><p class="hint">Satu catatan per siswa, maksimal 300 karakter, siap disalin ke buku rapor. Pilih "Semua bab" untuk rapor semester.</p><div id="rpKolom"></div></div>
+  <div id="rpDaftar" hidden></div>
   <div id="rpSheet" class="sheet-bg" hidden><div class="sheet-card"><div class="sheet-top"><span class="sheet-grip"></span><button id="rpSheetTutup" type="button">Tutup ✕</button></div><b id="rpSheetJudul" style="display:block;margin-bottom:8px"></b><textarea maxlength="8000" id="rpSheetTeks" rows="12"></textarea><p class="hint small" id="rpSheetHitung" style="margin:4px 0 0"></p><p class="hint">Perubahan langsung tersimpan.</p></div></div>
 </section>
 
@@ -5506,8 +5506,7 @@ function rapor2Baris(){
     var tinggiBaku=hi?nama+' menunjukkan penguasaan dalam '+frasaCapaian(hi)+'.':'-';
     var rendahBaku=loTampil?nama+' perlu bimbingan dalam '+frasaCapaian(loTampil)+'.':'-';
     return {ck:ck,nama:nama,nilai:nilai,perBab:perBab,items:it,sigNow:sigRapor(it),meta:simpan,
-      tinggi:simpan.tinggi!=null?simpan.tinggi:tinggiBaku,
-      rendah:simpan.rendah!=null?simpan.rendah:rendahBaku};
+      holistik:simpan.holistik!=null?simpan.holistik:([tinggiBaku,rendahBaku].filter(function(x){return x&&x!=='-'}).join(' ')||'-')};
   });
 }
 /* ---------- Ringkasan kolom: AI berdasarkan capaian per TP ---------- */
@@ -5533,26 +5532,38 @@ async function buatRaporAi(ck,nama,items){
   if(!store.get('key','')) throw new Error('Isi API key dulu di tab Pengaturan.');
   var tps=tpSiswa(items);
   if(!tps.length) throw new Error('Belum ada TP pada hasil '+nama+'.');
-  var hi=tps[0],lo=tps[tps.length-1],pakaiLo=tps.length>1&&lo.pct!==hi.pct;
-  var data={nama:nama,kkm:KKM(),
-    tpTertinggi:{tujuan:hi.teks,capaian:hi.pct,predikat:hi.pred,bukti:alasanRapor(hi,true)},
-    tpTerendah:pakaiLo?{tujuan:lo.teks,capaian:lo.pct,predikat:lo.pred,bukti:alasanRapor(lo,false)}:null};
-  var sistem='Kamu menyusun catatan capaian untuk buku rapor sekolah dasar. Gaya: objektif, profesional, bahasa Indonesia baku, kalimat orang ketiga, tanpa pujian berlebihan. Gunakan hanya data yang diberikan; jangan menambah klaim di luar data. Setiap bagian maksimal 300 karakter. Jawab HANYA dengan JSON: {"tinggi":"...","rendah":"..."}. "tinggi" menyebut tujuan pembelajaran dengan capaian tertinggi dan bukti dari jawaban siswa. "rendah" menyebut tujuan dengan capaian terendah dan saran tindak lanjut singkat; jika data terendah tidak ada, isi "-".';
-  var text=await apiText(sistem,JSON.stringify(data,null,1),700);
-  var j=parseJSON(text);
+  var data={nama:nama,kkm:KKM(),tujuan:tps.slice(0,7).map(function(t){return {tujuan:t.teks,capaian:t.pct,predikat:t.pred,bukti:alasanRapor(t,t.pct>=KKM())}})};
+  var isi=JSON.stringify(data,null,1);
+  var sistem='Tulis SATU paragraf catatan capaian belajar siswa SD untuk buku rapor. Bahasa Indonesia baku, objektif, profesional, kalimat orang ketiga, tanpa pujian berlebihan, tanpa daftar, judul, atau nomor. Sebut tujuan pembelajaran yang paling kuat dan yang paling lemah beserta predikatnya, sertakan bukti dari jawaban bila ada, dan satu saran tindak lanjut singkat jika ada tujuan yang belum tercapai. Gunakan hanya data yang diberikan. Maksimal 300 karakter termasuk spasi, dan selesai pada tanda titik. Jawab hanya dengan teks paragrafnya.';
+  var t=await tulisHolistik(sistem,isi);
+  if(t.length>300) t=await tulisHolistik(sistem+' Pendekkan lagi agar tidak lebih dari 300 karakter.',isi);
+  if(t.length>300) t=potongKalimat(t,300);
   var c=store.get('catatanKolom',{})||{};
-  c[ck]=Object.assign({},c[ck]||{},{tinggi:String(j.tinggi||'-').trim().slice(0,300)||'-',rendah:String(j.rendah||'-').trim().slice(0,300)||'-',sumber:'ai',ditinjau:false,sig:sigRapor(items)});
+  c[ck]=Object.assign({},c[ck]||{},{holistik:t,sumber:'ai',ditinjau:false,sig:sigRapor(items)});
   store.set('catatanKolom',c);
 }
+async function tulisHolistik(sys,isi){
+  ketPotong=false;
+  var t=(await apiText(sys,isi,500)).trim().replace(/^["“']+|["”']+$/g,'');
+  if(ketPotong) throw new Error('teks AI terpotong, coba lagi');
+  if(t.length<20) throw new Error('teks AI terlalu pendek');
+  return t;
+}
+function potongKalimat(t,maks){
+  var potong=t.slice(0,maks);
+  var akhir=potong.lastIndexOf('.');
+  if(akhir>0) return potong.slice(0,akhir+1);
+  var sp=potong.lastIndexOf(' ');
+  return sp>0?potong.slice(0,sp)+'.':potong;
+}
 function statusRapor(r){
-  var m=r.meta||{};
+  var m=r.meta||{},panjang=(m.holistik||'').length>300?' · lebih dari 300 karakter':'';
   if(m.sumber==='ai'){
     if(m.sig!==r.sigNow)return '⚠ Data nilai berubah sejak dibuat AI. Buat ulang.';
-    var panjang=(m.tinggi||'').length>300||(m.rendah||'').length>300;
-    return 'Dibuat AI · '+(m.ditinjau?'sudah ditinjau':'belum ditinjau')+(panjang?' · ada yang melebihi 300 karakter':'');
+    return 'Dibuat AI · '+(m.ditinjau?'sudah ditinjau':'belum ditinjau')+panjang;
   }
-  if(m.tinggi!=null||m.rendah!=null)return 'Diisi manual';
-  return 'Kalimat baku (belum dibuat AI)';
+  if(m.holistik!=null)return 'Diisi manual'+panjang;
+  return 'Belum dibuat AI (memakai kalimat baku)';
 }
 function perluAi(r){var m=r.meta||{};return !(m.sumber==='ai'&&m.sig===r.sigNow)}
 function renderKolom(){
@@ -5560,14 +5571,14 @@ function renderKolom(){
   var rows=rapor2Baris();
   if(!rows.length){box.innerHTML='<p class="hint">Belum ada siswa yang cocok dengan filter.</p>';return}
   var perlu=rows.filter(perluAi).length;
-  var info='<p class="hint small">Menampilkan '+rows.length+' siswa sesuai filter di atas (kelas, bab, materi, cari, status). Bab "Semua bab" berarti rapor semester.</p>'+
+  var info='<p class="hint small">Menampilkan '+rows.length+' siswa sesuai filter di atas.</p>'+
     '<div class="row" style="margin-bottom:8px"><button class="primary" id="rpAiSemua" type="button">✨ Buat AI untuk yang belum ada ('+perlu+')</button></div>';
   box.innerHTML=info+rows.map(function(r){
+    var m=r.meta||{};
     return '<div class="sis" style="padding:10px;margin-bottom:8px" data-kolom="'+esc(r.ck)+'"><div class="sheet-h"><b>'+esc(r.nama)+'</b><span class="small">Nilai '+(r.nilai==null?'–':r.nilai)+'</span></div>'+
-      '<label class="small">Sudah dikuasai</label><textarea rows="2" data-kol="tinggi">'+esc(r.tinggi)+'</textarea>'+
-      '<label class="small">Perlu ditingkatkan</label><textarea rows="2" data-kol="rendah">'+esc(r.rendah)+'</textarea>'+
+      '<label class="small">Catatan holistik (maks. 300 karakter)</label><textarea rows="4" maxlength="300" data-kol="holistik">'+esc(r.holistik)+'</textarea>'+
       '<p class="hint small" style="margin:4px 0">'+esc(statusRapor(r))+'</p>'+
-      '<div class="row"><button type="button" class="rkAi">✨ Buat dengan AI</button><button type="button" class="rkSalin">📋 Salin</button><label class="small"><input type="checkbox" class="rkTinjau"'+((r.meta||{}).ditinjau?' checked':'')+'> Sudah ditinjau</label></div></div>';
+      '<div class="row"><button type="button" class="rkAi">✨ Buat dengan AI</button><button type="button" class="rkSalin">📋 Salin</button><label class="small"><input type="checkbox" class="rkTinjau"'+(m.ditinjau?' checked':'')+'> Sudah ditinjau</label></div></div>';
   }).join('');
 }
 $('#rpKolom').addEventListener('change',function(e){
@@ -5600,8 +5611,7 @@ $('#rpKolom').addEventListener('click',async function(e){
     return;
   }
   if(t.classList.contains('rkSalin')){
-    var a=card.querySelector('[data-kol="tinggi"]').value,b=card.querySelector('[data-kol="rendah"]').value;
-    var teks='Sudah dikuasai: '+a+'\nPerlu ditingkatkan: '+b;
+    var teks=card.querySelector('[data-kol="holistik"]').value;
     try{await navigator.clipboard.writeText(teks);toast('Tersalin')}
     catch(err){prompt('Salin teks ini:',teks)}
   }
@@ -5609,7 +5619,7 @@ $('#rpKolom').addEventListener('click',async function(e){
 $('#rpKolom').addEventListener('input',function(e){
   var t=e.target;if(!t.dataset||!t.dataset.kol)return;
   var ck=t.closest('[data-kolom]').dataset.kolom;
-  var c=store.get('catatanKolom',{});c[ck]=c[ck]||{};c[ck][t.dataset.kol]=t.value;store.set('catatanKolom',c);
+  var c=store.get('catatanKolom',{});c[ck]=c[ck]||{};c[ck][t.dataset.kol]=t.value;if(t.dataset.kol==='holistik')c[ck].sumber='manual';store.set('catatanKolom',c);
 });
 $('#rpBab').addEventListener('change',function(){isiRpFilter();aturNilai({bab:this.value},'rapor');renderRapor()});
 $('#rpMateri').addEventListener('change',function(){aturNilai({materi:this.value==='Semua'?'':this.value},'rapor');renderRapor()});
@@ -5699,8 +5709,7 @@ function rapor2Halaman(doc,r,judul){
   tulis('Nilai akhir: '+(r.nilai==null?'-':r.nilai),10);
   y+=2;tulis('Nilai per bab:',10,'bold');
   Object.keys(r.perBab).sort(function(a,b){return cmpNatural(babPendek(a),babPendek(b))}).forEach(function(bb){tulis('   '+bb+': '+r.perBab[bb],10)});
-  y+=2;tulis('Sudah dikuasai:',10,'bold');tulis(r.tinggi,10);
-  y+=2;tulis('Perlu ditingkatkan:',10,'bold');tulis(r.rendah,10);
+  y+=2;tulis('Catatan holistik:',10,'bold');tulis(r.holistik,10);
   y+=12;tulis('Guru kelas,',10);y+=14;tulis('(................................)',10);
 }
 function rapor2Pdf(rows,judul){
@@ -5715,7 +5724,7 @@ function rapor2Excel(rows){
   babs.sort(function(a,b){return cmpNatural(babPendek(a),babPendek(b))});
   var aoa1=[['Nama','Nilai akhir'].concat(babs)].concat(rows.map(function(r){
     return [r.nama,r.nilai==null?'':r.nilai].concat(babs.map(function(b){return r.perBab[b]==null?'':r.perBab[b]}))}));
-  var aoa2=[['Nama','Sudah dikuasai','Perlu ditingkatkan']].concat(rows.map(function(r){return [r.nama,r.tinggi,r.rendah]}));
+  var aoa2=[['Nama','Catatan holistik']].concat(rows.map(function(r){return [r.nama,r.holistik]}));
   var wb=XLSX.utils.book_new();
   var ws1=XLSX.utils.aoa_to_sheet(aoa1),ws2=XLSX.utils.aoa_to_sheet(aoa2);
   ws2['!cols']=[{wch:24},{wch:60},{wch:60}];
