@@ -291,7 +291,7 @@ nav button.nav-sembunyi{display:flex}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#38e1ff"/></linearGradient><linearGradient id="gAmber" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fbbf24"/></linearGradient><filter id="fGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
-<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>Penilai Lembar Jawaban</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v175</span></div></header>
+<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>Penilai Lembar Jawaban</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v176</span></div></header>
 <div id="menuTema" class="menu-tema" role="menu" hidden><button type="button" role="menuitemradio" data-tema="neon" data-neon="cyan">✨ Neon Biru</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="ungu">✨ Neon Ungu</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="hijau">✨ Neon Hijau</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="merah">✨ Neon Merah</button><button type="button" role="menuitemradio" data-tema="light">☀ Terang</button><button type="button" role="menuitemradio" data-tema="dark">🌙 Gelap</button></div>
 <div id="panduan" class="pd" role="dialog" aria-modal="true" aria-labelledby="pdJudul" hidden>
 <div class="pd-top"><button id="pdKembali" type="button">← Kembali</button><b id="pdJudul">Panduan Penilai</b></div>
@@ -3385,6 +3385,7 @@ function bukaSheet(i){
   wrap.appendChild(det);
   body.appendChild(wrap);
   $('#sheet').hidden=false;document.body.style.overflow='hidden';
+  setTimeout(function(){$$('#sheetBody textarea').forEach(fitKotakSheet)},0);
 }
 function tutupSheet(){
   $('#sheet').hidden=true;$('#sheetBody').innerHTML='';document.body.style.overflow='';
@@ -3392,6 +3393,15 @@ function tutupSheet(){
 }
 $('#sheetTutup').addEventListener('click',tutupSheet);
 $('#sheet').addEventListener('click',function(e){if(e.target===this)tutupSheet()});
+/* Kotak teks di lembar detail menyesuaikan tinggi dengan isinya, supaya tidak terpotong */
+function fitKotakSheet(t){if(!t||t.tagName!=='TEXTAREA')return;t.style.height='auto';t.style.height=(t.scrollHeight+4)+'px'}
+$('#sheet').addEventListener('input',function(e){fitKotakSheet(e.target)});
+new MutationObserver(function(list){list.forEach(function(m){m.addedNodes.forEach(function(n){
+  if(n.nodeType!==1)return;
+  if(n.tagName==='TEXTAREA')fitKotakSheet(n);
+  else n.querySelectorAll&&n.querySelectorAll('textarea').forEach(fitKotakSheet);
+})})}).observe($('#sheetBody'),{childList:true,subtree:true});
+window.addEventListener('resize',function(){$$('#sheetBody textarea').forEach(fitKotakSheet)});
 $('#tab-hasil').addEventListener('click',function(e){
   var card=e.target.closest('.sis');if(!card)return;
   var i=+card.dataset.i;
