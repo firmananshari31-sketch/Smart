@@ -291,7 +291,7 @@ nav button.nav-sembunyi{display:flex}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#38e1ff"/></linearGradient><linearGradient id="gAmber" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fbbf24"/></linearGradient><filter id="fGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
-<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>Penilai Lembar Jawaban</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v177</span></div></header>
+<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>Penilai Lembar Jawaban</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v178</span></div></header>
 <div id="menuTema" class="menu-tema" role="menu" hidden><button type="button" role="menuitemradio" data-tema="neon" data-neon="cyan">✨ Neon Biru</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="ungu">✨ Neon Ungu</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="hijau">✨ Neon Hijau</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="merah">✨ Neon Merah</button><button type="button" role="menuitemradio" data-tema="light">☀ Terang</button><button type="button" role="menuitemradio" data-tema="dark">🌙 Gelap</button></div>
 <div id="panduan" class="pd" role="dialog" aria-modal="true" aria-labelledby="pdJudul" hidden>
 <div class="pd-top"><button id="pdKembali" type="button">← Kembali</button><b id="pdJudul">Panduan Penilai</b></div>
@@ -3486,8 +3486,8 @@ $('#tab-hasil').addEventListener('click',async function(e){
   if(bu){
     var cu=bu.closest('.sis'),iu=bu.closest('.item');if(!cu||!iu)return;
     var ou=hasil[+cu.dataset.i],xu=ou&&ou.jawaban[+iu.dataset.j];if(!xu)return;
-    if(bu.classList.contains('usul-terima')){xu.skor=xu.usulan.skor;xu.alasan=xu.usulan.alasan;xu.diubahGuru=false;delete xu.usulan;hitung(ou);store.set('hasil',hasil);renderHasil();toast('Skor dan alasan diperbarui');return}
-    if(bu.classList.contains('usul-tolak')){delete xu.usulan;store.set('hasil',hasil);renderHasil();return}
+    if(bu.classList.contains('usul-terima')){xu.skor=xu.usulan.skor;xu.alasan=xu.usulan.alasan;xu.diubahGuru=false;delete xu.usulan;hitung(ou);store.set('hasil',hasil);segarkanDetail(+cu.dataset.i);toast('Skor dan alasan diperbarui');return}
+    if(bu.classList.contains('usul-tolak')){delete xu.usulan;store.set('hasil',hasil);segarkanDetail(+cu.dataset.i);return}
     if(!store.get('key','')){alert('Isi API key dulu di tab Pengaturan.');return}
     var labelAsli=bu.textContent;
     bu.disabled=true;bu.textContent='⏳ Menulis ulang… (10–30 detik)';
