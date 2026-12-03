@@ -291,7 +291,7 @@ nav button.nav-sembunyi{display:flex}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#38e1ff"/></linearGradient><linearGradient id="gAmber" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fbbf24"/></linearGradient><filter id="fGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
-<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>Penilai Lembar Jawaban</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v182</span></div></header>
+<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>Penilai Lembar Jawaban</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v184</span></div></header>
 <div id="menuTema" class="menu-tema" role="menu" hidden><button type="button" role="menuitemradio" data-tema="neon" data-neon="cyan">✨ Neon Biru</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="ungu">✨ Neon Ungu</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="hijau">✨ Neon Hijau</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="merah">✨ Neon Merah</button><button type="button" role="menuitemradio" data-tema="light">☀ Terang</button><button type="button" role="menuitemradio" data-tema="dark">🌙 Gelap</button></div>
 <div id="panduan" class="pd" role="dialog" aria-modal="true" aria-labelledby="pdJudul" hidden>
 <div class="pd-top"><button id="pdKembali" type="button">← Kembali</button><b id="pdJudul">Panduan Penilai</b></div>
@@ -5256,12 +5256,14 @@ function tpBaris(tp){
   if(bar.length===1)bar=t.split(/\s(?=\d+[.)]\s)/);
   return bar.map(function(s){return s.replace(/^\d+[.)]\s*|^[-•]\s*/,'').trim()}).filter(function(s){return s.length>3});
 }
-/* TP sebuah hasil: dari hasil itu sendiri, lalu bank TP materi, lalu bank TP bab (berdasarkan mapel dan bab labelnya) */
+/* TP sebuah hasil: dari hasil itu sendiri, lalu TP di form Label (jika mapel dan bab sama), lalu bank TP materi, lalu bank TP bab */
 function tpItem(o){
   var t=String((o&&o.tp)||'').trim();
   if(t)return t;
   var p=pisahLabel(o&&o.label),mb=p.mapel+'|'+p.bab;
   var tm=store.get('tpMateri',{})||{};
+  var ld=store.get('labelDetail',null)||{};
+  if(ld.tp&&String(ld.tp).trim()&&ld.mapel===p.mapel&&ld.bab===p.bab)return String(ld.tp).trim();
   if(o&&o.materi){var tk=tm[mb+'|'+o.materi];if(tk&&String(tk).trim())return String(tk).trim()}
   var bank=(store.get('tpBab',{})||{})[mb];
   if(Array.isArray(bank)&&bank.length)return bank.map(function(x){return String(x).trim()}).filter(Boolean).join('\n');
@@ -5554,10 +5556,11 @@ async function buatRaporAi(ck,nama,items){
   if(!tps.length) throw new Error('Belum ada hasil penilaian untuk '+nama+'.');
   var data={nama:nama,kkm:KKM(),tujuan:tps.slice(0,7).map(function(t){return {tujuan:t.teks,capaian:t.pct,predikat:t.pred,bukti:alasanRapor(t,t.pct>=KKM())}})};
   var isi=JSON.stringify(data,null,1);
-  var sistem='Tulis SATU paragraf catatan capaian belajar siswa SD untuk buku rapor. Bahasa Indonesia baku, objektif, profesional, kalimat orang ketiga, tanpa pujian berlebihan, tanpa daftar, judul, atau nomor. Sebut tujuan pembelajaran yang paling kuat dan yang paling lemah beserta predikatnya, sertakan bukti dari jawaban bila ada, dan satu saran tindak lanjut singkat jika ada tujuan yang belum tercapai. Gunakan hanya data yang diberikan. Maksimal 300 karakter termasuk spasi, dan selesai pada tanda titik. Jawab hanya dengan teks paragrafnya.';
+  var sistem='Tulis SATU paragraf catatan capaian belajar siswa SD untuk buku rapor. Bahasa Indonesia baku, objektif, profesional, kalimat orang ketiga, tanpa pujian berlebihan, tanpa daftar, judul, atau nomor. Sebut bidang atau tujuan yang paling kuat dan yang paling lemah beserta predikatnya (data tujuan bisa berupa tujuan pembelajaran atau nama bab), sertakan bukti dari jawaban bila ada, dan satu saran tindak lanjut singkat jika ada yang belum tercapai. Gunakan hanya data yang diberikan. Jangan pernah menyebut bahwa data, TP, atau rincian tidak tersedia, dan jangan menyebut keterbatasan sistem. Maksimal 300 karakter termasuk spasi, dan selesai pada tanda titik. Jawab hanya dengan teks paragrafnya.';
   var t=await tulisHolistik(sistem,isi);
   if(t.length>300) t=await tulisHolistik(sistem+' Pendekkan lagi agar tidak lebih dari 300 karakter.',isi);
   if(t.length>300) t=potongKalimat(t,300);
+  if(!/[.!?]$/.test(t)) t=potongKalimat(t,300); /* selalu berakhir di kalimat lengkap */
   var c=store.get('catatanKolom',{})||{};
   c[ck]=Object.assign({},c[ck]||{},{holistik:t,sumber:'ai',ditinjau:false,sig:sigRapor(items)});
   store.set('catatanKolom',c);
