@@ -291,7 +291,7 @@ nav button.nav-sembunyi{display:flex}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#38e1ff"/></linearGradient><linearGradient id="gAmber" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fbbf24"/></linearGradient><filter id="fGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
-<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>Penilai Lembar Jawaban</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v187</span></div></header>
+<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>Penilai Lembar Jawaban</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v188</span></div></header>
 <div id="menuTema" class="menu-tema" role="menu" hidden><button type="button" role="menuitemradio" data-tema="neon" data-neon="cyan">✨ Neon Biru</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="ungu">✨ Neon Ungu</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="hijau">✨ Neon Hijau</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="merah">✨ Neon Merah</button><button type="button" role="menuitemradio" data-tema="light">☀ Terang</button><button type="button" role="menuitemradio" data-tema="dark">🌙 Gelap</button></div>
 <div id="panduan" class="pd" role="dialog" aria-modal="true" aria-labelledby="pdJudul" hidden>
 <div class="pd-top"><button id="pdKembali" type="button">← Kembali</button><b id="pdJudul">Panduan Penilai</b></div>
@@ -5541,6 +5541,20 @@ function alasanRapor(g,benar){
   })});
   return out;
 }
+/* Jawaban yang skornya belum penuh pada sebuah TP: bahan kalimat penguatan */
+function kekeliruanTP(g){
+  var out=[],n=0;
+  g.list.forEach(function(o){(o.jawaban||[]).forEach(function(j){
+    if(!(Number(j.skor_maks)>0)||!(Number(j.skor)<Number(j.skor_maks)))return;
+    n++;
+    if(out.length<3){
+      var ket=String(j.alasan||'').trim().slice(0,200);
+      var jw=String(j.transkripsi||'').trim().slice(0,80);
+      out.push(ket||(jw?'jawaban siswa: '+jw:'jawaban belum lengkap'));
+    }
+  })});
+  return {n:n,teks:out};
+}
 async function buatRaporAi(ck,nama,items){
   if(!store.get('key','')) throw new Error('Isi API key dulu di tab Pengaturan.');
   var tps=tpSiswa(items);
@@ -5557,10 +5571,11 @@ async function buatRaporAi(ck,nama,items){
   if(!tps.length) throw new Error('Belum ada hasil penilaian untuk '+nama+'.');
   var kk=KKM();
   var kuasai=tps.filter(function(t){return t.pct>=kk}).sort(function(x,y){return y.pct-x.pct}).slice(0,4);
-  var perlu=tps.filter(function(t){return t.pct<kk}).sort(function(x,y){return x.pct-y.pct}).slice(0,2);
-  var data={nama:nama,sudah_dikuasai:kuasai.map(function(t){return {tujuan:t.teks,bukti:alasanRapor(t,true)}}),perlu_penguatan:perlu.map(function(t){return {tujuan:t.teks,bukti:alasanRapor(t,false)}})};
+  var perlu=tps.map(function(t){var k=kekeliruanTP(t);return {t:t,n:k.n,teks:k.teks}}).filter(function(x){return x.n>0})
+    .sort(function(x,y){return (x.t.pct-y.t.pct)||(y.n-x.n)}).slice(0,2);
+  var data={nama:nama,sudah_dikuasai:kuasai.map(function(t){return {tujuan:t.teks,bukti:alasanRapor(t,true)}}),perlu_penguatan:perlu.map(function(x){return {tujuan:x.t.teks,kekeliruan_pada_jawaban:x.teks}})};
   var isi=JSON.stringify(data,null,1);
-  var sistem='Tulis SATU paragraf deskripsi capaian kompetensi satu mata pelajaran untuk rapor semester murid SD (Kurikulum Merdeka). Data berisi dua daftar: sudah_dikuasai dan perlu_penguatan. Aturan: (1) Awali dengan tujuan dari daftar sudah_dikuasai, sebutkan isinya secara spesifik, mis. Ananda [nama] sudah mampu ... Gunakan sekitar dua pertiga ruang untuk bagian ini. (2) Jika daftar perlu_penguatan berisi data, tutup dengan satu kalimat positif dan memotivasi tentang satu atau dua tujuan di dalamnya, mis. Ananda perlu penguatan dalam ... melalui latihan ... Jika daftar itu kosong, JANGAN menulis bagian kekurangan sama sekali. (3) Jika daftar sudah_dikuasai kosong, awali dengan hal yang sedang berkembang secara positif dari daftar perlu_penguatan, lalu cukup satu fokus penguatan. (4) Bahasa Indonesia baku, kalimat orang ketiga, positif dan memotivasi tetapi jujur, tanpa label negatif, tanpa pujian berlebihan, tanpa daftar atau judul. (5) JANGAN menulis angka nilai, persentase, predikat, KKM, atau jumlah soal. (6) Isi tujuan bisa berupa tujuan pembelajaran atau nama bab; gunakan apa adanya dan jangan pernah menyebut bahwa data, TP, atau rincian tidak tersedia. (7) Maksimal 300 karakter termasuk spasi dan selesai pada tanda titik. Jawab hanya dengan teks paragrafnya.';
+  var sistem='Tulis SATU paragraf deskripsi capaian kompetensi satu mata pelajaran untuk rapor semester murid SD (Kurikulum Merdeka). Data berisi dua daftar: sudah_dikuasai dan perlu_penguatan. Aturan: (1) Awali dengan tujuan dari daftar sudah_dikuasai, sebutkan isinya secara spesifik, mis. Ananda [nama] sudah mampu ... Gunakan sekitar dua pertiga ruang untuk bagian ini. (2) Jika daftar perlu_penguatan berisi data, tutup dengan satu atau dua kalimat positif dan memotivasi yang menjelaskan secara konkret aspek apa yang perlu diperkuat, berdasarkan kekeliruan_pada_jawaban (jawaban yang skornya belum penuh), mis. Ananda perlu penguatan dalam ... terutama saat ..., melalui latihan ... Sebuah tujuan boleh muncul di kedua daftar: tulis dulu yang sudah dikuasai, lalu aspek yang masih perlu diperkuat. Jika daftar perlu_penguatan kosong, JANGAN menulis bagian kekurangan sama sekali. (3) Jika daftar sudah_dikuasai kosong, awali dengan hal yang sedang berkembang secara positif, lalu bagian penguatan. (4) Bahasa Indonesia baku, kalimat orang ketiga, positif dan memotivasi tetapi jujur, tanpa label negatif, tanpa pujian berlebihan, tanpa daftar atau judul. (5) JANGAN menulis angka nilai, skor, persentase, predikat, KKM, atau jumlah soal, dan jangan mengutip jawaban siswa secara harfiah. (6) Isi tujuan bisa berupa tujuan pembelajaran atau nama bab; gunakan apa adanya dan jangan pernah menyebut bahwa data, TP, atau rincian tidak tersedia. (7) Maksimal 300 karakter termasuk spasi dan selesai pada tanda titik. Jawab hanya dengan teks paragrafnya.';
   var t=await tulisHolistik(sistem,isi);
   if(t.length>300) t=await tulisHolistik(sistem+' Pendekkan lagi agar tidak lebih dari 300 karakter.',isi);
   if(t.length>300) t=potongKalimat(t,300);
