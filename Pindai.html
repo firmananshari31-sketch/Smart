@@ -291,7 +291,7 @@ nav button.nav-sembunyi{display:flex}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#38e1ff"/></linearGradient><linearGradient id="gAmber" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fbbf24"/></linearGradient><filter id="fGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
-<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>Penilai Lembar Jawaban</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v184</span></div></header>
+<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>Penilai Lembar Jawaban</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v185</span></div></header>
 <div id="menuTema" class="menu-tema" role="menu" hidden><button type="button" role="menuitemradio" data-tema="neon" data-neon="cyan">✨ Neon Biru</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="ungu">✨ Neon Ungu</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="hijau">✨ Neon Hijau</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="merah">✨ Neon Merah</button><button type="button" role="menuitemradio" data-tema="light">☀ Terang</button><button type="button" role="menuitemradio" data-tema="dark">🌙 Gelap</button></div>
 <div id="panduan" class="pd" role="dialog" aria-modal="true" aria-labelledby="pdJudul" hidden>
 <div class="pd-top"><button id="pdKembali" type="button">← Kembali</button><b id="pdJudul">Panduan Penilai</b></div>
@@ -637,7 +637,7 @@ nav button.nav-sembunyi{display:flex}
     <p class="hint" id="rpJumlah"></p>
   </div>
   <div class="card"><label>Kategori capaian per materi</label><p class="hint" id="rpKatInfo"></p><div id="rpKatBox" class="chips"></div></div>
-  <div class="card"><label>Catatan holistik per siswa</label><p class="hint">Satu catatan per siswa, maksimal 300 karakter, siap disalin ke buku rapor. Pilih "Semua bab" untuk rapor semester.</p><div id="rpKolom"></div></div>
+  <div class="card"><label>Deskripsi capaian per siswa</label><p class="hint">Deskripsi capaian kompetensi untuk rapor: tujuan yang sudah dikuasai dulu, lalu yang perlu penguatan. Maksimal 300 karakter, siap disalin ke buku rapor. Pilih "Semua bab" untuk rapor semester.</p><div id="rpKolom"></div></div>
   <div id="rpDaftar" hidden></div>
   <div id="rpSheet" class="sheet-bg" hidden><div class="sheet-card"><div class="sheet-top"><span class="sheet-grip"></span><button id="rpSheetTutup" type="button">Tutup ✕</button></div><b id="rpSheetJudul" style="display:block;margin-bottom:8px"></b><textarea maxlength="8000" id="rpSheetTeks" rows="12"></textarea><p class="hint small" id="rpSheetHitung" style="margin:4px 0 0"></p><p class="hint">Perubahan langsung tersimpan.</p></div></div>
 </section>
@@ -5556,7 +5556,7 @@ async function buatRaporAi(ck,nama,items){
   if(!tps.length) throw new Error('Belum ada hasil penilaian untuk '+nama+'.');
   var data={nama:nama,kkm:KKM(),tujuan:tps.slice(0,7).map(function(t){return {tujuan:t.teks,capaian:t.pct,predikat:t.pred,bukti:alasanRapor(t,t.pct>=KKM())}})};
   var isi=JSON.stringify(data,null,1);
-  var sistem='Tulis SATU paragraf catatan capaian belajar siswa SD untuk buku rapor. Bahasa Indonesia baku, objektif, profesional, kalimat orang ketiga, tanpa pujian berlebihan, tanpa daftar, judul, atau nomor. Sebut bidang atau tujuan yang paling kuat dan yang paling lemah beserta predikatnya (data tujuan bisa berupa tujuan pembelajaran atau nama bab), sertakan bukti dari jawaban bila ada, dan satu saran tindak lanjut singkat jika ada yang belum tercapai. Gunakan hanya data yang diberikan. Jangan pernah menyebut bahwa data, TP, atau rincian tidak tersedia, dan jangan menyebut keterbatasan sistem. Maksimal 300 karakter termasuk spasi, dan selesai pada tanda titik. Jawab hanya dengan teks paragrafnya.';
+  var sistem='Tulis SATU paragraf deskripsi capaian kompetensi satu mata pelajaran untuk rapor semester murid SD (Kurikulum Merdeka). Aturan: (1) Awali dengan tujuan pembelajaran yang sudah dikuasai murid (capaian di atas atau sama dengan KKM), sebutkan isinya secara spesifik, mis. Ananda [nama] sudah mampu ... (2) Setelah itu, jika ada tujuan yang belum tercapai, sebutkan satu atau dua yang perlu penguatan dengan kalimat positif dan memotivasi, mis. Ananda perlu penguatan dalam ... melalui latihan ... (3) Jika belum ada yang dikuasai, awali dengan hal yang sedang berkembang secara positif. (4) Bahasa Indonesia baku, kalimat orang ketiga, positif dan memotivasi tetapi jujur, tanpa label negatif, tanpa pujian berlebihan, tanpa daftar atau judul. (5) JANGAN menulis angka nilai, persentase, predikat, KKM, atau jumlah soal. (6) Data tujuan bisa berupa tujuan pembelajaran atau nama bab; gunakan apa adanya dan jangan pernah menyebut bahwa data, TP, atau rincian tidak tersedia. (7) Maksimal 300 karakter termasuk spasi dan selesai pada tanda titik. Jawab hanya dengan teks paragrafnya.';
   var t=await tulisHolistik(sistem,isi);
   if(t.length>300) t=await tulisHolistik(sistem+' Pendekkan lagi agar tidak lebih dari 300 karakter.',isi);
   if(t.length>300) t=potongKalimat(t,300);
@@ -5602,7 +5602,7 @@ function renderKolom(){
   box.innerHTML=info+rows.map(function(r){
     var m=r.meta||{};
     return '<div class="sis" style="padding:10px;margin-bottom:8px" data-kolom="'+esc(r.ck)+'"><div class="sheet-h"><b>'+esc(r.nama)+'</b><span class="small">Nilai '+(r.nilai==null?'–':r.nilai)+'</span></div>'+
-      '<label class="small">Catatan holistik (maks. 300 karakter)</label><textarea rows="4" maxlength="300" data-kol="holistik">'+esc(r.holistik)+'</textarea>'+
+      '<label class="small">Deskripsi capaian (maks. 300 karakter)</label><textarea rows="4" maxlength="300" data-kol="holistik">'+esc(r.holistik)+'</textarea>'+
       '<p class="hint small" style="margin:4px 0">'+esc(statusRapor(r))+'</p>'+
       '<div class="row"><button type="button" class="rkAi">✨ Buat dengan AI</button><button type="button" class="rkSalin">📋 Salin</button><label class="small"><input type="checkbox" class="rkTinjau"'+(m.ditinjau?' checked':'')+'> Sudah ditinjau</label></div></div>';
   }).join('');
@@ -5735,7 +5735,7 @@ function rapor2Halaman(doc,r,judul){
   tulis('Nilai akhir: '+(r.nilai==null?'-':r.nilai),10);
   y+=2;tulis('Nilai per bab:',10,'bold');
   Object.keys(r.perBab).sort(function(a,b){return cmpNatural(babPendek(a),babPendek(b))}).forEach(function(bb){tulis('   '+bb+': '+r.perBab[bb],10)});
-  y+=2;tulis('Catatan holistik:',10,'bold');tulis(r.holistik,10);
+  y+=2;tulis('Deskripsi capaian:',10,'bold');tulis(r.holistik,10);
   y+=12;tulis('Guru kelas,',10);y+=14;tulis('(................................)',10);
 }
 function rapor2Pdf(rows,judul){
@@ -5750,7 +5750,7 @@ function rapor2Excel(rows){
   babs.sort(function(a,b){return cmpNatural(babPendek(a),babPendek(b))});
   var aoa1=[['Nama','Nilai akhir'].concat(babs)].concat(rows.map(function(r){
     return [r.nama,r.nilai==null?'':r.nilai].concat(babs.map(function(b){return r.perBab[b]==null?'':r.perBab[b]}))}));
-  var aoa2=[['Nama','Catatan holistik']].concat(rows.map(function(r){return [r.nama,r.holistik]}));
+  var aoa2=[['Nama','Deskripsi capaian']].concat(rows.map(function(r){return [r.nama,r.holistik]}));
   var wb=XLSX.utils.book_new();
   var ws1=XLSX.utils.aoa_to_sheet(aoa1),ws2=XLSX.utils.aoa_to_sheet(aoa2);
   ws2['!cols']=[{wch:24},{wch:60},{wch:60}];
