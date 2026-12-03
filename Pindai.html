@@ -291,7 +291,7 @@ nav button.nav-sembunyi{display:flex}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#38e1ff"/></linearGradient><linearGradient id="gAmber" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fbbf24"/></linearGradient><filter id="fGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
-<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>Penilai Lembar Jawaban</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v188</span></div></header>
+<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>Penilai Lembar Jawaban</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v189</span></div></header>
 <div id="menuTema" class="menu-tema" role="menu" hidden><button type="button" role="menuitemradio" data-tema="neon" data-neon="cyan">✨ Neon Biru</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="ungu">✨ Neon Ungu</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="hijau">✨ Neon Hijau</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="merah">✨ Neon Merah</button><button type="button" role="menuitemradio" data-tema="light">☀ Terang</button><button type="button" role="menuitemradio" data-tema="dark">🌙 Gelap</button></div>
 <div id="panduan" class="pd" role="dialog" aria-modal="true" aria-labelledby="pdJudul" hidden>
 <div class="pd-top"><button id="pdKembali" type="button">← Kembali</button><b id="pdJudul">Panduan Penilai</b></div>
@@ -520,8 +520,18 @@ nav button.nav-sembunyi{display:flex}
   <div id="undoBar" class="card" hidden style="position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:25;margin:0;box-shadow:0 4px 16px rgba(0,0,0,.25)"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><span id="undoTeks"></span><button id="btnBatalHapus" class="primary">Batalkan</button></div></div>
   <p class="small" style="margin:0 0 12px">Excel berisi dua lembar kerja: <b>Rekap</b> (satu baris per siswa) dan <b>Detail</b> (satu baris per soal). Ketuk kartu untuk melihat detail. Semua isian bisa diubah sebelum diunduh atau dicetak.</p>
   <div class="card small" id="biaya" style="margin:0 0 12px"></div>
-  <div class="row" style="margin-bottom:12px"><button id="btnPeriksa">✔ Periksa yang ragu</button></div>
+  <div class="row" style="margin-bottom:12px"><button id="btnPeriksa">✔ Periksa yang ragu</button><button id="btnUlangKunci">🔁 Nilai ulang dengan kunci…</button></div>
   <div id="panelPeriksa" class="card" hidden style="margin-bottom:12px"></div>
+  <div id="panelUlangKunci" class="card" hidden style="margin-bottom:12px">
+    <b>🔁 Nilai ulang semua soal dengan kunci</b>
+    <p class="small" id="ukInfo"></p>
+    <label for="ukKunci">Kunci yang dipakai</label>
+    <select id="ukKunci"></select>
+    <label class="small" style="display:block;margin:8px 0"><input type="checkbox" id="ukLewati" checked style="width:auto"> Lewati soal yang skornya saya ubah manual</label>
+    <label class="small" style="display:block;margin:8px 0"><input type="checkbox" id="ukPerbaikan" checked style="width:auto"> Buat ulang catatan perbaikan siswa</label>
+    <p class="hint">AI menilai dari bacaan tulisan yang sudah tersimpan, tanpa foto. Satu panggilan AI per siswa. Skor manual hanya dikenali jika diubah setelah versi ini. Setelah selesai, hasil bisa dibatalkan.</p>
+    <div class="row"><button id="ukMulai" class="primary">Mulai</button><button id="ukTutup">Tutup</button></div>
+  </div>
   <details id="kalibrasi" class="card" style="margin-bottom:12px">
     <summary><b>Kalibrasi: bandingkan dengan penilaian guru</b></summary>
     <p class="small">Pilih siswa, lalu isi skor versi guru. Aplikasi menghitung seberapa sama dengan penilaian AI.</p>
@@ -1819,7 +1829,7 @@ $('#tpBankBox').addEventListener('click',function(e){
   }
 });
 /* ---------- Halaman Label ---------- */
-var undoSnapLabel=null;
+var undoSnapLabel=null,undoUlangSnap=null;
 function catatLabel(v){
   var lc=store.get('labelCatat',[])||[];
   if(lc.indexOf(v)<0){lc.push(v);store.set('labelCatat',lc)}
@@ -1896,7 +1906,7 @@ function hapusMateriLabel(L,x,beserta){
   undoSnapLabel=snap;undoPasangan=null;undoKunciTeks=null;
   clearTimeout(undoTimer);
   $('#undoTeks').textContent='Materi "'+x+'" dihapus.';
-  $('#undoBar').hidden=false;
+  undoUlangSnap=null;$('#undoBar').hidden=false;
   undoTimer=setTimeout(function(){$('#undoBar').hidden=true;undoSnapLabel=null},10000);
   segarkanLabel();
 }
@@ -1938,7 +1948,7 @@ function hapusLabelBanyak(daftarL,mode,tujuan){
   undoSnapLabel=snap;undoPasangan=null;undoKunciTeks=null;
   clearTimeout(undoTimer);
   $('#undoTeks').textContent=daftarL.length+' label '+(mode==='pindah'?'dipindahkan':'dihapus')+'.';
-  $('#undoBar').hidden=false;
+  undoUlangSnap=null;$('#undoBar').hidden=false;
   undoTimer=setTimeout(function(){$('#undoBar').hidden=true;undoSnapLabel=null},10000);
   segarkanLabel();
 }
@@ -3365,6 +3375,7 @@ function renderHasil(){
         '<textarea class="pb" rows="3" placeholder="Saran perbaikan untuk siswa">'+esc(o.perbaikan||'')+'</textarea>'+
         (o.catatan?'<p class="small">Catatan untuk guru: '+esc(o.catatan)+'</p>':'')+
         '<div class="row" style="margin-top:10px">'+
+          '<button class="ulang-kunci">🔁 Nilai ulang semua soal</button>'+
           '<button class="pr">Cetak (guru)</button>'+
           '<button class="pr2">Cetak (orang tua)</button>'+
           '<button class="bag">📤 Bagikan PDF</button> <button class="lat">📝 Latihan</button> <button class="latdocx">📝 Latihan (Word)</button> <button class="kun">🔑 Kunci</button> <button class="kundocx">🔑 Kunci (Word)</button> <button class="wa">Kirim ke WA</button>'+
@@ -3406,6 +3417,7 @@ $('#tab-hasil').addEventListener('click',function(e){
   var card=e.target.closest('.sis');if(!card)return;
   var i=+card.dataset.i;
   if(e.target.closest('.tg')||(e.target.closest('.sis-h')&&!e.target.closest('input,button,textarea,select'))){bukaSheet(i);return}
+  if(e.target.closest('.ulang-kunci')){tutupSheet();bukaUlangKunci([i]);return}
   if(e.target.closest('.pr')){cetak([hasil[i]],'guru');return}
   if(e.target.closest('.pr2')){cetak([hasil[i]],'orangtua');return}
   if(e.target.closest('.lat')){tombolLatihan(hasil[i]);return}
@@ -3435,6 +3447,7 @@ $('#tab-hasil').addEventListener('input',function(e){
     var item=e.target.closest('.item');var x=o.jawaban[+item.dataset.j];
     if(e.target.value.trim()===''){x.skor=null}
     else{var v=parseFloat(e.target.value);x.skor=isNaN(v)?0:Math.max(0,Math.min(v,x.skor_maks||v))}
+    x.skorManual=true;
     hitung(o);card.querySelector('.tot').textContent=o.total;
   }
   store.set('hasil',hasil);
@@ -3486,7 +3499,7 @@ $('#tab-hasil').addEventListener('click',async function(e){
   if(bu){
     var cu=bu.closest('.sis'),iu=bu.closest('.item');if(!cu||!iu)return;
     var ou=hasil[+cu.dataset.i],xu=ou&&ou.jawaban[+iu.dataset.j];if(!xu)return;
-    if(bu.classList.contains('usul-terima')){xu.skor=xu.usulan.skor;xu.alasan=xu.usulan.alasan;xu.diubahGuru=false;delete xu.usulan;hitung(ou);store.set('hasil',hasil);segarkanDetail(+cu.dataset.i);toast('Skor dan alasan diperbarui');return}
+    if(bu.classList.contains('usul-terima')){xu.skor=xu.usulan.skor;xu.alasan=xu.usulan.alasan;xu.diubahGuru=false;xu.skorManual=false;delete xu.usulan;hitung(ou);store.set('hasil',hasil);segarkanDetail(+cu.dataset.i);toast('Skor dan alasan diperbarui');return}
     if(bu.classList.contains('usul-tolak')){delete xu.usulan;store.set('hasil',hasil);segarkanDetail(+cu.dataset.i);return}
     if(!store.get('key','')){alert('Isi API key dulu di tab Pengaturan.');return}
     var labelAsli=bu.textContent;
@@ -3534,7 +3547,7 @@ $('#fileUlangSoal').addEventListener('change',async function(){
     x.transkripsi=String(r.transkripsi||x.transkripsi||'');
     x.skor=v;
     x.alasan=String(r.alasan||'');
-    x.diubahGuru=false;
+    x.diubahGuru=false;x.skorManual=false;
     o.ragu=(o.ragu||[]).filter(function(q){return !raguUntukNo(q,x.no)});
     hitung(o);
     store.set('hasil',hasil);
@@ -3580,8 +3593,9 @@ $('#panelPeriksa').addEventListener('click',function(e){
   if(t.id==='btnPkSelesai'){
     var q=antrianRagu();var o=hasil[q[periksaPos]];
     this.querySelectorAll('.pk').forEach(function(inp,j){
-      var x=o.jawaban[j],v=inp.value.trim();
+      var x=o.jawaban[j],v=inp.value.trim(),lama=x.skor;
       if(v===''){x.skor=null}else{var n=parseFloat(v);x.skor=isNaN(n)?0:Math.max(0,Math.min(n,x.skor_maks||n))}
+      if(x.skor!==lama)x.skorManual=true;
     });
     hitung(o);
     o.ragu=o.pending>0?['masih ada skor kosong']:[];
@@ -3671,7 +3685,7 @@ function tampilUndoKunci(teksAsli){
   undoPasangan=null;
   undoKunciTeks=teksAsli;
   $('#undoTeks').textContent='Kunci dirapikan.';
-  $('#undoBar').hidden=false;
+  undoUlangSnap=null;$('#undoBar').hidden=false;
   undoTimer=setTimeout(function(){$('#undoBar').hidden=true;undoKunciTeks=null},10000);
 }
 function tampilUndo(pasangan){
@@ -3680,10 +3694,15 @@ function tampilUndo(pasangan){
   undoKunciTeks=null;
   undoPasangan=pasangan;
   $('#undoTeks').textContent=pasangan.length+' hasil dihapus.';
-  $('#undoBar').hidden=false;
+  undoUlangSnap=null;$('#undoBar').hidden=false;
   undoTimer=setTimeout(function(){$('#undoBar').hidden=true;undoPasangan=null},10000);
 }
 $('#btnBatalHapus').addEventListener('click',function(){
+  if(undoUlangSnap){
+    hasil=JSON.parse(undoUlangSnap);store.set('hasil',hasil);undoUlangSnap=null;
+    clearTimeout(undoTimer);$('#undoBar').hidden=true;renderHasil();toast('Penilaian ulang dibatalkan.');
+    return;
+  }
   if(undoSnapLabel){
     var sn=undoSnapLabel;undoSnapLabel=null;
     hasil=JSON.parse(sn.hasil);store.set('hasil',hasil);
@@ -3708,6 +3727,91 @@ $('#btnBatalHapus').addEventListener('click',function(){
   undoPasangan=null;clearTimeout(undoTimer);
   $('#undoBar').hidden=true;
   renderHasil();
+});
+
+/* ---------- Nilai ulang semua soal dengan kunci terpilih, tanpa foto ---------- */
+var ukTarget=null;
+function bukaUlangKunci(idx){
+  var daftar=idx||indeksTampil();
+  if(!daftar.length){alert('Tidak ada hasil yang sesuai filter ini.');return}
+  ukTarget=daftar.slice();
+  var r=ambilRubriks(),aktif=store.get('rubrikAktif','');
+  $('#ukKunci').innerHTML=Object.keys(r).map(function(id){return '<option value="'+esc(id)+'"'+(id===aktif?' selected':'')+'>'+esc(r[id].nama||id)+'</option>'}).join('');
+  var beda=daftar.filter(function(i){return hasil[i].rubrikId&&hasil[i].rubrikId!==aktif}).length;
+  $('#ukInfo').textContent=(daftar.length===1?'Siswa: '+hasil[daftar[0]].nama:daftar.length+' siswa sesuai filter')+'.'+(beda&&daftar.length>1?' '+beda+' di antaranya tadinya dinilai dengan kunci yang berbeda dari kunci aktif.':'');
+  $('#panelUlangKunci').hidden=false;
+  $('#panelUlangKunci').scrollIntoView({behavior:'smooth',block:'start'});
+}
+async function nilaiUlangKunci(idx,rid,lewati,perbaikan){
+  var rub=ambilRubriks()[rid];
+  if(!rub)throw new Error('Kunci tidak ditemukan.');
+  var kunci=String(rub.kunci||'').trim(),kebijakan=String(rub.kebijakan||'').trim();
+  var sys='Kamu membantu guru SD menilai ulang jawaban siswa. Bacaan tulisan siswa pada data sudah final dan dianggap benar: JANGAN membaca ulang, mengubah, atau mengoreksinya. Nilai setiap soal pada daftar soal_dinilai memakai KUNCI JAWABAN dan KEBIJAKAN dari guru di bawah. '+
+    'Jika kunci memuat [terima: ...], jawaban yang artinya sama dengan kata-kata di situ dinilai benar. Jika kunci memuat [umpan: ...] untuk suatu soal dan jawaban siswa belum tepat, pakai kalimat umpan itu (boleh disesuaikan sedikit) di catatan perbaikan siswa. '+
+    'Gunakan nomor soal persis seperti pada data. Skor harus angka dan tidak boleh melebihi skor_maks. soal_terkunci hanya konteks untuk catatan perbaikan dan tidak perlu dinilai. '+
+    'Balas HANYA dengan JSON valid tanpa teks lain dan tanpa markdown: {"jawaban":[{"no":"1","skor":0,"alasan":"deskripsi singkat 1-2 kalimat mengapa skor itu diberikan"}],"perbaikan":"catatan perbaikan untuk siswa, bahasa sederhana dan ramah untuk anak SD (1-3 kalimat); jika semua baik tulis Sudah baik, pertahankan.","catatan":"hal yang perlu diketahui guru, boleh kosong"}.'+
+    '\n\nKEBIJAKAN PENILAIAN (wajib diikuti):\n'+(kebijakan||'(gunakan aturan umum: nilai isi, bukan ejaan)')+
+    '\n\nKUNCI JAWABAN:\n'+(kunci||'(guru belum mengisi kunci; nilai berdasarkan ketepatan jawaban saja)')+contohTeks({contoh:rub.contoh||[]});
+  var model=store.get('model','claude-haiku-5-5'),ok=0,gagal=[];
+  for(var n=0;n<idx.length;n++){
+    var o=hasil[idx[n]];if(!o)continue;
+    sibukBar('Menilai ulang '+(n+1)+' dari '+idx.length+': '+o.nama+'…');
+    var dinilai=[],terkunci=[];
+    o.jawaban.forEach(function(x){
+      var d={no:x.no,skor_maks:x.skor_maks||0,bacaan:x.transkripsi||'(kosong)'};
+      if(lewati&&x.skorManual){d.skor_sekarang=x.skor;terkunci.push(d)}else dinilai.push(d);
+    });
+    if(!dinilai.length&&!perbaikan){ok++;continue}
+    try{
+      var isi=JSON.stringify({nama:o.nama,soal_dinilai:dinilai,soal_terkunci:terkunci},null,1);
+      ketPotong=false;
+      var text=await apiText(sys,isi,Math.min(12000,1500+o.jawaban.length*250),0,model);
+      if(ketPotong)throw new Error('jawaban AI terpotong');
+      var j=parseJSON(text),peta={};
+      (j.jawaban||[]).forEach(function(y){peta[normNo(y.no)]=y});
+      var tidak=[];
+      o.jawaban.forEach(function(x){
+        if(lewati&&x.skorManual)return;
+        var y=peta[normNo(x.no)];
+        if(!y){tidak.push(x.no);return}
+        var v=(y.skor===null||y.skor===undefined||y.skor==='')?null:Number(y.skor);
+        if(v!==null&&(isNaN(v)||v<0))v=0;
+        if(v!==null&&x.skor_maks&&v>x.skor_maks)v=x.skor_maks;
+        x.skor=v;x.alasan=String(y.alasan||'');x.skorManual=false;delete x.usulan;
+      });
+      if(perbaikan&&j.perbaikan!==undefined){o.perbaikan=String(j.perbaikan||'');o.catatan=String(j.catatan||'')}
+      if(tidak.length)o.ragu=(o.ragu||[]).concat('nilai ulang: soal '+tidak.join(', ')+' tidak dinilai, periksa');
+      o.rubrikId=rid;o.fp=fpRubrik(rid);o.diperiksa=false;
+      hitung(o);store.set('hasil',hasil);ok++;
+    }catch(err){gagal.push(o.nama+' ('+(err.message||'gagal')+')')}
+  }
+  return {ok:ok,gagal:gagal};
+}
+function tampilUndoUlang(snap,n){
+  clearTimeout(undoTimer);
+  undoSnapLabel=null;undoKunciTeks=null;undoPasangan=null;undoUlangSnap=snap;
+  $('#undoTeks').textContent=n+' hasil dinilai ulang dengan kunci baru.';
+  $('#undoBar').hidden=false;
+  undoTimer=setTimeout(function(){$('#undoBar').hidden=true;undoUlangSnap=null},20000);
+}
+$('#btnUlangKunci').addEventListener('click',function(){bukaUlangKunci(null)});
+$('#ukTutup').addEventListener('click',function(){$('#panelUlangKunci').hidden=true;ukTarget=null});
+$('#ukMulai').addEventListener('click',async function(){
+  if(!ukTarget||!ukTarget.length)return;
+  if(!store.get('key','')){alert('Isi API key dulu di tab Pengaturan.');return}
+  var rid=$('#ukKunci').value,r=ambilRubriks()[rid];
+  if(!r){alert('Pilih kunci dulu.');return}
+  var lewati=$('#ukLewati').checked,pb=$('#ukPerbaikan').checked;
+  if(!confirm('Nilai ulang '+ukTarget.length+' siswa memakai kunci "'+(r.nama||rid)+'"?\n\nSkor dan alasan akan diganti. Bisa dibatalkan setelah selesai.'))return;
+  var snap=JSON.stringify(hasil),idx=ukTarget.slice(),btn=this,res=null;
+  btn.disabled=true;
+  try{res=await nilaiUlangKunci(idx,rid,lewati,pb)}
+  catch(err){sibukBar(null);btn.disabled=false;alert('Gagal: '+err.message);return}
+  btn.disabled=false;sibukBar(null);
+  $('#panelUlangKunci').hidden=true;ukTarget=null;
+  renderHasil();
+  if(res.ok)tampilUndoUlang(snap,res.ok);
+  if(res.gagal.length)alert('Sebagian belum berhasil dinilai ulang:\n'+res.gagal.join('\n')+'\n\nSiswa lain sudah diperbarui.');
 });
 
 /* ---------- Cetak lembar per siswa ---------- */
