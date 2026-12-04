@@ -291,7 +291,7 @@ nav button.nav-sembunyi{display:flex}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#38e1ff"/></linearGradient><linearGradient id="gAmber" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fbbf24"/></linearGradient><filter id="fGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
-<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>Penilai Lembar Jawaban</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v189</span></div></header>
+<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>Penilai Lembar Jawaban</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v190</span></div></header>
 <div id="menuTema" class="menu-tema" role="menu" hidden><button type="button" role="menuitemradio" data-tema="neon" data-neon="cyan">✨ Neon Biru</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="ungu">✨ Neon Ungu</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="hijau">✨ Neon Hijau</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="merah">✨ Neon Merah</button><button type="button" role="menuitemradio" data-tema="light">☀ Terang</button><button type="button" role="menuitemradio" data-tema="dark">🌙 Gelap</button></div>
 <div id="panduan" class="pd" role="dialog" aria-modal="true" aria-labelledby="pdJudul" hidden>
 <div class="pd-top"><button id="pdKembali" type="button">← Kembali</button><b id="pdJudul">Panduan Penilai</b></div>
@@ -2797,6 +2797,10 @@ function tpTeks(){
   var tp=(store.get('labelDetail',null)||{}).tp||'';
   return tp?'\n\nTUJUAN PEMBELAJARAN:\n'+tp:'';
 }
+/* Aturan catatan perbaikan dan tips per soal, dipakai saat memindai dan saat nilai ulang dengan kunci */
+var ATURAN_CATATAN='"perbaikan" adalah catatan perbaikan untuk orang tua dan siswa: sapaan Ananda, hangat, bahasa Indonesia sederhana tanpa istilah penilaian. Maksimal 3 kalimat dengan urutan: hal yang sudah benar, satu hal yang perlu diperbaiki, lalu satu langkah latihan yang konkret. WAJIB merujuk minimal satu nomor soal, misalnya Pada soal 3, ... Jika ada TUJUAN PEMBELAJARAN, kalimat PERTAMA menyebut TP itu secara singkat dan apakah sudah tercapai, lalu merujuk nomor soal sebagai bukti. Jangan menulis angka skor, doa, kutipan ayat atau hadits, dan jangan mengarang hal yang tidak didukung jawaban siswa. Jika semua jawaban penuh, tulis satu atau dua kalimat apresiasi yang merujuk TP atau nomor soal dan ajakan mempertahankan. '+
+  '"tips" pada setiap jawaban hanya diisi untuk soal yang skornya belum penuh: SATU tips latihan singkat (maksimal 2 kalimat), konkret, sesuai TUJUAN PEMBELAJARAN bila ada, ramah untuk orang tua, tanpa menyebut nilai. Untuk soal yang skornya penuh, isi tips dengan string kosong. '+
+  'Tulis ringkas agar balasan tidak terpotong: alasan maksimal 2 kalimat dan tips maksimal 2 kalimat. ';
 function systemPrompt(){
   var ra=ambilRubrikAktif();
   var rubrik=String(ra.kunci||'').trim();
@@ -2809,9 +2813,9 @@ function systemPrompt(){
   'Jika kunci memuat [umpan: ...] untuk suatu soal dan jawaban siswa belum tepat, pakai kalimat umpan itu (boleh disesuaikan sedikit) di catatan perbaikan siswa. '+
   'Jika guru menyebut nama siswa dalam pesan, pakai nama itu. '+
   'Gunakan nomor soal persis seperti di kunci jawaban (misalnya A1, B2, atau 1) tanpa tanda hubung. Balas HANYA dengan JSON valid, tanpa teks lain dan tanpa markdown, dengan format: '+
-  '{"siswa":[{"nama":"...","jawaban":[{"no":"1","transkripsi":"...","skor":0,"skor_maks":0,"alasan":"deskripsi penilaian"}],"total":0,"maks":0,"perbaikan":"catatan perbaikan untuk siswa","catatan":"catatan untuk guru","ragu":["no 3: tulisan kurang jelas"]}]}. '+
+  '{"siswa":[{"nama":"...","jawaban":[{"no":"1","transkripsi":"...","skor":0,"skor_maks":0,"alasan":"deskripsi penilaian","tips":"tips latihan untuk soal ini, kosong jika skor penuh"}],"total":0,"maks":0,"perbaikan":"catatan perbaikan untuk orang tua dan siswa","catatan":"catatan untuk guru","ragu":["no 3: tulisan kurang jelas"]}]}. '+
   '"alasan" adalah deskripsi singkat (1-2 kalimat) mengapa skor itu diberikan, misalnya apa yang sudah benar dan apa yang masih kurang. '+
-  '"perbaikan" adalah catatan perbaikan untuk siswa: hal yang perlu diperbaiki atau dipelajari lagi, dengan bahasa sederhana dan ramah untuk anak SD (1-3 kalimat); jika semua jawaban sudah baik tulis "Sudah baik, pertahankan." '+
+  ATURAN_CATATAN+
   '"catatan" hanya untuk hal yang perlu diketahui guru dan boleh dikosongkan. '+
   'Jika lembar berisi soal tercetak, abaikan teks soal dan pilihan yang tercetak, dan nilai hanya tanda serta tulisan siswa. Skor harus berupa angka dan tidak boleh melebihi skor_maks. Jika lembar kosong atau bukan lembar jawaban, kembalikan {"siswa":[]}.'+
   tpTeks()+'\n\nKEBIJAKAN PENILAIAN (wajib diikuti):\n'+(kebijakan||'(gunakan aturan umum: nilai isi, bukan ejaan)')+
@@ -2827,7 +2831,7 @@ async function nilaiSiswa(a,model){
     return {type:'image',source:{type:'base64',media_type:'image/jpeg',data:d.split(',')[1]}};
   });
   content.push({type:'text',text:'Nama siswa: '+a.nama+'. Lembar ini terdiri dari '+a.pages.length+' halaman, semuanya jawaban siswa yang sama. Nilai sesuai rubrik.'});
-  var err=null,terpotongAkhir=false,batas=a.pages.length>=3?12000:8000;
+  var err=null,terpotongAkhir=false,batas=a.pages.length>=3?16000:12000;
   for(var k=0;k<2;k++){
     ketPotong=false;
     var text=await apiText(systemPrompt(),content,batas,0,model);
@@ -2849,7 +2853,10 @@ function normalisasi(s,label,list,namaPilihan){
   var jw=(s.jawaban||[]).map(function(x){
     var maks=Number(x.skor_maks)||0,skor=(x.skor===null||x.skor===undefined||x.skor==='')?null:(Number(x.skor)||0);
     if(skor!==null&&maks&&skor>maks)skor=maks;
-    return {no:normNo(x.no),transkripsi:x.transkripsi||'',skor:skor,skor_maks:maks,alasan:x.alasan||''};
+    var r={no:normNo(x.no),transkripsi:x.transkripsi||'',skor:skor,skor_maks:maks,alasan:x.alasan||''};
+    var tp=String(x.tips||'').trim();
+    if(tp&&(skor===null||!maks||skor<maks))r.tips=tp;
+    return r;
   });
   var ragu=(s.ragu||[]).slice();
   var nama;
@@ -3536,7 +3543,9 @@ $('#fileUlangSoal').addEventListener('change',async function(){
     content.push({type:'text',text:'Nama siswa: '+o.nama+'. Nilai HANYA soal nomor '+x.no+' (skor maksimal '+x.skor_maks+'). Abaikan soal lain.'});
     var sys=systemPrompt()+'\n\nPERINTAH KHUSUS: Nilai HANYA soal nomor '+x.no+' dari lembar ini. Balas JSON dengan satu objek siswa, dan array "jawaban" berisi satu item untuk nomor '+x.no+' saja.';
     var model=store.get('model','claude-haiku-5-5');
-    var text=await apiText(sys,content,4000,0,model);
+    ketPotong=false;
+    var text=await apiText(sys,content,8000,0,model);
+    if(ketPotong)throw new Error('jawaban AI terpotong, coba lagi');
     var hasilJson=parseJSON(text);
     var r=((hasilJson.siswa||[])[0]||{jawaban:[]}).jawaban||[];
     r=r.filter(function(y){return normNo(y.no)===normNo(x.no)})[0];
@@ -3547,6 +3556,8 @@ $('#fileUlangSoal').addEventListener('change',async function(){
     x.transkripsi=String(r.transkripsi||x.transkripsi||'');
     x.skor=v;
     x.alasan=String(r.alasan||'');
+    var tpU=String(r.tips||'').trim();
+    if(tpU&&(x.skor===null||!x.skor_maks||x.skor<x.skor_maks))x.tips=tpU;else delete x.tips;
     x.diubahGuru=false;x.skorManual=false;
     o.ragu=(o.ragu||[]).filter(function(q){return !raguUntukNo(q,x.no)});
     hitung(o);
@@ -3749,7 +3760,7 @@ async function nilaiUlangKunci(idx,rid,lewati,perbaikan){
   var sys='Kamu membantu guru SD menilai ulang jawaban siswa. Bacaan tulisan siswa pada data sudah final dan dianggap benar: JANGAN membaca ulang, mengubah, atau mengoreksinya. Nilai setiap soal pada daftar soal_dinilai memakai KUNCI JAWABAN dan KEBIJAKAN dari guru di bawah. '+
     'Jika kunci memuat [terima: ...], jawaban yang artinya sama dengan kata-kata di situ dinilai benar. Jika kunci memuat [umpan: ...] untuk suatu soal dan jawaban siswa belum tepat, pakai kalimat umpan itu (boleh disesuaikan sedikit) di catatan perbaikan siswa. '+
     'Gunakan nomor soal persis seperti pada data. Skor harus angka dan tidak boleh melebihi skor_maks. soal_terkunci hanya konteks untuk catatan perbaikan dan tidak perlu dinilai. '+
-    'Balas HANYA dengan JSON valid tanpa teks lain dan tanpa markdown: {"jawaban":[{"no":"1","skor":0,"alasan":"deskripsi singkat 1-2 kalimat mengapa skor itu diberikan"}],"perbaikan":"catatan perbaikan untuk siswa, bahasa sederhana dan ramah untuk anak SD (1-3 kalimat); jika semua baik tulis Sudah baik, pertahankan.","catatan":"hal yang perlu diketahui guru, boleh kosong"}.'+
+    'Balas HANYA dengan JSON valid tanpa teks lain dan tanpa markdown: {"jawaban":[{"no":"1","skor":0,"alasan":"deskripsi singkat 1-2 kalimat mengapa skor itu diberikan","tips":"tips latihan untuk soal ini, kosong jika skor penuh"}],"perbaikan":"catatan perbaikan untuk orang tua dan siswa","catatan":"hal yang perlu diketahui guru, boleh kosong"}. '+ATURAN_CATATAN+tpTeks()+
     '\n\nKEBIJAKAN PENILAIAN (wajib diikuti):\n'+(kebijakan||'(gunakan aturan umum: nilai isi, bukan ejaan)')+
     '\n\nKUNCI JAWABAN:\n'+(kunci||'(guru belum mengisi kunci; nilai berdasarkan ketepatan jawaban saja)')+contohTeks({contoh:rub.contoh||[]});
   var model=store.get('model','claude-haiku-5-5'),ok=0,gagal=[];
@@ -3765,7 +3776,7 @@ async function nilaiUlangKunci(idx,rid,lewati,perbaikan){
     try{
       var isi=JSON.stringify({nama:o.nama,soal_dinilai:dinilai,soal_terkunci:terkunci},null,1);
       ketPotong=false;
-      var text=await apiText(sys,isi,Math.min(12000,1500+o.jawaban.length*250),0,model);
+      var text=await apiText(sys,isi,Math.min(16000,3000+o.jawaban.length*450),0,model);
       if(ketPotong)throw new Error('jawaban AI terpotong');
       var j=parseJSON(text),peta={};
       (j.jawaban||[]).forEach(function(y){peta[normNo(y.no)]=y});
@@ -3778,6 +3789,8 @@ async function nilaiUlangKunci(idx,rid,lewati,perbaikan){
         if(v!==null&&(isNaN(v)||v<0))v=0;
         if(v!==null&&x.skor_maks&&v>x.skor_maks)v=x.skor_maks;
         x.skor=v;x.alasan=String(y.alasan||'');x.skorManual=false;delete x.usulan;
+        var tpK=String(y.tips||'').trim();
+        if(tpK&&(v===null||!x.skor_maks||v<x.skor_maks))x.tips=tpK;else delete x.tips;
       });
       if(perbaikan&&j.perbaikan!==undefined){o.perbaikan=String(j.perbaikan||'');o.catatan=String(j.catatan||'')}
       if(tidak.length)o.ragu=(o.ragu||[]).concat('nilai ulang: soal '+tidak.join(', ')+' tidak dinilai, periksa');
