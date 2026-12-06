@@ -291,7 +291,7 @@ nav button.nav-sembunyi{display:flex}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#38e1ff"/></linearGradient><linearGradient id="gAmber" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fbbf24"/></linearGradient><filter id="fGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
-<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>Penilai Lembar Jawaban</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v191</span></div></header>
+<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>Penilai Lembar Jawaban</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v192</span></div></header>
 <div id="menuTema" class="menu-tema" role="menu" hidden><button type="button" role="menuitemradio" data-tema="neon" data-neon="cyan">✨ Neon Biru</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="ungu">✨ Neon Ungu</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="hijau">✨ Neon Hijau</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="merah">✨ Neon Merah</button><button type="button" role="menuitemradio" data-tema="light">☀ Terang</button><button type="button" role="menuitemradio" data-tema="dark">🌙 Gelap</button></div>
 <div id="panduan" class="pd" role="dialog" aria-modal="true" aria-labelledby="pdJudul" hidden>
 <div class="pd-top"><button id="pdKembali" type="button">← Kembali</button><b id="pdJudul">Panduan Penilai</b></div>
@@ -2766,6 +2766,13 @@ function renderHargaModel(){
   renderBiaya();
 }
 var ketPotong=false;
+/* Penanda catatan perbaikan usang: dibuat dari skor lain daripada skor sekarang */
+function sigNilai(o){return (o.jawaban||[]).map(function(x){return normNo(x.no)+':'+(x.skor==null?'':x.skor)}).join('|')}
+function usangPerbaikan(o){return !!(o&&o.perbaikan&&o.perbaikanSig!==undefined&&o.perbaikanSig!==sigNilai(o))}
+function updateTulisLabel(){
+  var n=hasil.filter(usangPerbaikan).length;
+  var b=$('#btnTulis');if(b)b.textContent=n?'🪄 Tulis ulang catatan (AI) · '+n+' usang':'🪄 Tulis ulang catatan (AI)';
+}
 /* Kalimat lengkap: true jika teks berakhir pada tanda baca akhir kalimat */
 function kalimatLengkap(t){return /[.!?]["'”’)]*\s*$/.test(String(t||'').trim())}
 function apiText(system,content,maxTokens,attempt,model,grown){
@@ -2794,10 +2801,11 @@ function apiText(system,content,maxTokens,attempt,model,grown){
   });
 }
 var MAX_CONTOH=10;
-function contohTeks(ra){
-  if(!ra.contoh||!ra.contoh.length)return '';
+function contohTeks(ra,noSoal){
+  var daftar=(ra.contoh||[]).filter(function(c){return !noSoal||normNo(c.no)===normNo(noSoal)});
+  if(!daftar.length)return '';
   return '\n\nCONTOH PENILAIAN GURU (jawaban yang serupa harus diberi skor yang serupa):\n'+
-    ra.contoh.map(function(c){return '- Soal '+c.no+', tulisan "'+c.transkripsi+'" diberi skor '+c.skor+' dari '+c.skor_maks+'. Alasan guru: '+c.alasan}).join('\n');
+    daftar.map(function(c){return '- Soal '+c.no+', tulisan "'+c.transkripsi+'" diberi skor '+c.skor+' dari '+c.skor_maks+'. Alasan guru: '+c.alasan}).join('\n');
 }
 function tpTeks(){
   var tp=(store.get('labelDetail',null)||{}).tp||'';
@@ -2807,7 +2815,7 @@ function tpTeks(){
 var ATURAN_CATATAN='"perbaikan" adalah catatan perbaikan untuk orang tua dan siswa: sapaan Ananda, hangat, bahasa Indonesia sederhana tanpa istilah penilaian. Maksimal 3 kalimat dengan urutan: hal yang sudah benar, satu hal yang perlu diperbaiki, lalu satu langkah latihan yang konkret. WAJIB merujuk minimal satu nomor soal, misalnya Pada soal 3, ... Jika ada TUJUAN PEMBELAJARAN, kalimat PERTAMA menyebut TP itu secara singkat dan apakah sudah tercapai, lalu merujuk nomor soal sebagai bukti. Jangan menulis angka skor, doa, kutipan ayat atau hadits, dan jangan mengarang hal yang tidak didukung jawaban siswa. Jika semua jawaban penuh, tulis satu atau dua kalimat apresiasi yang merujuk TP atau nomor soal dan ajakan mempertahankan. '+
   '"tips" pada setiap jawaban hanya diisi untuk soal yang skornya belum penuh: SATU tips latihan singkat (maksimal 2 kalimat), konkret, sesuai TUJUAN PEMBELAJARAN bila ada, ramah untuk orang tua, tanpa menyebut nilai. Untuk soal yang skornya penuh, isi tips dengan string kosong. '+
   'Tulis ringkas agar balasan tidak terpotong: alasan maksimal 2 kalimat dan tips maksimal 2 kalimat. ';
-function systemPrompt(){
+function systemPrompt(noSoal){
   var ra=ambilRubrikAktif();
   var rubrik=String(ra.kunci||'').trim();
   var kebijakan=String(ra.kebijakan||'').trim();
@@ -2825,7 +2833,7 @@ function systemPrompt(){
   '"catatan" hanya untuk hal yang perlu diketahui guru dan boleh dikosongkan. '+
   'Jika lembar berisi soal tercetak, abaikan teks soal dan pilihan yang tercetak, dan nilai hanya tanda serta tulisan siswa. Skor harus berupa angka dan tidak boleh melebihi skor_maks. Jika lembar kosong atau bukan lembar jawaban, kembalikan {"siswa":[]}.'+
   tpTeks()+'\n\nKEBIJAKAN PENILAIAN (wajib diikuti):\n'+(kebijakan||'(gunakan aturan umum: nilai isi, bukan ejaan)')+
-  '\n\nKUNCI JAWABAN:\n'+(rubrik||'(guru belum mengisi kunci; nilai berdasarkan ketepatan jawaban saja)')+contohTeks(ra);
+  '\n\nKUNCI JAWABAN:\n'+(rubrik||'(guru belum mengisi kunci; nilai berdasarkan ketepatan jawaban saja)')+contohTeks(ra,noSoal);
 }
 function parseJSON(t){
   var a=t.indexOf('{'),b=t.lastIndexOf('}');
@@ -2876,7 +2884,7 @@ function normalisasi(s,label,list,namaPilihan){
     nama=c.nama;
     if(!c.ok)ragu.unshift('nama "'+(s.nama||'')+'" tidak ada di daftar siswa, periksa');
   }
-  var ldR=store.get('labelDetail',null)||{};var o={id:Date.now()+Math.random(),label:label,materi:ldR.materi||'',tp:ldR.tp||'',nama:nama,jawaban:jw,perbaikan:s.perbaikan||'',catatan:s.catatan||'',ragu:ragu};
+  var ldR=store.get('labelDetail',null)||{};var o={id:Date.now()+Math.random(),label:label,materi:ldR.materi||'',tp:ldR.tp||'',nama:nama,jawaban:jw,perbaikan:s.perbaikan||'',perbaikanSig:sigNilai({jawaban:jw}),catatan:s.catatan||'',ragu:ragu};
   hitung(o);return o;
 }
 function hitung(o){
@@ -3344,7 +3352,7 @@ function analisisHtml(list){
 }
 function renderHasil(){
   filterCari=isiDaftarNama($('#cariHasil'),daftarNamaHasil());
-  updatePeriksaLabel();
+  updatePeriksaLabel();updateTulisLabel();
   var jumlahAktif=(filterAktif!==null?1:0)+(filterMapel!==null?1:0)+(filterStatus!=='semua'?1:0)+(filterCari.trim()?1:0)+(urutHasil!=='nama'?1:0);
   $('#panelSum').textContent='Filter & urutan'+(jumlahAktif?' · '+jumlahAktif+' aktif':'');
   renderBiaya();
@@ -3385,7 +3393,7 @@ function renderHasil(){
             '<div class="row" style="margin-top:4px;flex-wrap:wrap"><button class="ulang-soal">✨ Nilai ulang soal ini (AI)</button><button class="jdk">Jadikan contoh penilaian</button></div>'+'</div>';
         }).join('')+
         '<label style="margin-top:10px">Catatan perbaikan untuk siswa</label>'+
-        '<textarea class="pb" rows="3" placeholder="Saran perbaikan untuk siswa">'+esc(o.perbaikan||'')+'</textarea>'+
+        (usangPerbaikan(o)?'<div class="flag">⚠ Catatan perbaikan ini dibuat sebelum skor berubah. Tekan 🪄 Tulis ulang catatan untuk memperbarui.</div>':'')+'<textarea class="pb" rows="3" placeholder="Saran perbaikan untuk siswa">'+esc(o.perbaikan||'')+'</textarea>'+
         (o.catatan?'<p class="small">Catatan untuk guru: '+esc(o.catatan)+'</p>':'')+
         '<div class="row" style="margin-top:10px">'+
           '<button class="ulang-kunci">🔁 Nilai ulang semua soal</button>'+
@@ -3471,20 +3479,21 @@ function raguUntukNo(r,no){
   return new RegExp('(^|[^A-Z0-9])'+n+'([^A-Z0-9]|$)','i').test(String(r));
 }
 function kunciRubrik(id){var r=(store.get('rubriks',{})||{})[id];return r&&r.kunci?r.kunci:''}
-async function tulisUlangBacaan(kunci,no,skorMaks,transkripsi,model){
-  var sys='Kamu membantu guru menilai tulisan tangan siswa SD. Bacaan tulisan di bawah sudah dikoreksi guru dan harus dianggap benar. Nilai HANYA soal nomor '+no+' memakai kunci jawaban berikut. Skor maksimal soal ini '+skorMaks+'. Balas JSON saja dengan format {"skor": angka, "alasan": "satu sampai dua kalimat singkat dalam bahasa Indonesia yang menjelaskan apa yang sudah benar atau masih kurang"}. Jangan memakai tanda kutip ganda di dalam alasan.';
+async function tulisUlangBacaan(kunci,no,skorMaks,transkripsi,model,tp){
+  var sys='Kamu membantu guru menilai tulisan tangan siswa SD. Bacaan tulisan di bawah sudah dikoreksi guru dan harus dianggap benar. Nilai HANYA soal nomor '+no+' memakai kunci jawaban berikut. Skor maksimal soal ini '+skorMaks+'. Balas JSON saja dengan format {"skor": angka, "alasan": "satu sampai dua kalimat singkat dalam bahasa Indonesia yang menjelaskan apa yang sudah benar atau masih kurang", "tips": "satu tips latihan singkat maksimal 2 kalimat untuk orang tua; isi kosong jika skor penuh"}. Jangan memakai tanda kutip ganda di dalam teks.';
+  if(tp)sys+=' Sesuaikan tips dengan TUJUAN PEMBELAJARAN berikut: '+tp;
   var isi='Kunci jawaban:\n'+String(kunci||'').slice(0,6000)+'\n\nBacaan tulisan siswa untuk soal nomor '+no+':\n'+(transkripsi||'(kosong)');
   ketPotong=false;
-  var text=await apiText(sys,isi,800,0,model);
+  var text=await apiText(sys,isi,1500,0,model);
   if(ketPotong)throw new Error('jawaban AI terpotong, coba lagi.');
   var j=parseJSON(text);
   var v=(j.skor===null||j.skor===undefined||j.skor==='')?null:Number(j.skor);
   if(v!==null&&(isNaN(v)||v<0))v=0;
   if(v!==null&&v>skorMaks)v=skorMaks;
-  return {skor:v,alasan:String(j.alasan||'').trim()};
+  return {skor:v,alasan:String(j.alasan||'').trim(),tips:String(j.tips||'').trim()};
 }
 function usulanHTML(x,attr){
-  if(x.usulan)return '<div class="flag">'+(x.usulan.baru?'<b>Usulan baru.</b> ':'')+'Usulan AI: skor '+(x.usulan.skor==null?'kosong':x.usulan.skor)+' (sekarang '+(x.skor==null?'kosong':x.skor)+'). Alasan: '+esc(x.usulan.alasan)+'</div>'+
+  if(x.usulan)return '<div class="flag">'+(x.usulan.baru?'<b>Usulan baru.</b> ':'')+'Usulan AI: skor '+(x.usulan.skor==null?'kosong':x.usulan.skor)+' (sekarang '+(x.skor==null?'kosong':x.skor)+'). Alasan: '+esc(x.usulan.alasan)+(x.usulan.tips?'<br><b>Tips:</b> '+esc(x.usulan.tips):'')+'</div>'+
     '<div class="row" style="margin-top:4px"><button type="button" class="usul-terima" '+attr+'>Terima usulan</button><button type="button" class="usul-tolak" '+attr+'>Tolak</button></div>';
   if(x.transkripsi)return '<button type="button" class="tulis-ulang" '+attr+' style="margin-top:4px">✨ Tulis ulang alasan dan skor (AI)</button>';
   return '';
@@ -3512,14 +3521,14 @@ $('#tab-hasil').addEventListener('click',async function(e){
   if(bu){
     var cu=bu.closest('.sis'),iu=bu.closest('.item');if(!cu||!iu)return;
     var ou=hasil[+cu.dataset.i],xu=ou&&ou.jawaban[+iu.dataset.j];if(!xu)return;
-    if(bu.classList.contains('usul-terima')){xu.skor=xu.usulan.skor;xu.alasan=xu.usulan.alasan;xu.diubahGuru=false;xu.skorManual=false;delete xu.usulan;hitung(ou);store.set('hasil',hasil);segarkanDetail(+cu.dataset.i);toast('Skor dan alasan diperbarui');return}
+    if(bu.classList.contains('usul-terima')){xu.skor=xu.usulan.skor;xu.alasan=xu.usulan.alasan;var tpT=String(xu.usulan.tips||'').trim();if(tpT&&(xu.skor===null||!xu.skor_maks||xu.skor<xu.skor_maks))xu.tips=tpT;else delete xu.tips;xu.diubahGuru=false;xu.skorManual=false;delete xu.usulan;hitung(ou);store.set('hasil',hasil);segarkanDetail(+cu.dataset.i);toast('Skor dan alasan diperbarui');return}
     if(bu.classList.contains('usul-tolak')){delete xu.usulan;store.set('hasil',hasil);segarkanDetail(+cu.dataset.i);return}
     if(!store.get('key','')){alert('Isi API key dulu di tab Pengaturan.');return}
     var labelAsli=bu.textContent;
     bu.disabled=true;bu.textContent='⏳ Menulis ulang… (10–30 detik)';
     sibukBar('Menulis ulang soal '+xu.no+'… mohon tunggu');
     try{
-      var hasilUlang=await tulisUlangBacaan(kunciRubrik(ou.rubrikId),xu.no,xu.skor_maks||0,xu.transkripsi,store.get('model','claude-haiku-5-5'));
+      var hasilUlang=await tulisUlangBacaan(kunciRubrik(ou.rubrikId),xu.no,xu.skor_maks||0,xu.transkripsi,store.get('model','claude-haiku-5-5'),tpCatatan(ou));
       xu.usulan=Object.assign({baru:true},hasilUlang);
       store.set('hasil',hasil);
       sibukBar(null);
@@ -3547,7 +3556,7 @@ $('#fileUlangSoal').addEventListener('change',async function(){
     for(var f=0;f<files.length;f++)pages.push(await readBlobURL(files[f],maxSisi()));
     var content=pages.map(function(d){return {type:'image',source:{type:'base64',media_type:'image/jpeg',data:d.split(',')[1]}}});
     content.push({type:'text',text:'Nama siswa: '+o.nama+'. Nilai HANYA soal nomor '+x.no+' (skor maksimal '+x.skor_maks+'). Abaikan soal lain.'});
-    var sys=systemPrompt()+'\n\nPERINTAH KHUSUS: Nilai HANYA soal nomor '+x.no+' dari lembar ini. Balas JSON dengan satu objek siswa, dan array "jawaban" berisi satu item untuk nomor '+x.no+' saja.';
+    var sys=systemPrompt(x.no)+'\n\nPERINTAH KHUSUS: Nilai HANYA soal nomor '+x.no+' dari lembar ini. Balas JSON dengan satu objek siswa, dan array "jawaban" berisi satu item untuk nomor '+x.no+' saja.';
     var model=store.get('model','claude-haiku-5-5');
     ketPotong=false;
     var text=await apiText(sys,content,8000,0,model);
@@ -3798,7 +3807,7 @@ async function nilaiUlangKunci(idx,rid,lewati,perbaikan){
         var tpK=String(y.tips||'').trim();
         if(tpK&&(v===null||!x.skor_maks||v<x.skor_maks))x.tips=tpK;else delete x.tips;
       });
-      if(perbaikan&&j.perbaikan!==undefined){o.perbaikan=String(j.perbaikan||'');o.catatan=String(j.catatan||'')}
+      if(perbaikan&&j.perbaikan!==undefined){o.perbaikan=String(j.perbaikan||'');o.catatan=String(j.catatan||'');o.perbaikanSig=sigNilai(o)}
       if(tidak.length)o.ragu=(o.ragu||[]).concat('nilai ulang: soal '+tidak.join(', ')+' tidak dinilai, periksa');
       o.rubrikId=rid;o.fp=fpRubrik(rid);o.diperiksa=false;
       hitung(o);store.set('hasil',hasil);ok++;
@@ -4402,6 +4411,7 @@ $('#tulisOpsi').addEventListener('click',function(e){
   var b=e.target.closest('.tulisPilih');if(!b)return;
   var o=tulisQueue[tulisIdx];
   o.perbaikan=tulisVar[+b.dataset.i];
+  o.perbaikanSig=sigNilai(o);
   o.jawaban.forEach(function(x){if(tulisTips[normNo(x.no)])x.tips=tulisTips[normNo(x.no)]});
   store.set('hasil',hasil);
   tulisIdx++;tulisNext();
@@ -4565,7 +4575,6 @@ function jadikanContoh(i,j){
   var o=hasil[i],x=o.jawaban[j];
   var id=ambilRubrikAktif().id,rs=ambilRubriks();
   rs[id].contoh=rs[id].contoh||[];
-  if(rs[id].contoh.length>=MAX_CONTOH){alert('Contoh penilaian sudah '+MAX_CONTOH+'. Hapus salah satu dulu.');return}
   var sama=rs[id].contoh.some(function(c){return c.no===x.no&&c.transkripsi===x.transkripsi});
   if(sama){alert('Jawaban ini sudah ada sebagai contoh.');return}
   rs[id].contoh.push({no:x.no,transkripsi:x.transkripsi,skor:x.skor,skor_maks:x.skor_maks,alasan:x.alasan});
@@ -4576,7 +4585,7 @@ function renderContoh(){
   var box=$('#daftarContoh');
   var c=ambilRubrikAktif().contoh||[];
   if(!c.length){box.innerHTML='<span>Belum ada contoh penilaian. Di kartu siswa, tekan "Jadikan contoh penilaian" pada jawaban yang sudah tepat dinilai.</span>';return}
-  box.innerHTML='<b>Contoh penilaian guru ('+c.length+' dari '+MAX_CONTOH+'):</b>'+
+  box.innerHTML='<b>Contoh penilaian guru ('+c.length+'):</b>'+
     c.map(function(x,k){return '<div style="margin-top:4px">No '+esc(x.no)+' · "'+esc(x.transkripsi)+'" → '+x.skor+'/'+x.skor_maks+' <button class="hapusContoh" data-k="'+k+'">Hapus</button></div>'}).join('');
 }
 $('#daftarContoh').addEventListener('click',function(e){
