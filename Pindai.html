@@ -291,7 +291,7 @@ nav button.nav-sembunyi{display:flex}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#38e1ff"/></linearGradient><linearGradient id="gAmber" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fbbf24"/></linearGradient><filter id="fGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
-<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>Penilai Lembar Jawaban</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v192</span></div></header>
+<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>Penilai Lembar Jawaban</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v193</span></div></header>
 <div id="menuTema" class="menu-tema" role="menu" hidden><button type="button" role="menuitemradio" data-tema="neon" data-neon="cyan">✨ Neon Biru</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="ungu">✨ Neon Ungu</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="hijau">✨ Neon Hijau</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="merah">✨ Neon Merah</button><button type="button" role="menuitemradio" data-tema="light">☀ Terang</button><button type="button" role="menuitemradio" data-tema="dark">🌙 Gelap</button></div>
 <div id="panduan" class="pd" role="dialog" aria-modal="true" aria-labelledby="pdJudul" hidden>
 <div class="pd-top"><button id="pdKembali" type="button">← Kembali</button><b id="pdJudul">Panduan Penilai</b></div>
@@ -2767,6 +2767,15 @@ function renderHargaModel(){
 }
 var ketPotong=false;
 /* Penanda catatan perbaikan usang: dibuat dari skor lain daripada skor sekarang */
+/* Prioritas perbaikan: soal yang belum penuh, bobot (skor maks) terbesar dulu, lalu selisih terbesar */
+function prioritasSoal(o){
+  return (o.jawaban||[]).filter(function(x){return x.skor!=null&&x.skor_maks>0&&x.skor<x.skor_maks})
+    .map(function(x){return {no:x.no,skor:x.skor,skor_maks:x.skor_maks,selisih:x.skor_maks-x.skor}})
+    .sort(function(a,b){return (b.skor_maks-a.skor_maks)||(b.selisih-a.selisih)||(a.skor-b.skor)});
+}
+function prioritasTeks(o){
+  return prioritasSoal(o).map(function(p,i){return (i+1)+'. soal '+p.no+' (bobot '+p.skor_maks+' poin, skor '+p.skor+')'}).join('\n');
+}
 function sigNilai(o){return (o.jawaban||[]).map(function(x){return normNo(x.no)+':'+(x.skor==null?'':x.skor)}).join('|')}
 function usangPerbaikan(o){return !!(o&&o.perbaikan&&o.perbaikanSig!==undefined&&o.perbaikanSig!==sigNilai(o))}
 function updateTulisLabel(){
@@ -2812,7 +2821,7 @@ function tpTeks(){
   return tp?'\n\nTUJUAN PEMBELAJARAN:\n'+tp:'';
 }
 /* Aturan catatan perbaikan dan tips per soal, dipakai saat memindai dan saat nilai ulang dengan kunci */
-var ATURAN_CATATAN='"perbaikan" adalah catatan perbaikan untuk orang tua dan siswa: sapaan Ananda, hangat, bahasa Indonesia sederhana tanpa istilah penilaian. Maksimal 3 kalimat dengan urutan: hal yang sudah benar, satu hal yang perlu diperbaiki, lalu satu langkah latihan yang konkret. WAJIB merujuk minimal satu nomor soal, misalnya Pada soal 3, ... Jika ada TUJUAN PEMBELAJARAN, kalimat PERTAMA menyebut TP itu secara singkat dan apakah sudah tercapai, lalu merujuk nomor soal sebagai bukti. Jangan menulis angka skor, doa, kutipan ayat atau hadits, dan jangan mengarang hal yang tidak didukung jawaban siswa. Jika semua jawaban penuh, tulis satu atau dua kalimat apresiasi yang merujuk TP atau nomor soal dan ajakan mempertahankan. '+
+var ATURAN_CATATAN='"perbaikan" adalah catatan perbaikan untuk orang tua dan siswa: sapaan Ananda, hangat, bahasa Indonesia sederhana tanpa istilah penilaian. Maksimal 3 kalimat dengan urutan: hal yang sudah benar, satu hal yang perlu diperbaiki, lalu satu langkah latihan yang konkret. Untuk hal yang perlu diperbaiki, pilih soal yang salah dengan bobot skor maksimal terbesar; jika bobotnya sama, pilih yang selisih skornya paling besar. WAJIB merujuk minimal satu nomor soal, misalnya Pada soal 3, ... Jika ada TUJUAN PEMBELAJARAN, kalimat PERTAMA menyebut TP itu secara singkat dan apakah sudah tercapai, lalu merujuk nomor soal sebagai bukti. Jangan menulis angka skor, doa, kutipan ayat atau hadits, dan jangan mengarang hal yang tidak didukung jawaban siswa. Jika semua jawaban penuh, tulis satu atau dua kalimat apresiasi yang merujuk TP atau nomor soal dan ajakan mempertahankan. '+
   '"tips" pada setiap jawaban hanya diisi untuk soal yang skornya belum penuh: SATU tips latihan singkat (maksimal 2 kalimat), konkret, sesuai TUJUAN PEMBELAJARAN bila ada, ramah untuk orang tua, tanpa menyebut nilai. Untuk soal yang skornya penuh, isi tips dengan string kosong. '+
   'Tulis ringkas agar balasan tidak terpotong: alasan maksimal 2 kalimat dan tips maksimal 2 kalimat. ';
 function systemPrompt(noSoal){
@@ -3393,7 +3402,7 @@ function renderHasil(){
             '<div class="row" style="margin-top:4px;flex-wrap:wrap"><button class="ulang-soal">✨ Nilai ulang soal ini (AI)</button><button class="jdk">Jadikan contoh penilaian</button></div>'+'</div>';
         }).join('')+
         '<label style="margin-top:10px">Catatan perbaikan untuk siswa</label>'+
-        (usangPerbaikan(o)?'<div class="flag">⚠ Catatan perbaikan ini dibuat sebelum skor berubah. Tekan 🪄 Tulis ulang catatan untuk memperbarui.</div>':'')+'<textarea class="pb" rows="3" placeholder="Saran perbaikan untuk siswa">'+esc(o.perbaikan||'')+'</textarea>'+
+        (usangPerbaikan(o)?'<div class="flag">⚠ Catatan perbaikan ini dibuat sebelum skor berubah. Tekan 🪄 Tulis ulang catatan untuk memperbarui.</div>':'')+'<textarea class="pb" rows="3" placeholder="Saran perbaikan untuk siswa">'+esc(o.perbaikan||'')+'</textarea>'+(prioritasSoal(o).length?'<p class="hint small">Prioritas perbaikan: '+esc(prioritasSoal(o).map(function(p){return 'soal '+p.no+' ('+p.skor_maks+' poin)'}).join(', '))+'</p>':'')+
         (o.catatan?'<p class="small">Catatan untuk guru: '+esc(o.catatan)+'</p>':'')+
         '<div class="row" style="margin-top:10px">'+
           '<button class="ulang-kunci">🔁 Nilai ulang semua soal</button>'+
@@ -4315,7 +4324,7 @@ async function buatVarianCatatan(o,jumlah){
   jumlah=jumlah||3;
   var pembaca='orang tua (sapaan Ananda, bahasa netral, tanpa istilah penilaian)';
   var sys='Kamu menulis catatan perbaikan untuk hasil belajar siswa SD dengan gaya hangat. '+
-    'Mulai dengan hal yang sudah benar, lalu satu hal yang perlu diperbaiki, lalu satu langkah latihan yang konkret. Maksimal 3 kalimat pendek per versi dan tidak lebih dari 450 karakter. Pembaca: '+pembaca+'. '+
+    'Mulai dengan hal yang sudah benar, lalu satu hal yang perlu diperbaiki, lalu satu langkah latihan yang konkret. Hal yang perlu diperbaiki WAJIB diambil dari PRIORITAS pertama pada data (bobot tertinggi dulu); jika data PRIORITAS kosong, tulis kalimat apresiasi saja tanpa menyebut kekurangan. Maksimal 3 kalimat pendek per versi dan tidak lebih dari 450 karakter. Pembaca: '+pembaca+'. '+
     'Jangan menulis doa, kutipan ayat atau hadits, maupun angka skor. Gunakan bahasa Indonesia. '+
     (jumlah===1?'Tulis SATU versi. ':'Tulis '+jumlah+' versi yang berbeda. Pisahkan tiap versi dengan satu baris yang hanya berisi ###. ')+
     'Jangan menulis judul, nomor, atau penjelasan lain. '+
@@ -4325,7 +4334,7 @@ async function buatVarianCatatan(o,jumlah){
     'Jika bukti belum cukup, tulis kalimat yang jujur tentang itu dan jangan mengarang.';
   var rinci=o.jawaban.map(function(x){return 'Soal '+x.no+': skor '+(x.skor==null?'belum diputuskan':x.skor)+' dari '+x.skor_maks+'. Alasan: '+(x.alasan||'-')}).join('\n');
   var tpPakai=tpCatatan(o);
-  var isi='Nama: '+o.nama+'\nMateri: '+(o.label||'-')+'\nRincian per soal:\n'+rinci+(tpPakai?'\n\nTUJUAN PEMBELAJARAN:\n'+tpPakai:'')+
+  var isi='Nama: '+o.nama+'\nMateri: '+(o.label||'-')+'\nRincian per soal:\n'+rinci+'\nPRIORITAS perbaikan (bobot tertinggi dulu):\n'+(prioritasTeks(o)||'(tidak ada soal yang belum penuh)')+(tpPakai?'\n\nTUJUAN PEMBELAJARAN:\n'+tpPakai:'')+
     '\nCatatan perbaikan sebelumnya: '+(o.perbaikan||'-')+
     (o.ragu&&o.ragu.length?'\nHal yang ragu: '+o.ragu.join('; '):'');
   var model=store.get('model','claude-haiku-5-5');
