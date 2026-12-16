@@ -291,7 +291,7 @@ nav button.nav-sembunyi{display:flex}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#38e1ff"/></linearGradient><linearGradient id="gAmber" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fbbf24"/></linearGradient><filter id="fGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
-<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>Penilai Lembar Jawaban</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v193</span></div></header>
+<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>Penilai Lembar Jawaban</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v194</span></div></header>
 <div id="menuTema" class="menu-tema" role="menu" hidden><button type="button" role="menuitemradio" data-tema="neon" data-neon="cyan">✨ Neon Biru</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="ungu">✨ Neon Ungu</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="hijau">✨ Neon Hijau</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="merah">✨ Neon Merah</button><button type="button" role="menuitemradio" data-tema="light">☀ Terang</button><button type="button" role="menuitemradio" data-tema="dark">🌙 Gelap</button></div>
 <div id="panduan" class="pd" role="dialog" aria-modal="true" aria-labelledby="pdJudul" hidden>
 <div class="pd-top"><button id="pdKembali" type="button">← Kembali</button><b id="pdJudul">Panduan Penilai</b></div>
@@ -4517,8 +4517,11 @@ $('#btnXlsx').addEventListener('click',function(){
 });
 
 /* ---------- Cadangan ---------- */
+/* Semua data lain yang dipakai aplikasi. Tidak ikut: key (API key), kameraId, tabTerakhir, saldoCek (khusus perangkat) */
+var KUNCI_CADANGAN=['catatanKolom','analisis','namaGuru','kkm','batasPengayaan','bankSoal','aturanAkhir','kategoriMateri','kriteriaSimpan','apresiasi','hargaModel','csvPakai','pakai','pakaiSeumur','tema','neon','animasi','resolusi','ulangSonnet','roster','modelDraf','modelPeriksa','modelRemedial','modeAI'];
 function blobCadangan(){
-  var data={app:APP,versi:6,dibuat:new Date().toISOString(),label:store.get('label',''),labelDetail:store.get('labelDetail',null),daftarMateri:store.get('daftarMateri',{}),tpMateri:store.get('tpMateri',{}),tpBab:store.get('tpBab',{}),labelCatat:store.get('labelCatat',[]),rubriks:store.get('rubriks',{}),rubrikAktif:store.get('rubrikAktif',''),kebijakanStandar:ambilKebijakanStandar(),hasilRP:store.get('hasilRP',[]),lembarRP:store.get('lembarRP',[]),jejakRP:store.get('jejakRP',{}),bandingRP:store.get('bandingRP',{}),daftarNama:store.get('roster',''),rosterKelas:rosterKelasObj(),model:store.get('model','claude-haiku-5-5'),hasil:hasil};
+  var extra={};KUNCI_CADANGAN.forEach(function(k){var v=store.get(k,null);if(v!==null&&v!==undefined)extra[k]=v});
+  var data={app:APP,versi:7,dibuat:new Date().toISOString(),extra:extra,catatanKolom:store.get('catatanKolom',{}),label:store.get('label',''),labelDetail:store.get('labelDetail',null),daftarMateri:store.get('daftarMateri',{}),tpMateri:store.get('tpMateri',{}),tpBab:store.get('tpBab',{}),labelCatat:store.get('labelCatat',[]),rubriks:store.get('rubriks',{}),rubrikAktif:store.get('rubrikAktif',''),kebijakanStandar:ambilKebijakanStandar(),hasilRP:store.get('hasilRP',[]),lembarRP:store.get('lembarRP',[]),jejakRP:store.get('jejakRP',{}),bandingRP:store.get('bandingRP',{}),daftarNama:store.get('roster',''),rosterKelas:rosterKelasObj(),model:store.get('model','claude-haiku-5-5'),hasil:hasil};
   return new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
 }
 $('#btnBackup').addEventListener('click',function(){unduhFile(blobCadangan(),'cadangan-penilai-'+hari()+'.json')});
@@ -4542,6 +4545,8 @@ $('#fileRestore').addEventListener('change',async function(){
     if(data.rosterKelas){store.set('rosterKelas',data.rosterKelas)}
     else{var ldb=data.labelDetail||{};store.set('rosterKelas',data.daftarNama?{[kunciKelasDari(ldb.kelas||'',ldb.rombel||'')]:data.daftarNama}:{})}
     store.set('model',data.model||'claude-haiku-5-5');
+    store.set('catatanKolom',data.catatanKolom||(data.extra&&data.extra.catatanKolom)||{});
+    KUNCI_CADANGAN.forEach(function(k){if(data.extra&&data.extra[k]!==undefined)store.set(k,data.extra[k])});
     hasil=data.hasil;store.set('hasil',hasil);
     store.set('hasilRP',data.hasilRP||[]);store.set('lembarRP',data.lembarRP||[]);store.set('jejakRP',data.jejakRP||{});store.set('bandingRP',data.bandingRP||{});
     isiForm();renderHasil();
@@ -4573,6 +4578,9 @@ $('#fileGabung').addEventListener('change',async function(){
       rk[k]=daftar.join('\n');
     });
     store.set('rosterKelas',rk);
+    var cat=store.get('catatanKolom',{})||{},masukCat=data.catatanKolom||{};
+    Object.keys(masukCat).forEach(function(k){if(!cat[k])cat[k]=masukCat[k]});
+    store.set('catatanKolom',cat);
     store.set('hasil',hasil);
     isiForm();renderHasil();
     setSetMsg('Gabung selesai: '+tambah+' hasil baru ditambahkan.');
