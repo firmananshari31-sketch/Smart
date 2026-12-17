@@ -195,9 +195,10 @@ html[data-theme="neon"] body{background:radial-gradient(900px 500px at 50% -10%,
 @keyframes neonDenyut{0%,100%{box-shadow:0 0 12px color-mix(in srgb,var(--nc-2563eb) 27%,transparent)}50%{box-shadow:0 0 22px color-mix(in srgb,var(--nc-38e1ff) 33%,transparent)}}
 
 /* ---------- Header ringkas + menu tab di bawah header ---------- */
-header{height:58px;padding:6px 14px}
+header{min-height:58px;height:auto;padding:6px 14px}
+body.hdr-auto header{padding-top:24px}
 header .logo{height:34px}
-header h1{font-size:13px;letter-spacing:.3px;line-height:1.15;white-space:normal;overflow-wrap:anywhere}
+header h1{font-size:12px;letter-spacing:.3px;line-height:1.15;white-space:normal;overflow-wrap:anywhere}
 header .sub{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 header .hbtns button{width:32px;height:32px;font-size:15px}
 header .hbtns button.btn-panduan{height:32px;padding:0 9px;font-size:12px}
@@ -290,11 +291,23 @@ nav button{flex:0 0 auto;width:auto;min-width:0;max-width:none;padding:8px 14px;
 nav button .nm{overflow:visible;text-overflow:clip}
 nav button.nav-sembunyi{display:flex}
 #halDot{display:none}
+
+/* ---------- Ruang AI ---------- */
+.rgModel{display:flex;gap:6px;margin-bottom:8px}
+.rgModel button{flex:1;padding:9px 4px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;font-size:14px;cursor:pointer}
+.rgModel button.on{background:var(--accent);color:var(--accent-text);border-color:var(--accent);font-weight:700}
+.rgPesan{padding:10px 12px;border-radius:12px;margin-bottom:10px;line-height:1.45;font-size:14px;scroll-margin-top:96px;overflow-wrap:anywhere}
+.rgPesan.u{background:var(--accent);color:var(--accent-text);margin-left:28px}
+.rgPesan.a{background:var(--card);border:1px solid var(--line);margin-right:12px}
+.rgPesan.g{background:#fdecea;color:#8a1c12;border:1px solid #f1b5ae}
+.rgMeta{font-size:11px;opacity:.75;margin-top:6px}
+.rgAksi{border:1px dashed var(--line);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:13px}
+.rgAksi .tk{background:rgba(0,0,0,.05);border-radius:8px;padding:6px 8px;margin:6px 0;white-space:pre-wrap}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#38e1ff"/></linearGradient><linearGradient id="gAmber" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fbbf24"/></linearGradient><filter id="fGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
-<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>INTELLIGENT GRADING ASSISTANT</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v196</span></div></header>
+<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>INTELLIGENT GRADING ASSISTANT</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v198</span></div></header>
 <button id="hdrPita" type="button" aria-label="Tampilkan header" title="Tampilkan header">▾ header</button>
 <div id="menuTema" class="menu-tema" role="menu" hidden><button type="button" role="menuitemradio" data-tema="neon" data-neon="cyan">✨ Neon Biru</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="ungu">✨ Neon Ungu</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="hijau">✨ Neon Hijau</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="merah">✨ Neon Merah</button><button type="button" role="menuitemradio" data-tema="light">☀ Terang</button><button type="button" role="menuitemradio" data-tema="dark">🌙 Gelap</button></div>
 <div id="panduan" class="pd" role="dialog" aria-modal="true" aria-labelledby="pdJudul" hidden>
@@ -400,7 +413,8 @@ nav button.nav-sembunyi{display:flex}
   <button data-no="7" data-tab="rm"><span class="ic">🎯</span><span class="nm">Remedial</span></button>
   <button data-no="8" data-tab="soal"><span class="ic">📚</span><span class="nm">Soal</span></button>
   <button data-no="9" data-tab="label"><span class="ic">🏷</span><span class="nm">Label</span></button>
-  <button data-no="10" data-tab="set"><span class="ic">⚙</span><span class="nm">Atur</span></button>
+  <button data-no="10" data-tab="ruang"><span class="ic">🤖</span><span class="nm">Ruang AI</span></button>
+  <button data-no="11" data-tab="set"><span class="ic">⚙</span><span class="nm">Atur</span></button>
   <span id="halDot" class="hal-dot"></span>
 </nav>
 <main>
@@ -731,6 +745,33 @@ nav button.nav-sembunyi{display:flex}
   </div>
   <div id="lbDaftar"></div>
 </section>
+<section id="tab-ruang" class="tab">
+  <div class="card">
+    <div style="font-weight:700;margin-bottom:6px">Model AI</div>
+    <div class="rgModel" id="rgModel"></div>
+    <div class="msg" id="rgPanduan" style="margin:0 0 6px"></div>
+    <div class="msg" id="rgEstimasi" style="margin:0"></div>
+  </div>
+  <div class="card">
+    <label>Data aplikasi yang boleh dibaca AI</label>
+    <select id="rgKM"></select>
+    <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:8px"><input type="checkbox" id="rgNilai" style="width:auto" checked> Sertakan nama dan nilai siswa</label>
+    <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="rgTP" style="width:auto" checked> Sertakan TP dan deskripsi capaian tersimpan</label>
+    <p class="hint small" id="rgInfoData">Data yang dipilih dikirim ke Anthropic memakai API key Anda. API key sendiri tidak pernah dikirim ke AI.</p>
+  </div>
+  <div class="card">
+    <label>Perintah cepat</label>
+    <div id="rgCepat"></div>
+  </div>
+  <div id="rgChat"></div>
+  <div class="card">
+    <label for="rgInput">Perintah untuk AI</label>
+    <textarea id="rgInput" rows="4" placeholder="Contoh: Buatkan deskripsi capaian rapor untuk semua siswa, lalu usulkan untuk disimpan ke Rapor."></textarea>
+    <div class="row" style="margin-top:8px"><button type="button" class="primary" id="rgKirim">Kirim</button><button type="button" id="rgBaru">Percakapan baru</button></div>
+    <div class="msg" id="rgMsg"></div>
+  </div>
+</section>
+
 <section id="tab-set" class="tab">
   <div class="card">
     <label for="key">API key Anthropic</label>
@@ -4552,10 +4593,305 @@ $('#hdrAuto').checked=hdrAutoAktif();
 $('#hdrAuto').addEventListener('change',function(){store.set('hdrAuto',this.checked);hdrTampil(true);hdrAturRuang()});
 window.addEventListener('resize',hdrAturRuang);
 hdrAturRuang();
+window.addEventListener('load',hdrAturRuang);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(hdrAturRuang);
+
+/* ---------- Ruang AI: chat dengan aksi yang perlu persetujuan ---------- */
+var RG_MODEL=[
+  {id:'claude-haiku-5-5',nama:'Haiku',info:'Cepat dan hemat. Cocok untuk perintah rutin: catatan per siswa, merapikan teks, ringkasan kelas.'},
+  {id:'claude-sonnet-5-5',nama:'Sonnet',info:'Seimbang. Cocok untuk deskripsi rapor semester, analisis TP, dan penalaran menengah.'},
+  {id:'claude-opus-5-5',nama:'Opus',info:'Paling teliti, biaya tertinggi. Cocok untuk analisis mendalam, data banyak, dan hal yang berisiko salah.'}
+];
+var RG_CEPAT=[
+  {judul:'📬 Catatan bulanan orang tua',model:'claude-haiku-5-5',teks:'Buatkan catatan perkembangan akademik bulan ini untuk orang tua, satu paragraf singkat per siswa, bahasa hangat dan objektif tanpa angka, berdasarkan data yang tersedia.'},
+  {judul:'📄 Deskripsi capaian rapor',model:'claude-sonnet-5-5',teks:'Buatkan deskripsi capaian rapor semester untuk setiap siswa (satu paragraf, maksimal 300 karakter, tujuan yang dikuasai dulu lalu penguatan, tanpa angka atau predikat), lalu usulkan untuk disimpan ke Rapor.'},
+  {judul:'🔍 Analisis TP yang lemah',model:'claude-sonnet-5-5',teks:'Analisis tujuan pembelajaran dan soal yang paling banyak membuat siswa kesulitan, lalu beri usulan tindak lanjut pembelajaran.'},
+  {judul:'📊 Ringkasan kelas',model:'claude-haiku-5-5',teks:'Ringkas kondisi kelas ini: sebaran nilai, siswa yang perlu perhatian, dan hal yang sudah baik.'}
+];
+var RG_MAKS_DATA=14000;      /* batas karakter data aplikasi yang dikirim */
+var RG_KELUAR_TIPIKAL=800;   /* untuk estimasi biaya saja */
+var rgPesan=store.get('ruangChat',[]);if(!Array.isArray(rgPesan))rgPesan=[];
+var rgMdl=store.get('ruangModel','claude-haiku-5-5');
+if(!RG_MODEL.some(function(m){return m.id===rgMdl}))rgMdl='claude-haiku-5-5';
+var rgSibuk=false,rgUndo={};
+
+function rgTokenKira(chars){return Math.ceil(chars/3)}
+function rgBiaya(model,masuk,keluar){
+  var h=hargaModelAmbil()[model]||{};
+  return ((masuk||0)/1000000)*(parseFloat(h.masuk)||0)+((keluar||0)/1000000)*(parseFloat(h.keluar)||0);
+}
+function rgUang(x){return '$'+(x<0.01?x.toFixed(4):x.toFixed(3))}
+function rgSimpan(){store.set('ruangChat',rgPesan.slice(-40))}
+
+/* Data aplikasi yang dikirim ke AI: ringkas, hanya untuk satu kelas dan mapel */
+function rgKonteks(){
+  var km=$('#rgKM').value;if(!km)return '';
+  var daftar=siswaKM(km);if(!daftar.length)return '';
+  var dgNilai=$('#rgNilai').checked,dgTP=$('#rgTP').checked;
+  var mapel=km.split(' - ').slice(1).join(' - ');
+  var out=['DATA APLIKASI','Kelas dan mapel: '+km+'. KKM: '+KKM()+'. Jumlah hasil penilaian: '+daftar.length+'.'];
+  var babs=[];daftar.forEach(function(o){var b=babDari(o);if(babs.indexOf(b)<0)babs.push(b)});
+  babs.sort(function(x,y){return cmpNatural(babPendek(x),babPendek(y))});
+  var bank=store.get('tpBab',{})||{};
+  babs.forEach(function(b){
+    var ls=daftar.filter(function(o){return babDari(o)===b});
+    var rata=ls.length?Math.round(ls.reduce(function(a,o){return a+nilai100(o)},0)/ls.length*10)/10:0;
+    var baris='- '+b+' ('+ls.length+' siswa'+(dgNilai?', rata-rata '+rata:'')+')';
+    if(dgTP){var tp=bank[mapel+'|'+b]||[];if(tp.length)baris+='\n  TP: '+tp.join(' | ')}
+    /* soal yang paling lemah di bab ini */
+    var per={};
+    ls.forEach(function(o){(o.jawaban||[]).forEach(function(x){
+      if(x.skor===null||x.skor===undefined||!(+x.skor_maks>0))return;
+      var k=normNo(x.no),r=per[k]||(per[k]={no:x.no,s:0,m:0});r.s+=Number(x.skor)||0;r.m+=Number(x.skor_maks)||0;
+    })});
+    var lemah=Object.keys(per).map(function(k){return {no:per[k].no,p:Math.round(per[k].s/per[k].m*100)}}).filter(function(r){return r.p<KKM()}).sort(function(a,c){return a.p-c.p}).slice(0,5);
+    if(lemah.length)baris+='\n  Soal paling lemah (persen skor kelas): '+lemah.map(function(r){return 'soal '+r.no+' '+r.p+'%'}).join(', ');
+    out.push(baris);
+  });
+  if(dgNilai){
+    out.push('Nilai per siswa (rata-rata per bab):');
+    var nama=[];daftar.forEach(function(o){if(nama.indexOf(o.nama)<0)nama.push(o.nama)});
+    nama.sort(function(x,y){return String(x).localeCompare(String(y),'id',{sensitivity:'base'})});
+    var cat=store.get('catatanKolom',{})||{};
+    nama.forEach(function(n){
+      var it=daftar.filter(function(o){return o.nama===n}),g={};
+      it.forEach(function(o){var b=babDari(o);(g[b]=g[b]||[]).push(nilai100(o))});
+      var bagian=Object.keys(g).map(function(b){var v=g[b];return b+'='+(Math.round(v.reduce(function(a,c){return a+c},0)/v.length*10)/10)});
+      var baris='- '+n+': '+bagian.join('; ');
+      if(dgTP){var d=(cat[km+'||Semua|'+n]||{}).holistik;if(d)baris+='\n  Deskripsi capaian tersimpan: '+d}
+      out.push(baris);
+    });
+  }
+  var t=out.join('\n');
+  if(t.length>RG_MAKS_DATA)t=t.slice(0,RG_MAKS_DATA)+'\n(data dipangkas karena terlalu panjang; pilih kelas lain atau matikan sebagian data)';
+  return t;
+}
+function rgSistem(){
+  var k=rgKonteks();
+  return 'Kamu adalah asisten kerja untuk guru SD (SDIT Qardhan Hasana, Kurikulum Merdeka, Pembelajaran Mendalam) di aplikasi penilaian. Jawab dalam bahasa Indonesia yang objektif, profesional, dan ringkas. Gunakan hanya data pada bagian DATA APLIKASI; jangan mengarang nilai, nama, soal, atau tujuan pembelajaran. Jika data yang dibutuhkan tidak tersedia, katakan singkat apa yang kurang, tanpa mengulang-ulang. Jangan menulis angka nilai atau predikat di catatan untuk orang tua dan deskripsi rapor kecuali diminta. '+
+    'Deskripsi capaian rapor: satu paragraf, maksimal 300 karakter, diawali tujuan yang sudah dikuasai lalu hal yang perlu penguatan, dan selalu berakhir di kalimat lengkap. '+
+    'AKSI: aplikasi dapat menyimpan hasil kerjamu setelah guru menyetujuinya. Hanya jika guru meminta menyimpan atau menerapkan sesuatu, akhiri jawaban dengan satu blok <aksi>[...]</aksi> berisi array JSON yang valid. Jenis yang tersedia hanya dua. Pertama {"jenis":"simpan_deskripsi","kelasMapel":"Kelas II - IPAS","nama":"nama siswa persis seperti di data","teks":"deskripsi maksimal 300 karakter"}. Kedua {"jenis":"tambah_tp","mapel":"IPAS","bab":"Bab 1","tp":["tujuan 1","tujuan 2"]}. Jangan membuat jenis lain, dan jangan menulis blok aksi bila tidak diminta.'+
+    (k?'\n\n'+k:'\n\n(Tidak ada data aplikasi yang dikirim.)');
+}
+/* Riwayat untuk API: berganti peran, diawali pesan guru */
+function rgRiwayatApi(){
+  var hasil=[];
+  rgPesan.slice(-12).forEach(function(m){
+    if(m.r!=='user'&&m.r!=='ai')return;
+    var peran=m.r==='user'?'user':'assistant',akhir=hasil[hasil.length-1];
+    if(akhir&&akhir.role===peran)akhir.content+='\n\n'+m.t;else hasil.push({role:peran,content:m.t});
+  });
+  while(hasil.length&&hasil[0].role!=='user')hasil.shift();
+  return hasil;
+}
+async function rgApi(sistem,pesan,maxTokens,model,percobaan,grown){
+  percobaan=percobaan||0;
+  var key=store.get('key','');
+  if(!key)throw new Error('API key belum diisi. Isi di tab Atur.');
+  var r=await fetch('https://api.anthropic.com/v1/messages',{
+    method:'POST',
+    headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+    body:JSON.stringify({model:model,max_tokens:maxTokens,system:sistem,messages:pesan})
+  });
+  if((r.status===429||r.status===529||r.status>=500)&&percobaan<2){await sleep(2500*(percobaan+1));return rgApi(sistem,pesan,maxTokens,model,percobaan+1,grown)}
+  var j;try{j=await r.json()}catch(e){throw new Error('Respons server tidak terbaca ('+r.status+')')}
+  if(!r.ok){
+    var m=(j&&j.error&&j.error.message)||('Error '+r.status);
+    if(r.status===401)m='API key salah atau belum diisi. Periksa di tab Atur.';
+    if(r.status===400&&/credit/i.test(m))m='Saldo API habis. Isi saldo di console.anthropic.com.';
+    throw new Error(m);
+  }
+  var u=j.usage||{};
+  if(j.usage)catatPakai(u.input_tokens,u.output_tokens,model);
+  var teks=(j.content||[]).filter(function(b){return b.type==='text'}).map(function(b){return b.text}).join('');
+  var potong=j.stop_reason==='max_tokens';
+  if(potong&&!grown&&maxTokens<16000){
+    var h=await rgApi(sistem,pesan,Math.min(maxTokens*3,16000),model,0,true);
+    h.masuk+=u.input_tokens||0;h.keluar+=u.output_tokens||0;return h;
+  }
+  return {teks:teks,masuk:u.input_tokens||0,keluar:u.output_tokens||0,terpotong:potong};
+}
+
+/* ---- Aksi dari AI ---- */
+function rgAksiDari(m){
+  if(!m||m.r!=='ai'||m.terpotong)return [];
+  var mm=String(m.t||'').match(/<aksi>([\s\S]*?)<\/aksi>/);if(!mm)return [];
+  try{var a=JSON.parse(mm[1]);return Array.isArray(a)?a.slice(0,30):[]}catch(e){return []}
+}
+function rgTeksBersih(t){return String(t||'').replace(/<aksi>[\s\S]*?<\/aksi>/g,'').replace(/<aksi>[\s\S]*$/,'').trim()}
+function rgNormTP(t){return String(t||'').trim().replace(/\s+/g,' ').toLowerCase()}
+function rgCekAksi(a){
+  if(!a||typeof a!=='object')return {ok:false,alasan:'Aksi tidak terbaca'};
+  if(a.jenis==='simpan_deskripsi'){
+    var km=String(a.kelasMapel||$('#rgKM').value||'').trim(),nama=String(a.nama||'').trim(),teks=String(a.teks||'').trim();
+    if(!teks)return {ok:false,alasan:'Teks deskripsi kosong'};
+    var daftar=siswaKM(km);
+    if(!daftar.length)return {ok:false,alasan:'Kelas dan mapel "'+km+'" tidak ada di data aplikasi'};
+    var asli=null;daftar.forEach(function(o){if(!asli&&String(o.nama||'').trim().toLowerCase()===nama.toLowerCase())asli=o.nama});
+    if(!asli)return {ok:false,alasan:'Nama siswa "'+nama+'" tidak ditemukan di '+km};
+    if(teks.length>300)return {ok:false,alasan:'Teks '+teks.length+' karakter, lebih dari 300. Minta AI memendekkan.'};
+    if(!/[.!?]$/.test(teks))return {ok:false,alasan:'Teks tidak berakhir di kalimat lengkap. Minta AI memperbaiki.'};
+    return {ok:true,km:km,nama:asli,teks:teks};
+  }
+  if(a.jenis==='tambah_tp'){
+    var mapel=String(a.mapel||'').trim(),bab=String(a.bab||'').trim();
+    var tp=(Array.isArray(a.tp)?a.tp:[]).map(function(x){return String(x||'').trim()}).filter(function(x){return x&&x.length<=300}).slice(0,20);
+    if(!mapel||!bab||!tp.length)return {ok:false,alasan:'Mapel, bab, atau daftar TP belum lengkap'};
+    var k=mapel+'|'+bab,lama=bankTpAmbil()[k]||[],ada=lama.map(rgNormTP),baru=[];
+    tp.forEach(function(x){if(ada.indexOf(rgNormTP(x))<0&&baru.map(rgNormTP).indexOf(rgNormTP(x))<0)baru.push(x)});
+    if(!baru.length)return {ok:false,alasan:'Semua TP ini sudah ada di bank TP '+k.replace('|',' · ')};
+    return {ok:true,k:k,baru:baru,lama:lama};
+  }
+  return {ok:false,alasan:'Jenis aksi tidak dikenal'};
+}
+function rgTerapkan(mi,ai){
+  var m=rgPesan[mi];if(!m)return;
+  var a=rgAksiDari(m)[ai],c=rgCekAksi(a);
+  if(!c.ok){toast(c.alasan);return}
+  m.st=m.st||{};
+  var kunciU=mi+'.'+ai;
+  if(a.jenis==='simpan_deskripsi'){
+    var ck=c.km+'||Semua|'+c.nama,all=store.get('catatanKolom',{})||{};
+    var lama=all[ck]?JSON.parse(JSON.stringify(all[ck])):null;
+    all[ck]=Object.assign({},all[ck]||{},{holistik:c.teks,sumber:'ruang',ditinjau:false});
+    store.set('catatanKolom',all);
+    rgUndo[kunciU]=function(){var x=store.get('catatanKolom',{})||{};if(lama)x[ck]=lama;else delete x[ck];store.set('catatanKolom',x)};
+    toast('Disimpan ke Rapor: '+c.nama);
+  }else{
+    var bank=bankTpAmbil();bank[c.k]=c.lama.concat(c.baru);store.set('tpBab',bank);
+    rgUndo[kunciU]=function(){var b=bankTpAmbil();if(c.lama.length)b[c.k]=c.lama;else delete b[c.k];store.set('tpBab',b)};
+    toast(c.baru.length+' TP ditambahkan ke bank TP');
+  }
+  m.st[ai]='ok';rgSimpan();rgRender();
+}
+function rgUrungkan(mi,ai){
+  var f=rgUndo[mi+'.'+ai];if(!f)return;
+  f();delete rgUndo[mi+'.'+ai];
+  var m=rgPesan[mi];if(m&&m.st)delete m.st[ai];
+  rgSimpan();rgRender();toast('Dibatalkan');
+}
+function rgTolak(mi,ai){var m=rgPesan[mi];if(!m)return;m.st=m.st||{};m.st[ai]='tolak';rgSimpan();rgRender()}
+
+/* ---- Tampilan ---- */
+function rgFormat(t){
+  return esc(t).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+}
+function rgAksiHtml(m,mi){
+  var aks=rgAksiDari(m);if(!aks.length)return '';
+  var semuaBelum=0;
+  var h=aks.map(function(a,ai){
+    var c=rgCekAksi(a),st=(m.st||{})[ai],judul,rinci='';
+    if(a&&a.jenis==='simpan_deskripsi'){
+      judul='Simpan deskripsi capaian: '+esc((c.ok&&c.nama)||a.nama||'?')+' ('+esc((c.ok&&c.km)||a.kelasMapel||$('#rgKM').value||'?')+')';
+      rinci='<div class="tk">'+esc(a.teks||'')+'</div><div class="rgMeta">'+String(a.teks||'').length+' karakter. Muncul di tab Rapor dengan filter Semua bab dan Semua materi; menggantikan isi yang ada.</div>';
+    }else if(a&&a.jenis==='tambah_tp'){
+      judul='Tambah TP ke bank TP: '+esc(a.mapel||'?')+' · '+esc(a.bab||'?');
+      rinci='<div class="tk">'+esc((c.ok?c.baru:(Array.isArray(a.tp)?a.tp:[])).map(function(x,i){return (i+1)+'. '+x}).join('\n'))+'</div><div class="rgMeta">TP ditambahkan di bawah yang sudah ada, tanpa menghapus.</div>';
+    }else judul='Aksi tidak dikenal';
+    var aksi;
+    if(st==='ok')aksi='✔ Diterapkan'+(rgUndo[mi+'.'+ai]?' <button type="button" data-rg="urung" data-m="'+mi+'" data-a="'+ai+'">Urungkan</button>':'');
+    else if(st==='tolak')aksi='✖ Ditolak';
+    else if(!c.ok)aksi='<span style="color:#b3261e">⚠ Tidak bisa diterapkan: '+esc(c.alasan)+'</span>';
+    else{semuaBelum++;aksi='<button type="button" class="primary" data-rg="terap" data-m="'+mi+'" data-a="'+ai+'">Terapkan</button> <button type="button" data-rg="tolak" data-m="'+mi+'" data-a="'+ai+'">Tolak</button>'}
+    return '<div class="rgAksi"><b>'+judul+'</b>'+rinci+'<div>'+aksi+'</div></div>';
+  }).join('');
+  if(semuaBelum>1)h+='<div style="margin-top:8px"><button type="button" data-rg="semua" data-m="'+mi+'">Terapkan semua yang valid ('+semuaBelum+')</button></div>';
+  return h;
+}
+function rgRender(){
+  var box=$('#rgChat');if(!box)return;
+  if(!rgPesan.length){box.innerHTML='<div class="card"><p class="hint">Belum ada percakapan. Pilih perintah cepat atau tulis perintah di kotak bawah.</p></div>';return}
+  box.innerHTML=rgPesan.map(function(m,i){
+    if(m.r==='user')return '<div class="rgPesan u">'+rgFormat(m.t)+'</div>';
+    if(m.r==='galat')return '<div class="rgPesan g">⚠ '+esc(m.t)+'</div>';
+    var nm=(RG_MODEL.filter(function(x){return x.id===m.model})[0]||{nama:m.model}).nama;
+    var peringatan=m.terpotong?'<div class="rgMeta" style="color:#b3261e;opacity:1">⚠ Jawaban terpotong karena terlalu panjang. Aksi pada jawaban ini dimatikan. Pecah perintah menjadi bagian lebih kecil (misalnya satu bab atau beberapa siswa).</div>':'';
+    return '<div class="rgPesan a">'+rgFormat(rgTeksBersih(m.t))+peringatan+rgAksiHtml(m,i)+
+      '<div class="rgMeta">'+esc(nm)+' · masuk '+(m.masuk||0)+' · keluar '+(m.keluar||0)+' token · '+rgUang(m.biaya||0)+' <button type="button" data-rg="salin" data-m="'+i+'" style="padding:2px 8px;font-size:11px">Salin</button></div></div>';
+  }).join('');
+}
+function rgEstimasi(){
+  var box=$('#rgEstimasi');if(!box)return;
+  var ctx=rgSistem().length+rgRiwayatApi().reduce(function(a,m){return a+m.content.length},0)+($('#rgInput').value||'').length;
+  var masuk=rgTokenKira(ctx);
+  var teks=RG_MODEL.map(function(m){
+    var b=rgUang(rgBiaya(m.id,masuk,RG_KELUAR_TIPIKAL));
+    return m.id===rgMdl?'<b>'+m.nama+' '+b+'</b>':m.nama+' '+b;
+  }).join(' · ');
+  box.innerHTML='Perkiraan kasar: sekitar '+masuk+' token masuk (data '+(rgKonteks().length)+' karakter) dan jawaban sekitar '+RG_KELUAR_TIPIKAL+' token. Biaya: '+teks+'.';
+}
+function rgSegarModel(){
+  $('#rgModel').innerHTML=RG_MODEL.map(function(m){return '<button type="button" data-model="'+m.id+'" class="'+(m.id===rgMdl?'on':'')+'">'+m.nama+'</button>'}).join('');
+  $('#rgPanduan').textContent=(RG_MODEL.filter(function(m){return m.id===rgMdl})[0]||{}).info||'';
+}
+function rgSegar(){
+  var sel=$('#rgKM'),keep=sel.value||store.get('ruangKM',''),list=pilihanKM();
+  sel.innerHTML='<option value="">Tanpa data aplikasi</option>'+list.map(function(k){return '<option value="'+esc(k)+'">'+esc(k)+'</option>'}).join('');
+  if(list.indexOf(keep)>=0)sel.value=keep;
+  else{var a=labelAktif().kunciKM;if(a&&list.indexOf(a)>=0)sel.value=a}
+  rgSegarModel();
+  $('#rgCepat').innerHTML=RG_CEPAT.map(function(c,i){return '<button type="button" class="chip" data-cepat="'+i+'">'+c.judul+'</button>'}).join('');
+  rgRender();rgEstimasi();
+}
+async function rgKirim(){
+  if(rgSibuk)return;
+  var teks=$('#rgInput').value.trim();
+  if(!teks){$('#rgMsg').textContent='Tulis perintahnya dulu.';return}
+  if(!store.get('key','')){alert('API key belum diisi. Isi di tab Atur.');return}
+  rgSibuk=true;$('#rgKirim').disabled=true;
+  rgPesan.push({r:'user',t:teks});$('#rgInput').value='';
+  $('#rgMsg').textContent='AI sedang bekerja…';rgRender();
+  var model=rgMdl;
+  try{
+    var h=await rgApi(rgSistem(),rgRiwayatApi(),4000,model);
+    rgPesan.push({r:'ai',t:h.teks,model:model,masuk:h.masuk,keluar:h.keluar,biaya:rgBiaya(model,h.masuk,h.keluar),terpotong:!!h.terpotong});
+    $('#rgMsg').textContent='';
+  }catch(e){
+    rgPesan.push({r:'galat',t:e.message||String(e)});
+    $('#rgMsg').textContent='';
+  }
+  rgSibuk=false;$('#rgKirim').disabled=false;
+  rgSimpan();rgRender();rgEstimasi();
+  var ms=document.querySelectorAll('#rgChat .rgPesan');
+  var au=[].filter.call(ms,function(x){return x.classList.contains('a')||x.classList.contains('g')}).pop();
+  if(au)au.scrollIntoView({block:'start',behavior:'smooth'});
+}
+$('#rgModel').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-model]');if(!b)return;
+  rgMdl=b.dataset.model;store.set('ruangModel',rgMdl);rgSegarModel();rgEstimasi();
+});
+$('#rgCepat').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-cepat]');if(!b)return;
+  var c=RG_CEPAT[+b.dataset.cepat];if(!c)return;
+  rgMdl=c.model;store.set('ruangModel',rgMdl);
+  $('#rgInput').value=c.teks;rgSegarModel();rgEstimasi();$('#rgInput').focus();
+});
+['rgKM','rgNilai','rgTP'].forEach(function(id){$('#'+id).addEventListener('change',function(){if(id==='rgKM')store.set('ruangKM',this.value);rgEstimasi()})});
+$('#rgInput').addEventListener('input',rgEstimasi);
+$('#rgKirim').addEventListener('click',rgKirim);
+$('#rgBaru').addEventListener('click',function(){
+  if(rgPesan.length&&!confirm('Mulai percakapan baru? Riwayat percakapan ini dihapus. Aksi yang sudah diterapkan tetap tersimpan.'))return;
+  rgPesan=[];rgUndo={};rgSimpan();rgRender();rgEstimasi();
+});
+$('#rgChat').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-rg]');if(!b)return;
+  var mi=+b.dataset.m,ai=+b.dataset.a,j=b.dataset.rg;
+  if(j==='terap')rgTerapkan(mi,ai);
+  else if(j==='tolak')rgTolak(mi,ai);
+  else if(j==='urung')rgUrungkan(mi,ai);
+  else if(j==='semua'){
+    var m=rgPesan[mi];if(!m)return;
+    rgAksiDari(m).forEach(function(a,k){if(!((m.st||{})[k])&&rgCekAksi(a).ok)rgTerapkan(mi,k)});
+  }else if(j==='salin'){
+    var t=rgTeksBersih((rgPesan[mi]||{}).t);
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast('Disalin')},function(){toast('Gagal menyalin')});
+    else toast('Salin tidak didukung di browser ini');
+  }
+});
 
 /* ---------- Cadangan ---------- */
 /* Semua data lain yang dipakai aplikasi. Tidak ikut: key (API key), kameraId, tabTerakhir, saldoCek (khusus perangkat) */
-var KUNCI_CADANGAN=['catatanKolom','analisis','namaGuru','kkm','batasPengayaan','bankSoal','aturanAkhir','kategoriMateri','kriteriaSimpan','apresiasi','hargaModel','csvPakai','pakai','pakaiSeumur','tema','neon','animasi','resolusi','ulangSonnet','roster','hdrAuto','modelDraf','modelPeriksa','modelRemedial','modeAI'];
+var KUNCI_CADANGAN=['catatanKolom','analisis','namaGuru','kkm','batasPengayaan','bankSoal','aturanAkhir','kategoriMateri','kriteriaSimpan','apresiasi','hargaModel','csvPakai','pakai','pakaiSeumur','tema','neon','animasi','resolusi','ulangSonnet','roster','hdrAuto','ruangChat','ruangModel','ruangKM','modelDraf','modelPeriksa','modelRemedial','modeAI'];
 function blobCadangan(){
   var extra={};KUNCI_CADANGAN.forEach(function(k){var v=store.get(k,null);if(v!==null&&v!==undefined)extra[k]=v});
   var data={app:APP,versi:7,dibuat:new Date().toISOString(),extra:extra,catatanKolom:store.get('catatanKolom',{}),label:store.get('label',''),labelDetail:store.get('labelDetail',null),daftarMateri:store.get('daftarMateri',{}),tpMateri:store.get('tpMateri',{}),tpBab:store.get('tpBab',{}),labelCatat:store.get('labelCatat',[]),rubriks:store.get('rubriks',{}),rubrikAktif:store.get('rubrikAktif',''),kebijakanStandar:ambilKebijakanStandar(),hasilRP:store.get('hasilRP',[]),lembarRP:store.get('lembarRP',[]),jejakRP:store.get('jejakRP',{}),bandingRP:store.get('bandingRP',{}),daftarNama:store.get('roster',''),rosterKelas:rosterKelasObj(),model:store.get('model','claude-haiku-5-5'),hasil:hasil};
@@ -5797,6 +6133,7 @@ function potongKalimat(t,maks){
 }
 function statusRapor(r){
   var m=r.meta||{},panjang=(m.holistik||'').length>300?' · lebih dari 300 karakter':'';
+  if(m.sumber==='ruang')return 'Dari Ruang AI · '+(m.ditinjau?'sudah ditinjau':'belum ditinjau')+panjang;
   if(m.sumber==='ai'){
     if(m.sig!==r.sigNow)return '⚠ Data nilai berubah sejak dibuat AI. Buat ulang.';
     return 'Dibuat AI · '+(m.ditinjau?'sudah ditinjau':'belum ditinjau')+panjang;
@@ -5804,7 +6141,7 @@ function statusRapor(r){
   if(m.holistik!=null)return 'Diisi manual'+panjang;
   return 'Belum dibuat AI (memakai kalimat baku)';
 }
-function perluAi(r){var m=r.meta||{};return !(m.sumber==='ai'&&m.sig===r.sigNow)}
+function perluAi(r){var m=r.meta||{};if(m.sumber==='ruang')return false;return !(m.sumber==='ai'&&m.sig===r.sigNow)}
 function renderKolom(){
   var box=$('#rpKolom');if(!box)return;
   var rows=rapor2Baris();
@@ -6741,6 +7078,7 @@ function segarkanTab(t){
   if(t==='rapor'){isiPilihanKM($('#rpKelas'));renderRapor()}
   if(t==='rm'){isiPilihanKM($('#rmKelas'));rmIsiBab();renderRM()}
   if(t==='rekap'){rkIsiFilter();renderRekap()}
+  if(t==='ruang')rgSegar();
   if(t==='set'){isiGabung();isiNamaItem()}
   if(t==='label')renderLabel();
   if(t==='soal'){renderBank();if(!$('#soalLabel').value&&$('#label').value)$('#soalLabel').value=$('#label').value}
