@@ -24,7 +24,10 @@
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.45}
 body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
-header{display:flex;align-items:center;gap:10px;padding:6px 16px;background:#1e3fae;color:#fff;border-bottom:4px solid #f0d020;position:sticky;top:0;z-index:5}
+header{display:flex;align-items:center;gap:10px;padding:6px 16px;background:#1e3fae;color:#fff;border-bottom:4px solid #f0d020;position:fixed;top:0;left:0;right:0;z-index:5;transition:transform .22s ease}
+#hdrPita{position:fixed;top:0;left:0;right:0;height:18px;z-index:6;display:none;align-items:center;justify-content:center;background:#1e3fae;border-bottom:3px solid #f0d020;color:#fff;font-size:12px;font-weight:700;cursor:pointer;border:0;border-bottom:3px solid #f0d020;width:100%;padding:0}
+body.hdr-auto #hdrPita{display:flex}
+body.hdr-auto.hdr-hidden header{transform:translateY(-100%)}
 header .logo{height:36px;width:auto;flex:0 0 auto}
 header h1{margin:0;font-size:16px;line-height:1.2}
 header .sub{font-size:12px;color:#f7e27a;margin-top:0}
@@ -194,7 +197,7 @@ html[data-theme="neon"] body{background:radial-gradient(900px 500px at 50% -10%,
 /* ---------- Header ringkas + menu tab di bawah header ---------- */
 header{height:58px;padding:6px 14px}
 header .logo{height:34px}
-header h1{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header h1{font-size:13px;letter-spacing:.3px;line-height:1.15;white-space:normal;overflow-wrap:anywhere}
 header .sub{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 header .hbtns button{width:32px;height:32px;font-size:15px}
 header .hbtns button.btn-panduan{height:32px;padding:0 9px;font-size:12px}
@@ -291,7 +294,8 @@ nav button.nav-sembunyi{display:flex}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#38e1ff"/></linearGradient><linearGradient id="gAmber" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fbbf24"/></linearGradient><filter id="fGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
-<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>Penilai Lembar Jawaban</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v194</span></div></header>
+<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>INTELLIGENT GRADING ASSISTANT</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v196</span></div></header>
+<button id="hdrPita" type="button" aria-label="Tampilkan header" title="Tampilkan header">▾ header</button>
 <div id="menuTema" class="menu-tema" role="menu" hidden><button type="button" role="menuitemradio" data-tema="neon" data-neon="cyan">✨ Neon Biru</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="ungu">✨ Neon Ungu</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="hijau">✨ Neon Hijau</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="merah">✨ Neon Merah</button><button type="button" role="menuitemradio" data-tema="light">☀ Terang</button><button type="button" role="menuitemradio" data-tema="dark">🌙 Gelap</button></div>
 <div id="panduan" class="pd" role="dialog" aria-modal="true" aria-labelledby="pdJudul" hidden>
 <div class="pd-top"><button id="pdKembali" type="button">← Kembali</button><b id="pdJudul">Panduan Penilai</b></div>
@@ -805,6 +809,7 @@ nav button.nav-sembunyi{display:flex}
   <div class="row"><button type="button" id="btnModeHemat">🌿 Mode hemat</button><button type="button" id="btnModeTeliti">🎯 Mode teliti</button></div>
   <p class="hint">Mode mengatur model untuk draf kunci, pemeriksaan kunci, nilai ulang siswa yang ragu, dan remedial. Model penilaian di atas tidak diubah oleh mode. Setelah ditekan, tiap pilihan tetap bisa diubah sendiri.<br>Mode hemat: draf dan periksa kunci memakai Sonnet, nilai ulang dimatikan. Mode teliti: draf dan periksa kunci memakai Opus, nilai ulang dengan Sonnet dinyalakan.</p>
   </div>
+  <div class="card" style="margin-bottom:12px"><label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="hdrAuto" style="width:auto"> Header disembunyikan saat menggulir ke bawah (tampil lagi saat menggulir ke atas)</label></div>
   <div class="card" style="margin-bottom:12px"><label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="ulangSonnet" style="width:auto"> Nilai ulang siswa yang ragu dengan Sonnet (lebih teliti, biaya lebih besar)</label></div>
   <div class="msg" id="setmsg"></div>
   <p class="hint" style="margin-top:16px">Versi aplikasi: 157 (26 November 2026). Jika tampilannya belum berubah setelah update, tutup browser sepenuhnya lalu buka lagi.</p>
@@ -4516,9 +4521,41 @@ $('#btnXlsx').addEventListener('click',function(){
   XLSX.writeFile(wb,'rekap-nilai-'+hari()+'.xlsx');
 });
 
+
+/* ---------- Header: sembunyi saat menggulir ke bawah ---------- */
+var HDR_TINGGI_PITA=18;
+function hdrAutoAktif(){return store.get('hdrAuto',true)!==false}
+function hdrAturRuang(){
+  var h=document.querySelector('header'),pad=0;
+  if(!hdrAutoAktif()){document.body.classList.remove('hdr-auto','hdr-hidden');pad=h.offsetHeight}
+  else{document.body.classList.add('hdr-auto');
+    var sembunyi=document.body.classList.contains('hdr-hidden');
+    pad=HDR_TINGGI_PITA+(sembunyi?0:h.offsetHeight)}
+  document.body.style.paddingTop=pad+'px';
+}
+function hdrTampil(on){
+  if(!hdrAutoAktif())return;
+  document.body.classList.toggle('hdr-hidden',!on);
+  hdrAturRuang();
+}
+var hdrYTerakhir=0,hdrDiam=false;
+window.addEventListener('scroll',function(){
+  if(!hdrAutoAktif()||hdrDiam)return;
+  var y=window.scrollY||document.documentElement.scrollTop||0,beda=y-hdrYTerakhir;
+  if(y<60)hdrTampil(true);
+  else if(beda>8)hdrTampil(false);
+  else if(beda<-8)hdrTampil(true);
+  if(Math.abs(beda)>8)hdrYTerakhir=y;
+},{passive:true});
+$('#hdrPita').addEventListener('click',function(){hdrTampil(true);hdrYTerakhir=window.scrollY||0});
+$('#hdrAuto').checked=hdrAutoAktif();
+$('#hdrAuto').addEventListener('change',function(){store.set('hdrAuto',this.checked);hdrTampil(true);hdrAturRuang()});
+window.addEventListener('resize',hdrAturRuang);
+hdrAturRuang();
+
 /* ---------- Cadangan ---------- */
 /* Semua data lain yang dipakai aplikasi. Tidak ikut: key (API key), kameraId, tabTerakhir, saldoCek (khusus perangkat) */
-var KUNCI_CADANGAN=['catatanKolom','analisis','namaGuru','kkm','batasPengayaan','bankSoal','aturanAkhir','kategoriMateri','kriteriaSimpan','apresiasi','hargaModel','csvPakai','pakai','pakaiSeumur','tema','neon','animasi','resolusi','ulangSonnet','roster','modelDraf','modelPeriksa','modelRemedial','modeAI'];
+var KUNCI_CADANGAN=['catatanKolom','analisis','namaGuru','kkm','batasPengayaan','bankSoal','aturanAkhir','kategoriMateri','kriteriaSimpan','apresiasi','hargaModel','csvPakai','pakai','pakaiSeumur','tema','neon','animasi','resolusi','ulangSonnet','roster','hdrAuto','modelDraf','modelPeriksa','modelRemedial','modeAI'];
 function blobCadangan(){
   var extra={};KUNCI_CADANGAN.forEach(function(k){var v=store.get(k,null);if(v!==null&&v!==undefined)extra[k]=v});
   var data={app:APP,versi:7,dibuat:new Date().toISOString(),extra:extra,catatanKolom:store.get('catatanKolom',{}),label:store.get('label',''),labelDetail:store.get('labelDetail',null),daftarMateri:store.get('daftarMateri',{}),tpMateri:store.get('tpMateri',{}),tpBab:store.get('tpBab',{}),labelCatat:store.get('labelCatat',[]),rubriks:store.get('rubriks',{}),rubrikAktif:store.get('rubrikAktif',''),kebijakanStandar:ambilKebijakanStandar(),hasilRP:store.get('hasilRP',[]),lembarRP:store.get('lembarRP',[]),jejakRP:store.get('jejakRP',{}),bandingRP:store.get('bandingRP',{}),daftarNama:store.get('roster',''),rosterKelas:rosterKelasObj(),model:store.get('model','claude-haiku-5-5'),hasil:hasil};
