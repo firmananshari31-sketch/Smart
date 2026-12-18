@@ -292,6 +292,24 @@ nav button .nm{overflow:visible;text-overflow:clip}
 nav button.nav-sembunyi{display:flex}
 #halDot{display:none}
 
+#psSebelum,#psBerikut{flex:0 0 52px;width:52px;padding:8px 0}
+.psKal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.psKal .h{font-size:11px;text-align:center;opacity:.7;padding:2px 0}
+.psC{aspect-ratio:1/1;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;font-size:14px;padding:0;cursor:pointer}
+.psC.we{opacity:.35;cursor:default}
+.psC.isi{background:#d9f2e1;color:#14532d;border-color:#8fd3a5}
+.psC.libur{background:#fde2e0;color:#8a1c12;border-color:#f1b5ae}
+.psC.blm{border:2px dashed #e6a23c}
+.psC.ini{box-shadow:0 0 0 2px var(--accent)}
+.psC.sel{outline:3px solid var(--accent);outline-offset:1px;font-weight:700}
+.psBaris{display:flex;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.psBaris .n{flex:1 1 0;min-width:0;font-weight:600;overflow-wrap:anywhere}
+.psBaris select{flex:0 0 150px;width:150px}
+.psBaris input.psAlasan{flex:1 1 100%}
+.psTabel{width:100%;border-collapse:collapse;font-size:13px}
+.psTabel th,.psTabel td{border-bottom:1px solid var(--line);padding:5px 4px;text-align:center}
+.psTabel td.nm,.psTabel th.nm{text-align:left}
+.psWarn{background:#fff4e0;color:#7a4b00;border:1px solid #f0c97a;border-radius:8px;padding:8px 10px;margin-bottom:6px;font-size:13px}
 /* ---------- Ruang AI ---------- */
 .rgModel{display:flex;gap:6px;margin-bottom:8px}
 .rgModel button{flex:1;padding:9px 4px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;font-size:14px;cursor:pointer}
@@ -307,7 +325,7 @@ nav button.nav-sembunyi{display:flex}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#38e1ff"/></linearGradient><linearGradient id="gAmber" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fbbf24"/></linearGradient><filter id="fGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
-<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>INTELLIGENT GRADING ASSISTANT</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v198</span></div></header>
+<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>INTELLIGENT GRADING ASSISTANT</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v199</span></div></header>
 <button id="hdrPita" type="button" aria-label="Tampilkan header" title="Tampilkan header">▾ header</button>
 <div id="menuTema" class="menu-tema" role="menu" hidden><button type="button" role="menuitemradio" data-tema="neon" data-neon="cyan">✨ Neon Biru</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="ungu">✨ Neon Ungu</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="hijau">✨ Neon Hijau</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="merah">✨ Neon Merah</button><button type="button" role="menuitemradio" data-tema="light">☀ Terang</button><button type="button" role="menuitemradio" data-tema="dark">🌙 Gelap</button></div>
 <div id="panduan" class="pd" role="dialog" aria-modal="true" aria-labelledby="pdJudul" hidden>
@@ -413,8 +431,9 @@ nav button.nav-sembunyi{display:flex}
   <button data-no="7" data-tab="rm"><span class="ic">🎯</span><span class="nm">Remedial</span></button>
   <button data-no="8" data-tab="soal"><span class="ic">📚</span><span class="nm">Soal</span></button>
   <button data-no="9" data-tab="label"><span class="ic">🏷</span><span class="nm">Label</span></button>
-  <button data-no="10" data-tab="ruang"><span class="ic">🤖</span><span class="nm">Ruang AI</span></button>
-  <button data-no="11" data-tab="set"><span class="ic">⚙</span><span class="nm">Atur</span></button>
+  <button data-no="10" data-tab="presensi"><span class="ic">🗓</span><span class="nm">Presensi</span></button>
+  <button data-no="11" data-tab="ruang"><span class="ic">🤖</span><span class="nm">Ruang AI</span></button>
+  <button data-no="12" data-tab="set"><span class="ic">⚙</span><span class="nm">Atur</span></button>
   <span id="halDot" class="hal-dot"></span>
 </nav>
 <main>
@@ -745,6 +764,41 @@ nav button.nav-sembunyi{display:flex}
   </div>
   <div id="lbDaftar"></div>
 </section>
+<section id="tab-presensi" class="tab">
+  <div class="card">
+    <div class="row" style="align-items:center;justify-content:space-between">
+      <button type="button" id="psSebelum" aria-label="Bulan sebelumnya">◀</button>
+      <div style="font-weight:700;text-align:center;flex:1" id="psBulanTeks"></div>
+      <button type="button" id="psBerikut" aria-label="Bulan berikutnya">▶</button>
+    </div>
+    <div class="psKal" id="psKal" style="margin-top:8px"></div>
+    <p class="hint small">Hijau sudah disimpan, garis oranye putus-putus belum diisi, merah libur, abu-abu Sabtu dan Minggu. Ketuk tanggal untuk membuka harinya.</p>
+    <button type="button" id="psHariIni">Ke hari ini</button>
+  </div>
+  <div class="card">
+    <div style="font-weight:700;margin-bottom:6px" id="psJudulHari"></div>
+    <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="psLibur" style="width:auto"> Hari libur atau tanggal merah</label>
+    <input type="text" id="psLiburKet" maxlength="100" placeholder="Keterangan, contoh: Maulid Nabi" style="margin-top:6px" hidden>
+    <div id="psDaftar" style="margin-top:8px"></div>
+    <div id="psAksiHari" hidden>
+      <div class="msg" id="psRingkas" style="margin:8px 0 4px"></div>
+      <div class="msg" id="psStatus" style="margin:0 0 8px"></div>
+      <button type="button" class="primary" id="psSimpan">✔ Simpan presensi hari ini</button>
+    </div>
+  </div>
+  <div class="card">
+    <div style="font-weight:700;margin-bottom:6px">Peringatan</div>
+    <div id="psPeringatan"></div>
+  </div>
+  <div class="card">
+    <div style="font-weight:700;margin-bottom:6px">Rekap kehadiran</div>
+    <select id="psPeriode"><option value="bulan">Bulan yang tampil di kalender</option><option value="semua">Keseluruhan</option></select>
+    <div class="msg" id="psPeriodeTeks"></div>
+    <div id="psRekap"></div>
+    <div class="row" style="margin-top:8px"><button type="button" id="psSalin">📋 Salin</button><button type="button" id="psWord">📝 Word</button><button type="button" id="psPdf">📄 PDF</button></div>
+  </div>
+</section>
+
 <section id="tab-ruang" class="tab">
   <div class="card">
     <div style="font-weight:700;margin-bottom:6px">Model AI</div>
@@ -757,6 +811,7 @@ nav button.nav-sembunyi{display:flex}
     <select id="rgKM"></select>
     <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:8px"><input type="checkbox" id="rgNilai" style="width:auto" checked> Sertakan nama dan nilai siswa</label>
     <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="rgTP" style="width:auto" checked> Sertakan TP dan deskripsi capaian tersimpan</label>
+    <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="rgPresensi" style="width:auto" checked> Sertakan presensi kelas</label>
     <p class="hint small" id="rgInfoData">Data yang dipilih dikirim ke Anthropic memakai API key Anda. API key sendiri tidak pernah dikirim ke AI.</p>
   </div>
   <div class="card">
@@ -4596,6 +4651,234 @@ hdrAturRuang();
 window.addEventListener('load',hdrAturRuang);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(hdrAturRuang);
 
+/* ---------- Presensi harian ---------- */
+/* Data: presensi[tanggal][nama]={s:'izin'|'sakit'|'alpa',a:alasan}; yang tidak tercatat dianggap hadir.
+   presensiIsi[tanggal]=1 berarti hari itu sudah disimpan; hariLibur[tanggal]=keterangan. */
+var PS_BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+var PS_HR=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+var PS_LABEL={hadir:'Hadir',izin:'Izin',sakit:'Sakit',alpa:'Tanpa keterangan'};
+var psTgl='',psBulan=null,psNamaList=[];
+function psIso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function psParse(iso){var p=String(iso).split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function psAktifHari(iso){var w=psParse(iso).getDay();return w>=1&&w<=5}
+function psObj(k){var d=store.get(k,{});return d&&typeof d==='object'&&!Array.isArray(d)?d:{}}
+function psData(){return psObj('presensi')}
+function psIsi(){return psObj('presensiIsi')}
+function psLibur(){return psObj('hariLibur')}
+function psAdaLibur(tg){return Object.prototype.hasOwnProperty.call(psLibur(),tg)}
+function psTglIndo(iso){var d=psParse(iso);return PS_HR[d.getDay()]+', '+d.getDate()+' '+PS_BLN[d.getMonth()]+' '+d.getFullYear()}
+function psTglPendek(iso){var d=psParse(iso);return d.getDate()+' '+PS_BLN[d.getMonth()]}
+/* Daftar nama: roster kelas aktif; bila kosong, roster pertama yang terisi (satu kelas) */
+function psNama(){
+  var n=parseRoster(rosterAktif());
+  if(!n.length){var o=rosterKelasObj();Object.keys(o).forEach(function(k){if(!n.length&&String(o[k]||'').trim())n=parseRoster(o[k])})}
+  return n;
+}
+function psHariEfektif(awal,akhir){
+  var libur=psLibur();
+  return Object.keys(psIsi()).filter(function(d){return d>=awal&&d<=akhir&&psAktifHari(d)&&!Object.prototype.hasOwnProperty.call(libur,d)}).sort();
+}
+function psRekap(awal,akhir){
+  var data=psData(),hari=psHariEfektif(awal,akhir);
+  var baris=psNama().map(function(n){
+    var s=0,i=0,a=0;
+    hari.forEach(function(d){var e=(data[d]||{})[n];if(!e)return;if(e.s==='sakit')s++;else if(e.s==='izin')i++;else if(e.s==='alpa')a++});
+    var h=hari.length-s-i-a;
+    return {nama:n,h:h,s:s,i:i,a:a,p:hari.length?Math.round(h/hari.length*1000)/10:null};
+  });
+  return {hari:hari,baris:baris};
+}
+function psPeriode(){
+  if($('#psPeriode').value==='semua')return {awal:'0000-01-01',akhir:'9999-12-31',teks:'Keseluruhan'};
+  var b=psBulan||psParse(psTgl||psIso(new Date()));
+  var y=b.getFullYear(),m=b.getMonth();
+  return {awal:psIso(new Date(y,m,1)),akhir:psIso(new Date(y,m+1,0)),teks:PS_BLN[m]+' '+y};
+}
+function psPeringatan(awal,akhir){
+  var w=[],data=psData(),all=psHariEfektif('0000-01-01','9999-12-31');
+  if(all.length)psNama().forEach(function(n){
+    var run=0;
+    for(var k=all.length-1;k>=0;k--){if((data[all[k]]||{})[n])run++;else break}
+    if(run>=3)w.push('🔴 '+n+': tidak hadir '+run+' hari sekolah berturut-turut (sampai '+psTglPendek(all[all.length-1])+').');
+  });
+  psRekap(awal,akhir).baris.forEach(function(b){if(b.a>=3)w.push('🟠 '+b.nama+': tanpa keterangan '+b.a+' kali pada periode ini.')});
+  return w;
+}
+
+/* ---- Kalender ---- */
+function psRenderKalender(){
+  var y=psBulan.getFullYear(),m=psBulan.getMonth();
+  $('#psBulanTeks').textContent=PS_BLN[m]+' '+y;
+  var awal=new Date(y,m,1),jml=new Date(y,m+1,0).getDate(),off=(awal.getDay()+6)%7;
+  var isi=psIsi(),libur=psLibur(),ini=psIso(new Date());
+  var h=['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(function(x){return '<div class="h">'+x+'</div>'}).join('');
+  for(var i=0;i<off;i++)h+='<div></div>';
+  for(var d=1;d<=jml;d++){
+    var iso=psIso(new Date(y,m,d)),akt=psAktifHari(iso),k='psC';
+    if(!akt)k+=' we';
+    else if(Object.prototype.hasOwnProperty.call(libur,iso))k+=' libur';
+    else if(isi[iso])k+=' isi';
+    else if(iso<=ini)k+=' blm';
+    if(iso===ini)k+=' ini';
+    if(iso===psTgl)k+=' sel';
+    h+='<button type="button" class="'+k+'" data-tgl="'+iso+'"'+(akt?'':' disabled')+'>'+d+'</button>';
+  }
+  $('#psKal').innerHTML=h;
+}
+
+/* ---- Daftar hari terpilih ---- */
+function psRingkas(){
+  var e=psData()[psTgl]||{},c={hadir:0,izin:0,sakit:0,alpa:0};
+  psNamaList.forEach(function(n){var x=e[n];c[x?x.s:'hadir']++});
+  return 'Hadir '+c.hadir+' · Sakit '+c.sakit+' · Izin '+c.izin+' · Tanpa keterangan '+c.alpa;
+}
+function psRenderHari(){
+  var tg=psTgl,libur=psAdaLibur(tg);
+  $('#psJudulHari').textContent=psTglIndo(tg);
+  $('#psLibur').checked=libur;
+  $('#psLiburKet').hidden=!libur;
+  $('#psLiburKet').value=libur?(psLibur()[tg]||''):'';
+  var box=$('#psDaftar');
+  if(libur){
+    box.innerHTML='<p class="hint">Hari libur'+(psLibur()[tg]?': '+esc(psLibur()[tg]):'')+'. Presensi tidak diisi dan hari ini tidak dihitung dalam rekap.</p>';
+    $('#psAksiHari').hidden=true;return;
+  }
+  psNamaList=psNama();
+  if(!psNamaList.length){
+    box.innerHTML='<p class="hint">Belum ada daftar nama siswa. Isi daftar nama kelas di tab Atur (bagian Daftar nama), lalu kembali ke sini.</p>';
+    $('#psAksiHari').hidden=true;return;
+  }
+  var e=psData()[tg]||{};
+  box.innerHTML=psNamaList.map(function(n,i){
+    var x=e[n],st=x?x.s:'hadir';
+    return '<div class="psBaris"><div class="n">'+(i+1)+'. '+esc(n)+'</div>'+
+      '<select class="psSel" data-i="'+i+'" aria-label="Status '+esc(n)+'">'+['hadir','izin','sakit','alpa'].map(function(k){return '<option value="'+k+'"'+(k===st?' selected':'')+'>'+PS_LABEL[k]+'</option>'}).join('')+'</select>'+
+      (x?'<input type="text" class="psAlasan" data-i="'+i+'" maxlength="200" placeholder="Alasan (opsional)" value="'+esc(x.a||'')+'">':'')+'</div>';
+  }).join('');
+  $('#psAksiHari').hidden=false;
+  psStatusSimpan();
+}
+function psStatusSimpan(){
+  var sudah=!!psIsi()[psTgl];
+  $('#psRingkas').textContent=psRingkas();
+  $('#psStatus').textContent=sudah?'✔ Presensi hari ini sudah disimpan.':'Belum disimpan. Semua siswa dianggap hadir sampai Anda menyimpan.';
+}
+function psTandaiIsi(){var I=psIsi();if(!I[psTgl]){I[psTgl]=1;store.set('presensiIsi',I)}}
+function psPilihTanggal(iso){psTgl=iso;psSegarHari()}
+function psSegarHari(){psRenderKalender();psRenderHari();psRenderPeringatanRekap()}
+
+/* ---- Peringatan dan rekap ---- */
+function psRenderPeringatanRekap(){
+  var p=psPeriode(),w=psPeringatan(p.awal,p.akhir);
+  $('#psPeringatan').innerHTML=w.length?w.map(function(x){return '<div class="psWarn">'+esc(x)+'</div>'}).join(''):'<p class="hint small">Tidak ada peringatan. Peringatan muncul bila siswa tidak hadir 3 hari sekolah berturut-turut atau tanpa keterangan 3 kali atau lebih pada periode.</p>';
+  var r=psRekap(p.awal,p.akhir);
+  $('#psPeriodeTeks').textContent=p.teks+' · hari efektif (yang sudah disimpan): '+r.hari.length;
+  if(!r.hari.length){$('#psRekap').innerHTML='<p class="hint">Belum ada hari yang disimpan pada periode ini. Simpan presensi harian dulu.</p>';return}
+  $('#psRekap').innerHTML='<div style="overflow-x:auto"><table class="psTabel"><thead><tr><th class="nm">Nama</th><th>H</th><th>S</th><th>I</th><th>A</th><th>%</th></tr></thead><tbody>'+
+    r.baris.map(function(b){return '<tr><td class="nm">'+esc(b.nama)+'</td><td>'+b.h+'</td><td>'+b.s+'</td><td>'+b.i+'</td><td>'+b.a+'</td><td>'+(b.p===null?'-':b.p)+'</td></tr>'}).join('')+
+    '</tbody></table></div><p class="hint small">H hadir, S sakit, I izin, A tanpa keterangan, % kehadiran.</p>';
+}
+function psSegar(){
+  if(!psTgl){
+    var d=new Date();
+    while(d.getDay()===0||d.getDay()===6)d.setDate(d.getDate()-1);
+    psTgl=psIso(d);
+  }
+  if(!psBulan)psBulan=psParse(psTgl);
+  psBulan=new Date(psBulan.getFullYear(),psBulan.getMonth(),1);
+  psSegarHari();
+}
+function psTeksRekap(){
+  var p=psPeriode(),r=psRekap(p.awal,p.akhir),data=psData();
+  var out=['Rekap presensi '+p.teks,'Hari efektif: '+r.hari.length,''];
+  r.baris.forEach(function(b,i){out.push((i+1)+'. '+b.nama+' — Hadir '+b.h+' · Sakit '+b.s+' · Izin '+b.i+' · Tanpa keterangan '+b.a+(b.p===null?'':' ('+b.p+'%)'))});
+  var det=[];
+  r.hari.forEach(function(d){Object.keys(data[d]||{}).forEach(function(n){var e=data[d][n];det.push(psTglPendek(d)+' — '+n+': '+PS_LABEL[e.s]+(e.a?' ('+e.a+')':''))})});
+  if(det.length){out.push('');out.push('Rincian ketidakhadiran:');out=out.concat(det)}
+  return out;
+}
+function psBlokRekap(){
+  var p=psPeriode(),baris=psTeksRekap();
+  var blok=[{k:'kop'},{k:'judul',s:'Rekap Presensi — '+p.teks},{k:'isi',s:'Guru: '+(namaGuru()||'-')+' · Tanggal ekspor: '+hari()},{k:'',s:''}];
+  baris.slice(1).forEach(function(l){blok.push({k:l?'isi':'',s:l})});
+  return blok;
+}
+function psNamaFile(ext){return 'Rekap_Presensi_'+psPeriode().teks.replace(/[^\w]+/g,'_')+'.'+ext}
+
+/* ---- Peristiwa ---- */
+$('#psKal').addEventListener('click',function(e){var b=e.target.closest('button[data-tgl]');if(b&&!b.disabled)psPilihTanggal(b.dataset.tgl)});
+$('#psSebelum').addEventListener('click',function(){psBulan=new Date(psBulan.getFullYear(),psBulan.getMonth()-1,1);psRenderKalender();psRenderPeringatanRekap()});
+$('#psBerikut').addEventListener('click',function(){psBulan=new Date(psBulan.getFullYear(),psBulan.getMonth()+1,1);psRenderKalender();psRenderPeringatanRekap()});
+$('#psHariIni').addEventListener('click',function(){
+  var d=new Date();while(d.getDay()===0||d.getDay()===6)d.setDate(d.getDate()-1);
+  psTgl=psIso(d);psBulan=new Date(d.getFullYear(),d.getMonth(),1);psSegarHari();
+});
+$('#psLibur').addEventListener('change',function(){
+  var L=psLibur();
+  if(this.checked)L[psTgl]=($('#psLiburKet').value||'').trim();else delete L[psTgl];
+  store.set('hariLibur',L);psSegarHari();
+  if(this.checked)$('#psLiburKet').focus();
+});
+$('#psLiburKet').addEventListener('input',function(){var L=psLibur();if(Object.prototype.hasOwnProperty.call(L,psTgl)){L[psTgl]=this.value.trim().slice(0,100);store.set('hariLibur',L)}});
+$('#psLiburKet').addEventListener('change',function(){psRenderPeringatanRekap()});
+$('#psDaftar').addEventListener('change',function(e){
+  var s=e.target.closest('select.psSel');if(!s)return;
+  var n=psNamaList[+s.dataset.i];if(!n)return;
+  var P=psData(),hari=P[psTgl]||{};
+  if(s.value==='hadir')delete hari[n];else hari[n]={s:s.value,a:(hari[n]&&hari[n].a)||''};
+  if(Object.keys(hari).length)P[psTgl]=hari;else delete P[psTgl];
+  store.set('presensi',P);psTandaiIsi();
+  psRenderHari();psRenderKalender();psRenderPeringatanRekap();
+  if(s.value!=='hadir'){var inp=$('#psDaftar input.psAlasan[data-i="'+s.dataset.i+'"]');if(inp)inp.focus()}
+});
+$('#psDaftar').addEventListener('input',function(e){
+  var t=e.target.closest('input.psAlasan');if(!t)return;
+  var n=psNamaList[+t.dataset.i],P=psData();
+  if(n&&P[psTgl]&&P[psTgl][n]){P[psTgl][n].a=t.value.trim();store.set('presensi',P)}
+});
+$('#psSimpan').addEventListener('click',function(){
+  psTandaiIsi();psRenderKalender();psStatusSimpan();psRenderPeringatanRekap();toast('Presensi '+psTglPendek(psTgl)+' disimpan');
+});
+$('#psPeriode').addEventListener('change',psRenderPeringatanRekap);
+$('#psSalin').addEventListener('click',function(){
+  var t=psTeksRekap().join('\n');
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast('Rekap disalin')},function(){toast('Gagal menyalin')});
+  else toast('Salin tidak didukung di browser ini');
+});
+$('#psWord').addEventListener('click',function(){
+  if(!psHariEfektif(psPeriode().awal,psPeriode().akhir).length){alert('Belum ada hari yang disimpan pada periode ini.');return}
+  wordBagikan(psBlokRekap(),psNamaFile('docx'));
+});
+$('#psPdf').addEventListener('click',function(){
+  if(!psHariEfektif(psPeriode().awal,psPeriode().akhir).length){alert('Belum ada hari yang disimpan pada periode ini.');return}
+  pdfTeksBagikan(psBlokRekap(),psNamaFile('pdf'));
+});
+
+/* ---- Presensi untuk Ruang AI ---- */
+function rgKonteksPresensi(){
+  if(!$('#rgPresensi').checked)return '';
+  var hari=psHariEfektif('0000-01-01','9999-12-31');if(!hari.length)return '';
+  var dgNama=$('#rgNilai').checked,data=psData(),libur=psLibur();
+  var out=['PRESENSI KELAS (hari sekolah Senin sampai Jumat; hanya hari yang sudah disimpan dihitung)','Hari efektif: '+hari.length+', dari '+hari[0]+' sampai '+hari[hari.length-1]+'. Tanggal berformat TTTT-BB-HH.'];
+  var lb=Object.keys(libur).sort();
+  if(lb.length)out.push('Hari libur: '+lb.map(function(d){return d+' ('+(libur[d]||'Libur')+')'}).join(', '));
+  var r=psRekap('0000-01-01','9999-12-31'),tot={s:0,i:0,a:0};
+  r.baris.forEach(function(b){tot.s+=b.s;tot.i+=b.i;tot.a+=b.a});
+  out.push('Total ketidakhadiran kelas: sakit '+tot.s+', izin '+tot.i+', tanpa keterangan '+tot.a+' dari '+r.baris.length+' siswa.');
+  if(dgNama){
+    out.push('Rekap per siswa (keseluruhan):');
+    r.baris.forEach(function(b){out.push('- '+b.nama+': hadir '+b.h+', sakit '+b.s+', izin '+b.i+', tanpa keterangan '+b.a+(b.p!==null?', kehadiran '+b.p+'%':''))});
+    var det=[];
+    hari.forEach(function(d){Object.keys(data[d]||{}).forEach(function(n){var e=data[d][n];det.push(d+' '+n+': '+PS_LABEL[e.s]+(e.a?' ('+e.a+')':''))})});
+    if(det.length){out.push('Rincian tidak hadir (terbaru, maksimal 60):');out=out.concat(det.slice(-60))}
+    var w=psPeringatan('0000-01-01','9999-12-31');
+    if(w.length){out.push('Peringatan:');out=out.concat(w.map(function(x){return '- '+x.replace(/^[^A-Za-z]+/,'')}))}
+  }
+  var t=out.join('\n');
+  if(t.length>8000)t=t.slice(0,8000)+'\n(presensi dipangkas karena terlalu panjang)';
+  return t;
+}
+
 /* ---------- Ruang AI: chat dengan aksi yang perlu persetujuan ---------- */
 var RG_MODEL=[
   {id:'claude-haiku-5-5',nama:'Haiku',info:'Cepat dan hemat. Cocok untuk perintah rutin: catatan per siswa, merapikan teks, ringkasan kelas.'},
@@ -4606,6 +4889,8 @@ var RG_CEPAT=[
   {judul:'📬 Catatan bulanan orang tua',model:'claude-haiku-5-5',teks:'Buatkan catatan perkembangan akademik bulan ini untuk orang tua, satu paragraf singkat per siswa, bahasa hangat dan objektif tanpa angka, berdasarkan data yang tersedia.'},
   {judul:'📄 Deskripsi capaian rapor',model:'claude-sonnet-5-5',teks:'Buatkan deskripsi capaian rapor semester untuk setiap siswa (satu paragraf, maksimal 300 karakter, tujuan yang dikuasai dulu lalu penguatan, tanpa angka atau predikat), lalu usulkan untuk disimpan ke Rapor.'},
   {judul:'🔍 Analisis TP yang lemah',model:'claude-sonnet-5-5',teks:'Analisis tujuan pembelajaran dan soal yang paling banyak membuat siswa kesulitan, lalu beri usulan tindak lanjut pembelajaran.'},
+  {judul:'🗓 Analisis kehadiran',model:'claude-haiku-5-5',presensi:true,teks:'Analisis kehadiran kelas: siswa yang sering tidak hadir, pola alasan ketidakhadiran, dan tindak lanjut yang sebaiknya dilakukan wali kelas.'},
+  {judul:'📬 Catatan kehadiran orang tua',model:'claude-haiku-5-5',presensi:true,teks:'Buatkan catatan kehadiran singkat untuk orang tua siswa yang perlu perhatian (sopan, objektif, tanpa menyalahkan, dengan ajakan komunikasi dengan guru).'},
   {judul:'📊 Ringkasan kelas',model:'claude-haiku-5-5',teks:'Ringkas kondisi kelas ini: sebaran nilai, siswa yang perlu perhatian, dan hal yang sudah baik.'}
 ];
 var RG_MAKS_DATA=14000;      /* batas karakter data aplikasi yang dikirim */
@@ -4624,7 +4909,8 @@ function rgUang(x){return '$'+(x<0.01?x.toFixed(4):x.toFixed(3))}
 function rgSimpan(){store.set('ruangChat',rgPesan.slice(-40))}
 
 /* Data aplikasi yang dikirim ke AI: ringkas, hanya untuk satu kelas dan mapel */
-function rgKonteks(){
+function rgKonteks(){return [rgKonteksNilai(),rgKonteksPresensi()].filter(Boolean).join('\n\n')}
+function rgKonteksNilai(){
   var km=$('#rgKM').value;if(!km)return '';
   var daftar=siswaKM(km);if(!daftar.length)return '';
   var dgNilai=$('#rgNilai').checked,dgTP=$('#rgTP').checked;
@@ -4670,7 +4956,7 @@ function rgSistem(){
   var k=rgKonteks();
   return 'Kamu adalah asisten kerja untuk guru SD (SDIT Qardhan Hasana, Kurikulum Merdeka, Pembelajaran Mendalam) di aplikasi penilaian. Jawab dalam bahasa Indonesia yang objektif, profesional, dan ringkas. Gunakan hanya data pada bagian DATA APLIKASI; jangan mengarang nilai, nama, soal, atau tujuan pembelajaran. Jika data yang dibutuhkan tidak tersedia, katakan singkat apa yang kurang, tanpa mengulang-ulang. Jangan menulis angka nilai atau predikat di catatan untuk orang tua dan deskripsi rapor kecuali diminta. '+
     'Deskripsi capaian rapor: satu paragraf, maksimal 300 karakter, diawali tujuan yang sudah dikuasai lalu hal yang perlu penguatan, dan selalu berakhir di kalimat lengkap. '+
-    'AKSI: aplikasi dapat menyimpan hasil kerjamu setelah guru menyetujuinya. Hanya jika guru meminta menyimpan atau menerapkan sesuatu, akhiri jawaban dengan satu blok <aksi>[...]</aksi> berisi array JSON yang valid. Jenis yang tersedia hanya dua. Pertama {"jenis":"simpan_deskripsi","kelasMapel":"Kelas II - IPAS","nama":"nama siswa persis seperti di data","teks":"deskripsi maksimal 300 karakter"}. Kedua {"jenis":"tambah_tp","mapel":"IPAS","bab":"Bab 1","tp":["tujuan 1","tujuan 2"]}. Jangan membuat jenis lain, dan jangan menulis blok aksi bila tidak diminta.'+
+    'AKSI: aplikasi dapat menyimpan hasil kerjamu setelah guru menyetujuinya. Hanya jika guru meminta menyimpan atau menerapkan sesuatu, akhiri jawaban dengan satu blok <aksi>[...]</aksi> berisi array JSON yang valid. Jenis yang tersedia hanya empat. Pertama {"jenis":"simpan_deskripsi","kelasMapel":"Kelas II - IPAS","nama":"nama siswa persis seperti di data","teks":"deskripsi maksimal 300 karakter"}. Kedua {"jenis":"tambah_tp","mapel":"IPAS","bab":"Bab 1","tp":["tujuan 1","tujuan 2"]}. Ketiga {"jenis":"ubah_presensi","tanggal":"TTTT-BB-HH","nama":"nama siswa persis seperti di data","status":"hadir, izin, sakit, atau alpa (alpa berarti tanpa keterangan)","alasan":"alasan singkat"}. Keempat {"jenis":"tandai_libur","tanggal":"TTTT-BB-HH","keterangan":"nama hari libur"}. Presensi hanya berlaku Senin sampai Jumat. Tanggal hari ini adalah '+psIso(new Date())+'. Jangan membuat jenis lain, dan jangan menulis blok aksi bila tidak diminta.'+
     (k?'\n\n'+k:'\n\n(Tidak ada data aplikasi yang dikirim.)');
 }
 /* Riwayat untuk API: berganti peran, diawali pesan guru */
@@ -4742,6 +5028,23 @@ function rgCekAksi(a){
     if(!baru.length)return {ok:false,alasan:'Semua TP ini sudah ada di bank TP '+k.replace('|',' · ')};
     return {ok:true,k:k,baru:baru,lama:lama};
   }
+  if(a.jenis==='ubah_presensi'){
+    var tg=String(a.tanggal||'').trim(),nm=String(a.nama||'').trim(),st=String(a.status||'').trim().toLowerCase();
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(tg)||isNaN(psParse(tg).getTime()))return {ok:false,alasan:'Tanggal harus berformat TTTT-BB-HH'};
+    if(!psAktifHari(tg))return {ok:false,alasan:'Tanggal itu bukan hari sekolah (Senin sampai Jumat)'};
+    if(psAdaLibur(tg))return {ok:false,alasan:'Tanggal itu ditandai libur'};
+    if(['hadir','izin','sakit','alpa'].indexOf(st)<0)return {ok:false,alasan:'Status harus hadir, izin, sakit, atau alpa'};
+    var asliN=null;psNama().forEach(function(n){if(!asliN&&n.toLowerCase()===nm.toLowerCase())asliN=n});
+    if(!asliN)return {ok:false,alasan:'Nama siswa "'+nm+'" tidak ditemukan di daftar kelas'};
+    return {ok:true,tg:tg,nama:asliN,st:st,al:String(a.alasan||'').trim().slice(0,200)};
+  }
+  if(a.jenis==='tandai_libur'){
+    var tl=String(a.tanggal||'').trim(),ket=String(a.keterangan||'').trim().slice(0,100);
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(tl)||isNaN(psParse(tl).getTime()))return {ok:false,alasan:'Tanggal harus berformat TTTT-BB-HH'};
+    if(!psAktifHari(tl))return {ok:false,alasan:'Sabtu dan Minggu sudah otomatis bukan hari sekolah'};
+    if(psAdaLibur(tl)&&psLibur()[tl]===ket)return {ok:false,alasan:'Tanggal itu sudah ditandai libur'};
+    return {ok:true,tg:tl,ket:ket};
+  }
   return {ok:false,alasan:'Jenis aksi tidak dikenal'};
 }
 function rgTerapkan(mi,ai){
@@ -4757,6 +5060,26 @@ function rgTerapkan(mi,ai){
     store.set('catatanKolom',all);
     rgUndo[kunciU]=function(){var x=store.get('catatanKolom',{})||{};if(lama)x[ck]=lama;else delete x[ck];store.set('catatanKolom',x)};
     toast('Disimpan ke Rapor: '+c.nama);
+  }else if(a.jenis==='ubah_presensi'){
+    var P=psData(),I=psIsi(),lamaE=(P[c.tg]||{})[c.nama],lamaI=I[c.tg];
+    lamaE=lamaE?JSON.parse(JSON.stringify(lamaE)):null;
+    P[c.tg]=P[c.tg]||{};
+    if(c.st==='hadir')delete P[c.tg][c.nama];else P[c.tg][c.nama]={s:c.st,a:c.al};
+    if(!Object.keys(P[c.tg]).length)delete P[c.tg];
+    I[c.tg]=1;store.set('presensi',P);store.set('presensiIsi',I);
+    rgUndo[kunciU]=function(){
+      var P2=psData(),I2=psIsi();P2[c.tg]=P2[c.tg]||{};
+      if(lamaE)P2[c.tg][c.nama]=lamaE;else delete P2[c.tg][c.nama];
+      if(!Object.keys(P2[c.tg]).length)delete P2[c.tg];
+      if(!lamaI)delete I2[c.tg];
+      store.set('presensi',P2);store.set('presensiIsi',I2);
+    };
+    toast('Presensi diubah: '+c.nama);
+  }else if(a.jenis==='tandai_libur'){
+    var L=psLibur(),adaL=psAdaLibur(c.tg),lamaL=L[c.tg];
+    L[c.tg]=c.ket;store.set('hariLibur',L);
+    rgUndo[kunciU]=function(){var L2=psLibur();if(adaL)L2[c.tg]=lamaL;else delete L2[c.tg];store.set('hariLibur',L2)};
+    toast('Hari libur ditandai: '+psTglPendek(c.tg));
   }else{
     var bank=bankTpAmbil();bank[c.k]=c.lama.concat(c.baru);store.set('tpBab',bank);
     rgUndo[kunciU]=function(){var b=bankTpAmbil();if(c.lama.length)b[c.k]=c.lama;else delete b[c.k];store.set('tpBab',b)};
@@ -4787,6 +5110,12 @@ function rgAksiHtml(m,mi){
     }else if(a&&a.jenis==='tambah_tp'){
       judul='Tambah TP ke bank TP: '+esc(a.mapel||'?')+' · '+esc(a.bab||'?');
       rinci='<div class="tk">'+esc((c.ok?c.baru:(Array.isArray(a.tp)?a.tp:[])).map(function(x,i){return (i+1)+'. '+x}).join('\n'))+'</div><div class="rgMeta">TP ditambahkan di bawah yang sudah ada, tanpa menghapus.</div>';
+    }else if(a&&a.jenis==='ubah_presensi'){
+      judul='Ubah presensi: '+esc((c.ok&&c.nama)||a.nama||'?')+' · '+esc(c.ok?psTglIndo(c.tg):(a.tanggal||'?'));
+      rinci='<div class="tk">Status: '+esc(PS_LABEL[(c.ok&&c.st)||String(a.status||'').toLowerCase()]||a.status||'?')+(a.alasan?'\nAlasan: '+esc(a.alasan):'')+'</div>';
+    }else if(a&&a.jenis==='tandai_libur'){
+      judul='Tandai hari libur: '+esc(c.ok?psTglIndo(c.tg):(a.tanggal||'?'));
+      rinci='<div class="tk">'+esc(a.keterangan||'Libur')+'</div><div class="rgMeta">Hari libur tidak dihitung dalam rekap presensi.</div>';
     }else judul='Aksi tidak dikenal';
     var aksi;
     if(st==='ok')aksi='✔ Diterapkan'+(rgUndo[mi+'.'+ai]?' <button type="button" data-rg="urung" data-m="'+mi+'" data-a="'+ai+'">Urungkan</button>':'');
@@ -4864,9 +5193,10 @@ $('#rgCepat').addEventListener('click',function(e){
   var b=e.target.closest('button[data-cepat]');if(!b)return;
   var c=RG_CEPAT[+b.dataset.cepat];if(!c)return;
   rgMdl=c.model;store.set('ruangModel',rgMdl);
+  if(c.presensi){$('#rgPresensi').checked=true;$('#rgNilai').checked=true}
   $('#rgInput').value=c.teks;rgSegarModel();rgEstimasi();$('#rgInput').focus();
 });
-['rgKM','rgNilai','rgTP'].forEach(function(id){$('#'+id).addEventListener('change',function(){if(id==='rgKM')store.set('ruangKM',this.value);rgEstimasi()})});
+['rgKM','rgNilai','rgTP','rgPresensi'].forEach(function(id){$('#'+id).addEventListener('change',function(){if(id==='rgKM')store.set('ruangKM',this.value);rgEstimasi()})});
 $('#rgInput').addEventListener('input',rgEstimasi);
 $('#rgKirim').addEventListener('click',rgKirim);
 $('#rgBaru').addEventListener('click',function(){
@@ -4891,7 +5221,7 @@ $('#rgChat').addEventListener('click',function(e){
 
 /* ---------- Cadangan ---------- */
 /* Semua data lain yang dipakai aplikasi. Tidak ikut: key (API key), kameraId, tabTerakhir, saldoCek (khusus perangkat) */
-var KUNCI_CADANGAN=['catatanKolom','analisis','namaGuru','kkm','batasPengayaan','bankSoal','aturanAkhir','kategoriMateri','kriteriaSimpan','apresiasi','hargaModel','csvPakai','pakai','pakaiSeumur','tema','neon','animasi','resolusi','ulangSonnet','roster','hdrAuto','ruangChat','ruangModel','ruangKM','modelDraf','modelPeriksa','modelRemedial','modeAI'];
+var KUNCI_CADANGAN=['catatanKolom','analisis','namaGuru','kkm','batasPengayaan','bankSoal','aturanAkhir','kategoriMateri','kriteriaSimpan','apresiasi','hargaModel','csvPakai','pakai','pakaiSeumur','tema','neon','animasi','resolusi','ulangSonnet','roster','hdrAuto','presensi','presensiIsi','hariLibur','ruangChat','ruangModel','ruangKM','modelDraf','modelPeriksa','modelRemedial','modeAI'];
 function blobCadangan(){
   var extra={};KUNCI_CADANGAN.forEach(function(k){var v=store.get(k,null);if(v!==null&&v!==undefined)extra[k]=v});
   var data={app:APP,versi:7,dibuat:new Date().toISOString(),extra:extra,catatanKolom:store.get('catatanKolom',{}),label:store.get('label',''),labelDetail:store.get('labelDetail',null),daftarMateri:store.get('daftarMateri',{}),tpMateri:store.get('tpMateri',{}),tpBab:store.get('tpBab',{}),labelCatat:store.get('labelCatat',[]),rubriks:store.get('rubriks',{}),rubrikAktif:store.get('rubrikAktif',''),kebijakanStandar:ambilKebijakanStandar(),hasilRP:store.get('hasilRP',[]),lembarRP:store.get('lembarRP',[]),jejakRP:store.get('jejakRP',{}),bandingRP:store.get('bandingRP',{}),daftarNama:store.get('roster',''),rosterKelas:rosterKelasObj(),model:store.get('model','claude-haiku-5-5'),hasil:hasil};
@@ -7078,6 +7408,7 @@ function segarkanTab(t){
   if(t==='rapor'){isiPilihanKM($('#rpKelas'));renderRapor()}
   if(t==='rm'){isiPilihanKM($('#rmKelas'));rmIsiBab();renderRM()}
   if(t==='rekap'){rkIsiFilter();renderRekap()}
+  if(t==='presensi')psSegar();
   if(t==='ruang')rgSegar();
   if(t==='set'){isiGabung();isiNamaItem()}
   if(t==='label')renderLabel();
