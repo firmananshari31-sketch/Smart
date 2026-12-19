@@ -311,6 +311,9 @@ nav button.nav-sembunyi{display:flex}
 .psBaris input.psAlasan{flex:1 1 100%}
 .naBaris .n{flex:1 1 100%}
 .naBaris select{flex:1 1 130px;width:auto}
+.hfPil{display:flex;gap:6px;flex:0 0 auto}
+.hfBtn{min-width:48px;padding:9px 0;border:2px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;font-size:16px;font-weight:700;cursor:pointer}
+.hfBtn.on{background:var(--accent);color:var(--accent-text);border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
 .psTabel{width:100%;border-collapse:collapse;font-size:13px}
 .psTabel th,.psTabel td{border-bottom:1px solid var(--line);padding:5px 4px;text-align:center}
 .psTabel td.nm,.psTabel th.nm{text-align:left}
@@ -332,7 +335,7 @@ nav button.nav-sembunyi{display:flex}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#38e1ff"/></linearGradient><linearGradient id="gAmber" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fbbf24"/></linearGradient><filter id="fGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
-<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>INTELLIGENT GRADING ASSISTANT</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v202</span></div></header>
+<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>INTELLIGENT GRADING ASSISTANT</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v203</span></div></header>
 <button id="hdrPita" type="button" aria-label="Tampilkan header" title="Tampilkan header">▾ header</button>
 <div id="menuTema" class="menu-tema" role="menu" hidden><button type="button" role="menuitemradio" data-tema="neon" data-neon="cyan">✨ Neon Biru</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="ungu">✨ Neon Ungu</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="hijau">✨ Neon Hijau</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="merah">✨ Neon Merah</button><button type="button" role="menuitemradio" data-tema="light">☀ Terang</button><button type="button" role="menuitemradio" data-tema="dark">🌙 Gelap</button></div>
 <div id="panduan" class="pd" role="dialog" aria-modal="true" aria-labelledby="pdJudul" hidden>
@@ -351,7 +354,7 @@ nav button.nav-sembunyi{display:flex}
 </details>
 <details><summary>Langkah cepat</summary>
 <ol>
-<li>Buka menu <b>Atur</b> (menu ke-13, paling kanan). Isi <b>API key</b>, lalu isi <b>KKM</b> dan <b>Nama guru</b>.</li>
+<li>Buka menu <b>Atur</b> (menu ke-14, paling kanan). Isi <b>API key</b>, lalu isi <b>KKM</b> dan <b>Nama guru</b>.</li>
 <li>Buka menu <b>Nilai</b> (menu ke-1). Pilih <b>kelas</b>, <b>rombel</b>, <b>mapel</b>, <b>bab</b>, dan <b>materi</b>. Isi <b>Tujuan Pembelajaran (TP)</b>.</li>
 <li>Buka menu <b>Rubrik</b> (menu ke-2). Tulis kunci jawaban, atau buat draf kunci dari foto soal. Pilih kebijakan penilaian.</li>
 <li>Kembali ke menu <b>Nilai</b>. Isi nama siswa, lalu ambil foto lembar jawabannya dengan kamera belakang, atau pilih foto dari galeri. Tekan <b>Tambah siswa ini ke antrean</b>.</li>
@@ -363,7 +366,7 @@ nav button.nav-sembunyi{display:flex}
 <p>Setelah lancar, ulangi langkah 4 sampai 6 untuk siswa berikutnya.</p>
 </details>
 <details><summary>Panduan per menu</summary>
-<p>Menu ada di <b>bar paling bawah layar</b>. Ada 13 menu. Geser deretan menu ke kiri atau kanan untuk melihat menu yang tersembunyi. Angka kecil di pojok tiap tombol adalah nomor menu.</p>
+<p>Menu ada di <b>bar paling bawah layar</b>. Ada 14 menu. Geser deretan menu ke kiri atau kanan untuk melihat menu yang tersembunyi. Angka kecil di pojok tiap tombol adalah nomor menu.</p>
 <ul>
 <li><b>1. Nilai</b>: memilih kelas, rombel, mapel, bab, materi, dan TP, lalu memasukkan lembar jawaban siswa dari <b>Kamera aplikasi</b>, kamera HP, atau <b>Galeri</b> (maksimal 6 halaman per siswa). Jenis lembar: asli, remedial, remedial tahap 2, atau pengayaan. Tombol <b>Ambil TP bab</b> dan <b>Simpan TP ke bab</b> memakai bank TP. Pilihan ini ikut berpindah ke menu lain.</li>
 <li><b>2. Rubrik</b>: menulis atau membuat kunci jawaban, memilih rubrik, dan memilih kebijakan penilaian. Kebijakan bisa diunggah dari file docx, xlsx, pdf, atau txt.</li>
@@ -371,13 +374,14 @@ nav button.nav-sembunyi{display:flex}
 <li><b>4. Rekap</b>: rekap nilai per kelas dan per materi, dengan pilihan jenis. Bisa diunduh ke Excel (.xlsx) atau PDF.</li>
 <li><b>5. Analisis</b>: ringkasan nilai dan grafik per kelas, mapel, dan materi. Pilih bab, satu rombel atau banding antar rombel, gabung atau pisah bab. Tombol <b>Buat analisis AI</b> menyusun ulasan hasil. Laporan bisa diunduh ke PDF atau Word.</li>
 <li><b>6. Rapor</b>: menyiapkan bahan rapor. Ada <b>Kategori capaian per materi</b> dan <b>Deskripsi capaian per siswa</b> (maksimal 300 karakter, dibuat AI lalu Bapak/Ibu tinjau). Pilih <b>Semua bab</b> untuk rapor semester. Tombol <b>Buat catatan untuk siswa yang belum punya</b> mengisi yang kosong saja. Hasil bisa diunduh sebagai <b>PDF satu berkas</b>, <b>ZIP per siswa</b>, atau <b>Excel</b>. Kartu siswa juga menampilkan nilai akhir dan kehadiran.</li>
-<li><b>7. Nilai Akhir</b>: menggabungkan Tugas, Ulangan Harian, UTS, UAS, kehadiran, keaktifan, dan sikap. Lihat bagian "Nilai Akhir" di bawah.</li>
+<li><b>7. Nilai Akhir</b>: menggabungkan Tugas, Ulangan Harian, UTS, UAS, Hafalan, Bacaan, Tulisan (bila diberi bobot), kehadiran, keaktifan, dan sikap. Lihat bagian "Nilai Akhir" di bawah.</li>
 <li><b>8. Remedial</b>: daftar siswa yang perlu remedial dan lembar latihannya. Atur jumlah soal per lembar dan bahasa soal. Nama siswa tidak dikirim ke AI.</li>
 <li><b>9. Soal</b>: bank soal. Tombol <b>Buat soal dengan AI</b> membantu menyusun soal baru.</li>
 <li><b>10. Label</b>: daftar label kelas, mapel, dan bab. Lihat bagian "Label" di bawah.</li>
 <li><b>11. Presensi</b>: kalender kehadiran harian. Lihat bagian "Presensi" di bawah.</li>
-<li><b>12. Ruang AI</b>: ruang chat dengan AI yang bisa membaca data aplikasi. Lihat bagian "Ruang AI" di bawah.</li>
-<li><b>13. Atur</b>: API key dan model, ukuran foto, KKM, pemakaian dan saldo API, aturan nilai setelah remedial, batas pengayaan, tampilan, nama guru, apresiasi di laporan, cadangan data, gabung kelompok, dan kelola nama.</li>
+<li><b>12. Hafalan</b>: nilai hafalan hadits dan surat (A, B, C), serta skor bacaan dan tulisan. Lihat bagian "Hafalan" di bawah.</li>
+<li><b>13. Ruang AI</b>: ruang chat dengan AI yang bisa membaca data aplikasi. Lihat bagian "Ruang AI" di bawah.</li>
+<li><b>14. Atur</b>: API key dan model, ukuran foto, KKM, pemakaian dan saldo API, aturan nilai setelah remedial, batas pengayaan, tampilan, nama guru, apresiasi di laporan, cadangan data, gabung kelompok, dan kelola nama.</li>
 </ul>
 </details>
 <details><summary>Menu Atur lebih rinci</summary>
@@ -417,7 +421,16 @@ nav button.nav-sembunyi{display:flex}
 </ol>
 <p>Catatan: bobot yang sama berlaku untuk semua mapel, dan kehadiran dihitung dari seluruh hari yang tersimpan, bukan per semester.</p>
 </details>
-<details><summary>Ruang AI (menu 12)</summary>
+<details><summary>Hafalan, bacaan, dan tulisan (menu 12)</summary>
+<ol>
+<li>Di bagian <b>Hafalan</b>, pilih hadits atau surat, lalu ketuk huruf untuk tiap siswa: <b>A</b> Hafal Lancar, <b>B</b> Hafal, <b>C</b> Hafal Dibantu. Ketuk lagi untuk mengosongkan. Pilihan ditandai ✓ sehingga aman untuk buta warna.</li>
+<li>Di bagian <b>Bacaan</b> dan <b>Tulisan</b>, isi satu skor 0 sampai 100 per siswa, dengan catatan bila perlu.</li>
+<li>Rekap di bawah menampilkan jumlah A, B, C, item yang belum dinilai, nilai hafalan, bacaan, dan tulisan. Bisa disalin atau diunduh ke Excel.</li>
+<li>Angka untuk A, B, C bawaannya 100, 80, 60 dan bisa diubah. Daftar hadits dan surat bisa ditambah atau dihapus di bagian "Daftar hadits dan surat".</li>
+<li>Agar ikut nilai akhir, isi bobot <b>Hafalan</b>, <b>Bacaan</b>, dan <b>Tulisan</b> di menu Nilai Akhir (bawaannya 0%).</li>
+</ol>
+</details>
+<details><summary>Ruang AI (menu 13)</summary>
 <ol>
 <li>Pilih model: <b>Haiku</b> (murah dan cepat), <b>Sonnet</b> (seimbang), atau <b>Opus</b> (paling teliti, paling mahal). Estimasi biaya tampil sebelum kirim.</li>
 <li>Pilih data yang boleh dibaca AI, misalnya nilai, catatan rapor, atau presensi. Data yang tidak dicentang tidak dikirim.</li>
@@ -449,8 +462,8 @@ nav button.nav-sembunyi{display:flex}
 <details><summary>Cadangan data</summary>
 <p>Data nilai tersimpan di browser HP atau laptop ini. Karena itu, buat cadangan secara rutin, misalnya setiap selesai satu kelas.</p>
 <p><b>Membuat cadangan</b></p>
-<ol><li>Buka menu <b>Atur</b> (menu ke-13).</li><li>Tekan <b>Simpan cadangan (.json)</b>. File akan terunduh.</li><li>Simpan file itu di tempat yang aman, misalnya Google Drive atau folder penyimpanan.</li></ol>
-<p>Cadangan berisi rubrik, daftar nama, label, hasil nilai, catatan rapor, presensi dan hari libur, bobot nilai akhir, keaktifan, sikap, dan riwayat Ruang AI. <b>API key tidak ikut</b>, jadi isi lagi di HP baru.</p>
+<ol><li>Buka menu <b>Atur</b> (menu ke-14).</li><li>Tekan <b>Simpan cadangan (.json)</b>. File akan terunduh.</li><li>Simpan file itu di tempat yang aman, misalnya Google Drive atau folder penyimpanan.</li></ol>
+<p>Cadangan berisi rubrik, daftar nama, label, hasil nilai, catatan rapor, presensi dan hari libur, hafalan, bacaan, tulisan, bobot nilai akhir, keaktifan, sikap, dan riwayat Ruang AI. <b>API key tidak ikut</b>, jadi isi lagi di HP baru.</p>
 <p><b>Memulihkan cadangan</b></p>
 <ol><li>Buka menu <b>Atur</b>.</li><li>Tekan <b>Pulihkan dari cadangan</b>, lalu pilih file cadangan.</li></ol>
 <p><b>Pindah ke HP lain</b></p>
@@ -485,7 +498,7 @@ nav button.nav-sembunyi{display:flex}
 <p><b>Foto lembar jawaban kurang jelas.</b> Foto ulang dengan cahaya yang cukup dan kertas lurus. Nilai yang ragu tetap ditandai agar Bapak/Ibu dapat memeriksanya.</p>
 <p><b>Ingin mengganti tampilan warna.</b> Buka menu Atur, lalu pilih Tampilan.</p>
 <p><b>Data hilang setelah ganti HP.</b> Pulihkan dari file cadangan. Karena itu, biasakan membuat cadangan secara rutin.</p>
-<p><b>Tombol menu tidak terlihat.</b> Pastikan layar tidak tertutup browser. Geser bar menu ke kiri atau kanan untuk menemukan menu yang dicari. Total ada 13 menu.</p>
+<p><b>Tombol menu tidak terlihat.</b> Pastikan layar tidak tertutup browser. Geser bar menu ke kiri atau kanan untuk menemukan menu yang dicari. Total ada 14 menu.</p>
 <p><b>Bagaimana membatalkan perubahan dari AI?</b> Di Ruang AI, tekan <b>Urungkan</b> pada kartu usulan yang sudah diterapkan.</p>
 <p><b>Ada tanda usang pada catatan.</b> Nilai atau kunci berubah setelah catatan dibuat. Pakai <b>Tulis ulang catatan (AI)</b> di Hasil.</p>
 <p><b>Hari libur tidak masuk hitungan kehadiran?</b> Benar. Tandai hari itu sebagai libur di Presensi.</p>
@@ -511,8 +524,9 @@ nav button.nav-sembunyi{display:flex}
   <button data-no="9" data-tab="soal"><span class="ic">📚</span><span class="nm">Soal</span></button>
   <button data-no="10" data-tab="label"><span class="ic">🏷</span><span class="nm">Label</span></button>
   <button data-no="11" data-tab="presensi"><span class="ic">🗓</span><span class="nm">Presensi</span></button>
-  <button data-no="12" data-tab="ruang"><span class="ic">🤖</span><span class="nm">Ruang AI</span></button>
-  <button data-no="13" data-tab="set"><span class="ic">⚙</span><span class="nm">Atur</span></button>
+  <button data-no="12" data-tab="hafalan"><span class="ic">📖</span><span class="nm">Hafalan</span></button>
+  <button data-no="13" data-tab="ruang"><span class="ic">🤖</span><span class="nm">Ruang AI</span></button>
+  <button data-no="14" data-tab="set"><span class="ic">⚙</span><span class="nm">Atur</span></button>
   <span id="halDot" class="hal-dot"></span>
 </nav>
 <main>
@@ -856,8 +870,13 @@ nav button.nav-sembunyi{display:flex}
       <div style="flex:1"><label class="small" for="naB_uts">UTS</label><input type="number" id="naB_uts" min="0" max="100" inputmode="decimal"></div>
       <div style="flex:1"><label class="small" for="naB_uas">UAS</label><input type="number" id="naB_uas" min="0" max="100" inputmode="decimal"></div>
     </div>
+    <div class="row" style="margin-top:6px">
+      <div style="flex:1"><label class="small" for="naB_hafalan">Hafalan</label><input type="number" id="naB_hafalan" min="0" max="100" inputmode="decimal"></div>
+      <div style="flex:1"><label class="small" for="naB_bacaan">Bacaan</label><input type="number" id="naB_bacaan" min="0" max="100" inputmode="decimal"></div>
+      <div style="flex:1"><label class="small" for="naB_tulisan">Tulisan</label><input type="number" id="naB_tulisan" min="0" max="100" inputmode="decimal"></div>
+    </div>
     <div class="msg" id="naTotal"></div>
-    <p class="hint small">Atur sesuai kebijakan sekolah. Kehadiran dan sikap dilaporkan terpisah dan tidak masuk hitungan nilai akhir.</p>
+    <p class="hint small">Atur sesuai kebijakan sekolah. Hafalan, Bacaan, dan Tulisan (menu Hafalan) bawaannya 0%, isi bobotnya bila ikut dihitung untuk mapel ini. Kehadiran dan sikap dilaporkan terpisah dan tidak masuk hitungan nilai akhir.</p>
   </div>
   <div class="card">
     <div style="font-weight:700;margin-bottom:6px">Jenis penilaian per kelompok hasil</div>
@@ -909,6 +928,32 @@ nav button.nav-sembunyi{display:flex}
     <div id="psRekap"></div>
     <div class="row" style="margin-top:8px"><button type="button" id="psSalin">📋 Salin</button><button type="button" id="psXlsx">📊 Excel</button><button type="button" id="psPdf">📄 PDF</button></div>
   </div>
+</section>
+
+<section id="tab-hafalan" class="tab">
+  <div class="card">
+    <div id="hfBagian" class="rgModel" role="group" aria-label="Bagian penilaian"><button type="button" data-bg="hafalan" aria-pressed="true">Hafalan</button><button type="button" data-bg="baca" aria-pressed="false">Bacaan</button><button type="button" data-bg="tulis" aria-pressed="false">Tulisan</button></div>
+    <div id="hfIsi"></div>
+  </div>
+  <div class="card">
+    <div style="font-weight:700;margin-bottom:6px">Rekap hafalan, bacaan, dan tulisan</div>
+    <div id="hfRekap"></div>
+    <div class="row" style="margin-top:8px"><button type="button" id="hfSalin">📋 Salin</button><button type="button" id="hfXlsx">📊 Excel</button></div>
+  </div>
+  <div class="card">
+    <div style="font-weight:700;margin-bottom:6px">Nilai angka untuk A, B, dan C</div>
+    <div class="row">
+      <div style="flex:1"><label class="small" for="hfK_A">A (Hafal Lancar)</label><input type="number" id="hfK_A" min="0" max="100" inputmode="decimal"></div>
+      <div style="flex:1"><label class="small" for="hfK_B">B (Hafal)</label><input type="number" id="hfK_B" min="0" max="100" inputmode="decimal"></div>
+      <div style="flex:1"><label class="small" for="hfK_C">C (Hafal Dibantu)</label><input type="number" id="hfK_C" min="0" max="100" inputmode="decimal"></div>
+    </div>
+    <p class="hint small">Dipakai untuk menghitung nilai hafalan. Untuk memasukkannya ke nilai akhir, isi bobot Hafalan, Bacaan, dan Tulisan di menu Nilai Akhir.</p>
+  </div>
+  <details class="card"><summary style="font-weight:700">Daftar hadits dan surat</summary>
+    <div id="hfDaftarItem"></div>
+    <div class="row" style="margin-top:8px"><input type="text" id="hfNamaBaru" maxlength="80" placeholder="Nama hadits atau surat" style="flex:2 1 160px"><select id="hfJenisBaru" style="flex:1 1 100px"><option value="hadits">Hadits</option><option value="surat">Surat</option></select></div>
+    <button type="button" id="hfTambah" style="margin-top:8px">➕ Tambah</button>
+  </details>
 </section>
 
 <section id="tab-ruang" class="tab">
@@ -5162,15 +5207,194 @@ function rgKonteksPresensi(){
   return t;
 }
 
+/* ---------- Hafalan, bacaan, dan tulisan ---------- */
+var HF_DEF=[['h1','Larangan Mengadu Domba','hadits'],['h2','Menjaga Lisan','hadits'],['h3','Keutamaan Shalat','hadits'],['h4','Larangan Menampakkan Aurat','hadits'],
+  ['s1','Q.S. At Takwir','surat'],['s2','Q.S. Al Infithar','surat'],['s3','Q.S. Abasa','surat'],['s4','Q.S. An Naziat','surat'],['s5','Q.S. An Naba','surat']];
+var HF_KAT={A:'Hafal Lancar',B:'Hafal',C:'Hafal Dibantu'};
+var hfBagian='hafalan',hfItemSel='',hfNamaList=[];
+function hfItems(){
+  var d=store.get('hafalanItem',null);
+  if(Array.isArray(d)&&d.length)return d.filter(function(x){return x&&x.id&&x.nama});
+  return HF_DEF.map(function(x){return {id:x[0],nama:x[1],jenis:x[2]}});
+}
+function hfKonv(){
+  var k=store.get('hafalanKonv',null),d={A:100,B:80,C:60};
+  if(k&&typeof k==='object')['A','B','C'].forEach(function(h){var v=parseFloat(k[h]);if(isFinite(v)&&v>=0&&v<=100)d[h]=v});
+  return d;
+}
+function hfObj(k){var d=store.get(k,{});return d&&typeof d==='object'&&!Array.isArray(d)?d:{}}
+function hfCari(obj,n){
+  if(Object.prototype.hasOwnProperty.call(obj,n))return obj[n];
+  var l=String(n).toLowerCase(),r;Object.keys(obj).forEach(function(k){if(r===undefined&&k.toLowerCase()===l)r=obj[k]});
+  return r;
+}
+function hfSkor(v){var x=parseFloat(v);return isFinite(x)&&x>=0&&x<=100?x:null}
+/* Nilai ringkas satu siswa: hafalan (rata-rata konversi A/B/C dari item yang sudah dinilai), bacaan, tulisan */
+function hfNilaiSiswa(n){
+  var it=hfItems(),kv=hfKonv(),hn=hfCari(hfObj('hafalanNilai'),n)||{},bt=hfCari(hfObj('bacaTulis'),n)||{};
+  var a=0,b=0,c=0,sum=0,cnt=0;
+  it.forEach(function(x){var v=hn[x.id];if(v==='A'||v==='B'||v==='C'){cnt++;sum+=kv[v];if(v==='A')a++;else if(v==='B')b++;else c++}});
+  return {A:a,B:b,C:c,belum:it.length-cnt,total:it.length,
+    hafalan:cnt?Math.round(sum/cnt*10)/10:null,bacaan:hfSkor(bt.baca),tulisan:hfSkor(bt.tulis),cb:bt.cb||'',ct:bt.ct||''};
+}
+function hfSegar(){
+  var it=hfItems();
+  if(!it.some(function(x){return x.id===hfItemSel}))hfItemSel=it.length?it[0].id:'';
+  hfNamaList=psNama();
+  var k=hfKonv();['A','B','C'].forEach(function(h){$('#hfK_'+h).value=k[h]});
+  $$('#hfBagian button').forEach(function(b){var on=b.dataset.bg===hfBagian;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
+  hfRenderIsi();hfRenderRekap();hfRenderItem();
+}
+function hfRenderIsi(){
+  var box=$('#hfIsi'),n=hfNamaList;
+  if(!n.length){box.innerHTML='<p class="hint">Belum ada daftar nama siswa. Isi daftar nama di menu Nilai terlebih dahulu.</p>';return}
+  if(hfBagian==='hafalan'){
+    var it=hfItems(),hn=hfObj('hafalanNilai');
+    var sel='<label for="hfItem">Hadits atau surat</label><select id="hfItem">'+
+      ['hadits','surat'].map(function(j){
+        var l=it.filter(function(x){return x.jenis===j});
+        return l.length?'<optgroup label="'+(j==='hadits'?'Hadits':'Surat')+'">'+l.map(function(x){return '<option value="'+esc(x.id)+'"'+(x.id===hfItemSel?' selected':'')+'>'+esc(x.nama)+'</option>'}).join('')+'</optgroup>':'';
+      }).join('')+'</select>';
+    var sudah=0;
+    var baris=n.map(function(nm,i){
+      var v=(hfCari(hn,nm)||{})[hfItemSel]||'';if(v)sudah++;
+      return '<div class="psBaris"><div class="n">'+(i+1)+'. '+esc(nm)+'</div><div class="hfPil" role="group" aria-label="Nilai '+esc(nm)+'">'+
+        ['A','B','C'].map(function(h){return '<button type="button" class="hfBtn'+(v===h?' on':'')+'" data-i="'+i+'" data-h="'+h+'" aria-pressed="'+(v===h?'true':'false')+'" title="'+HF_KAT[h]+'">'+(v===h?'✓ ':'')+h+'</button>'}).join('')+'</div></div>';
+    }).join('');
+    box.innerHTML=sel+'<p class="hint small">A = Hafal Lancar · B = Hafal · C = Hafal Dibantu. Ketuk huruf untuk memilih, ketuk lagi untuk mengosongkan. Tanda ✓ menandai pilihan.</p><div class="msg" id="hfProg">Sudah dinilai: '+sudah+' dari '+n.length+' siswa.</div>'+baris;
+  }else{
+    var bt=hfObj('bacaTulis'),f=hfBagian==='baca'?'baca':'tulis',fc=hfBagian==='baca'?'cb':'ct',judul=hfBagian==='baca'?'Bacaan':'Tulisan',tot=0,cn=0;
+    var br=n.map(function(nm,i){
+      var e=hfCari(bt,nm)||{},v=hfSkor(e[f]);if(v!==null){tot+=v;cn++}
+      return '<div class="psBaris naBaris"><div class="n">'+(i+1)+'. '+esc(nm)+'</div>'+
+        '<input type="number" class="hfSkor" data-i="'+i+'" min="0" max="100" step="0.5" inputmode="decimal" placeholder="0-100" aria-label="Skor '+judul+' '+esc(nm)+'" value="'+(v===null?'':v)+'" style="flex:1 1 130px">'+
+        '<input type="text" class="hfCat" data-i="'+i+'" maxlength="150" placeholder="Catatan (opsional)" aria-label="Catatan '+judul+' '+esc(nm)+'" value="'+esc(e[fc]||'')+'" style="flex:2 1 160px"></div>';
+    }).join('');
+    box.innerHTML='<p class="hint small">Skor '+judul+' berupa satu angka 0 sampai 100 per siswa untuk satu semester.</p><div class="msg" id="hfProg">Sudah dinilai: '+cn+' dari '+n.length+' siswa'+(cn?'. Rata-rata kelas '+(Math.round(tot/cn*10)/10):'')+'.</div>'+br;
+  }
+}
+function hfRenderRekap(){
+  var box=$('#hfRekap'),n=hfNamaList,K=KKM();
+  if(!n.length){box.innerHTML='';return}
+  var f=function(v){return v===null?'-':v},m=function(v){return v!==null&&v<K?' ▼':''};
+  box.innerHTML='<div style="overflow-x:auto"><table class="psTabel"><thead><tr><th class="nm">Nama</th><th>A</th><th>B</th><th>C</th><th>Belum</th><th>Nilai hafalan</th><th>Bacaan</th><th>Tulisan</th></tr></thead><tbody>'+
+    n.map(function(nm){var r=hfNilaiSiswa(nm);
+      return '<tr><td class="nm">'+esc(nm)+'</td><td>'+r.A+'</td><td>'+r.B+'</td><td>'+r.C+'</td><td>'+r.belum+'</td><td><b>'+f(r.hafalan)+m(r.hafalan)+'</b></td><td><b>'+f(r.bacaan)+m(r.bacaan)+'</b></td><td><b>'+f(r.tulisan)+m(r.tulisan)+'</b></td></tr>';
+    }).join('')+'</tbody></table></div><p class="hint small">▼ di bawah KKM ('+K+'). Nilai hafalan adalah rata-rata dari item yang sudah dinilai, memakai angka A, B, dan C di atas.</p>';
+}
+function hfRenderItem(){
+  var it=hfItems();
+  $('#hfDaftarItem').innerHTML=it.map(function(x,i){
+    return '<div class="psBaris"><div class="n">'+(i+1)+'. '+esc(x.nama)+'<div class="small">'+(x.jenis==='surat'?'Surat':'Hadits')+'</div></div><button type="button" class="hfHapus" data-id="'+esc(x.id)+'" aria-label="Hapus '+esc(x.nama)+'" style="flex:0 0 auto">🗑 Hapus</button></div>';
+  }).join('')||'<p class="hint">Daftar kosong. Tambahkan hadits atau surat di bawah.</p>';
+}
+function hfTeks(){
+  var it=hfItems(),hn=hfObj('hafalanNilai'),k=hfKonv(),K=KKM();
+  var out=['Hafalan, bacaan, dan tulisan','A = Hafal Lancar ('+k.A+') · B = Hafal ('+k.B+') · C = Hafal Dibantu ('+k.C+')',''];
+  var f=function(v){return v===null?'-':v};
+  hfNamaList.forEach(function(nm,i){
+    var r=hfNilaiSiswa(nm),e=hfCari(hn,nm)||{};
+    out.push((i+1)+'. '+nm+' — '+it.map(function(x){return x.nama+' '+(e[x.id]||'-')}).join(', ')+' | Hafalan '+f(r.hafalan)+(r.hafalan!==null&&r.hafalan<K?' ▼':'')+' · Bacaan '+f(r.bacaan)+(r.bacaan!==null&&r.bacaan<K?' ▼':'')+' · Tulisan '+f(r.tulisan)+(r.tulisan!==null&&r.tulisan<K?' ▼':''));
+  });
+  return out;
+}
+async function hfXlsxBuat(){
+  var X=xlBuku(),K=KKM(),BIRU='1F4E9C',it=hfItems(),hn=hfObj('hafalanNilai'),kv=hfKonv(),guru=namaGuru()||'-';
+  var L=X.baru('Hafalan',true),HEAD={b:1,c:'FFFFFF',bg:BIRU,h:'center',bd:1,wrap:1},nk=it.length+6;
+  L.set(1,1,SEKOLAH,{b:1,sz:15,c:BIRU});L.gab(1,1,1,nk);
+  L.set(2,1,'Penilaian Hafalan, Bacaan, dan Tulisan',{b:1,sz:13});L.gab(2,1,2,nk);
+  L.set(3,1,'Guru: '+guru+' · Diekspor: '+hari(),{sz:10,c:'4B5563'});L.gab(3,1,3,nk);
+  L.set(4,1,'A = Hafal Lancar ('+kv.A+') · B = Hafal ('+kv.B+') · C = Hafal Dibantu ('+kv.C+'). Nilai hafalan adalah rata-rata item yang sudah dinilai. KKM '+K+'; tanda ▼ berarti di bawah KKM.',{sz:10,i:1,c:'4B5563'});L.gab(4,1,4,nk);
+  L.tinggi[1]=24;L.tinggi[2]=21;
+  var h=['No','Nama'].concat(it.map(function(x){return x.nama})).concat(['Nilai hafalan','Bacaan','Tulisan']);
+  h.forEach(function(t,i){L.set(6,i+1,t,HEAD)});L.tinggi[6]=48;
+  var FILL={A:'9EC1FF',B:'DCE8FF',C:'FFE08A'};
+  hfNamaList.forEach(function(nm,i){
+    var row=7+i,z=i%2?'F4F6FB':null,r=hfNilaiSiswa(nm),e=hfCari(hn,nm)||{};
+    L.set(row,1,i+1,{bd:1,bg:z,h:'center'});L.set(row,2,nm,{bd:1,bg:z});
+    it.forEach(function(x,j){var v=e[x.id]||'';L.set(row,3+j,v,{bd:1,h:'center',b:1,bg:FILL[v]||z})});
+    var c0=3+it.length;
+    [r.hafalan,r.bacaan,r.tulisan].forEach(function(v,j){
+      var bw=v!==null&&v<K;
+      L.set(row,c0+j,v===null?'-':(bw?v+' ▼':v),{bd:1,h:'center',b:1,fmt:'0.0',bg:bw?'D1D5DB':z});
+    });
+  });
+  var rf=7+hfNamaList.length+1;
+  L.set(rf,1,'Huruf pada kotak hafalan adalah penanda utama; warna latar hanya pendukung.',{sz:9,i:1,c:'4B5563'});L.gab(rf,1,rf,nk);
+  L.set(rf+2,nk-2,'Guru,',{h:'center'});L.gab(rf+2,nk-2,rf+2,nk);
+  L.set(rf+6,nk-2,guru,{b:1,h:'center'});L.gab(rf+6,nk-2,rf+6,nk);
+  L.lebar[1]=4.5;L.lebar[2]=26;for(var q=0;q<it.length;q++)L.lebar[3+q]=13;
+  L.lebar[3+it.length]=12;L.lebar[4+it.length]=10;L.lebar[5+it.length]=10;
+  L.beku={b:6,k:2};
+  return X.blob();
+}
+$('#hfBagian').addEventListener('click',function(e){var b=e.target.closest('button[data-bg]');if(!b)return;hfBagian=b.dataset.bg;hfSegar()});
+$('#hfIsi').addEventListener('change',function(e){if(e.target.id==='hfItem'){hfItemSel=e.target.value;hfRenderIsi()}});
+$('#hfIsi').addEventListener('click',function(e){
+  var b=e.target.closest('button.hfBtn');if(!b)return;
+  var nm=hfNamaList[+b.dataset.i];if(!nm||!hfItemSel)return;
+  var d=hfObj('hafalanNilai');d[nm]=d[nm]||{};
+  if(d[nm][hfItemSel]===b.dataset.h)delete d[nm][hfItemSel];else d[nm][hfItemSel]=b.dataset.h;
+  store.set('hafalanNilai',d);hfRenderIsi();hfRenderRekap();
+});
+function hfSimpanBt(e){
+  var t=e.target,nm=hfNamaList[+t.dataset.i];if(!nm)return;
+  var d=hfObj('bacaTulis'),f=hfBagian==='baca'?'baca':'tulis',fc=hfBagian==='baca'?'cb':'ct';
+  d[nm]=d[nm]||{};
+  if(t.classList.contains('hfSkor')){
+    var v=parseFloat(t.value);
+    if(t.value.trim()===''||!isFinite(v))delete d[nm][f];else d[nm][f]=Math.max(0,Math.min(100,v));
+  }else if(t.classList.contains('hfCat')){
+    var c=t.value.trim();if(c)d[nm][fc]=c;else delete d[nm][fc];
+  }else return;
+  store.set('bacaTulis',d);hfRenderRekap();
+}
+$('#hfIsi').addEventListener('input',hfSimpanBt);
+$('#hfIsi').addEventListener('change',function(e){if(e.target.classList.contains('hfSkor')){hfRenderIsi();}});
+['A','B','C'].forEach(function(h){
+  $('#hfK_'+h).addEventListener('input',function(){
+    var k=hfKonv(),v=parseFloat(this.value);
+    if(isFinite(v)&&v>=0&&v<=100){k[h]=v;store.set('hafalanKonv',k);hfRenderRekap()}
+  });
+});
+$('#hfTambah').addEventListener('click',function(){
+  var nm=$('#hfNamaBaru').value.trim(),j=$('#hfJenisBaru').value;
+  if(!nm){alert('Tulis nama hadits atau surat dahulu.');return}
+  var it=hfItems();
+  if(it.some(function(x){return x.nama.toLowerCase()===nm.toLowerCase()})){alert('Item itu sudah ada.');return}
+  var id=(j==='surat'?'s':'h')+Date.now().toString(36);
+  it.push({id:id,nama:nm,jenis:j});store.set('hafalanItem',it);
+  $('#hfNamaBaru').value='';hfItemSel=id;hfSegar();toast('Ditambahkan: '+nm);
+});
+$('#hfDaftarItem').addEventListener('click',function(e){
+  var b=e.target.closest('button.hfHapus');if(!b)return;
+  var it=hfItems(),x=it.filter(function(y){return y.id===b.dataset.id})[0];if(!x)return;
+  if(!confirm('Hapus "'+x.nama+'"? Nilai A/B/C yang sudah diisi untuk item ini tidak lagi dihitung.'))return;
+  store.set('hafalanItem',it.filter(function(y){return y.id!==x.id}));hfSegar();
+});
+$('#hfSalin').addEventListener('click',function(){
+  var t=hfTeks().join('\n');
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast('Disalin')},function(){toast('Gagal menyalin')});
+  else toast('Salin tidak didukung di browser ini');
+});
+$('#hfXlsx').addEventListener('click',async function(){
+  if(!hfNamaList.length){alert('Belum ada daftar nama siswa.');return}
+  try{await kirimBerkas(await hfXlsxBuat(),'Nilai_Hafalan_Baca_Tulis.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')}
+  catch(e){alert('Gagal membuat Excel: '+(e&&e.message?e.message:e))}
+});
+
 /* ---------- Nilai akhir: jenis penilaian, bobot, kehadiran, keaktifan, sikap ---------- */
 var NA_JENIS=[['tugas','Tugas'],['ulhar','Ulangan Harian'],['uts','UTS'],['uas','UAS']];
-var NA_SING={tugas:'Tugas',ulhar:'Ulhar',uts:'UTS',uas:'UAS'};
+var NA_SING={tugas:'Tugas',ulhar:'Ulhar',uts:'UTS',uas:'UAS',hafalan:'Hafalan',bacaan:'Bacaan',tulisan:'Tulisan'};
+var NA_EKSTRA=[['hafalan','Hafalan'],['bacaan','Bacaan'],['tulisan','Tulisan']];
+var NA_SEMUA=NA_JENIS.concat(NA_EKSTRA);
+function naBobotTeks(b,sep){return NA_JENIS.concat(NA_EKSTRA.filter(function(j){return b[j[0]]>0})).map(function(j){return NA_SING[j[0]]+' '+b[j[0]]+'%'}).join(sep)}
 var NA_AKTIF=['Belum diisi','Perlu didorong','Cukup aktif','Aktif','Sangat aktif'];
 var NA_SIKAP=['Belum diisi','Perlu bimbingan','Cukup','Baik','Sangat baik'];
 var naGrup=[],naNamaList=[];
 function naBobot(){
-  var b=store.get('bobotNilai',null),d={tugas:25,ulhar:25,uts:25,uas:25};
-  if(b&&typeof b==='object')NA_JENIS.forEach(function(j){var v=parseFloat(b[j[0]]);if(isFinite(v)&&v>=0)d[j[0]]=v});
+  var b=store.get('bobotNilai',null),d={tugas:25,ulhar:25,uts:25,uas:25,hafalan:0,bacaan:0,tulisan:0};
+  if(b&&typeof b==='object')NA_SEMUA.forEach(function(j){var v=parseFloat(b[j[0]]);if(isFinite(v)&&v>=0)d[j[0]]=v});
   return d;
 }
 /* Jenis dari nama bab atau materi bila belum diatur: UTS, UAS atau SAS, tugas; selain itu ulangan harian */
@@ -5197,6 +5421,8 @@ function naHitung(km){
       per[j[0]]=l.length?naRound(l.reduce(function(a,o){return a+nilai100(o)},0)/l.length):null;
       if(per[j[0]]!==null&&bobot[j[0]]>0){sw+=bobot[j[0]];sum+=per[j[0]]*bobot[j[0]]}
     });
+    var ex=hfNilaiSiswa(n);
+    NA_EKSTRA.forEach(function(j){var v=ex[j[0]];per[j[0]]=v;if(v!==null&&bobot[j[0]]>0){sw+=bobot[j[0]];sum+=v*bobot[j[0]]}});
     var h=ph.hari.length?pb[String(n).toLowerCase()]:null;
     return {nama:n,per:per,akhir:sw>0?naRound(sum/sw):null,s:h?h.s:null,i:h?h.i:null,a:h?h.a:null,
       ak:+ak[n]||0,sk:+((sk[n]||{}).n)||0,skc:(sk[n]||{}).c||''};
@@ -5220,12 +5446,12 @@ function naSegar(){
   sel.innerHTML=list.length?list.map(function(k){return '<option value="'+esc(k)+'">'+esc(k)+'</option>'}).join(''):'<option value="">Belum ada hasil penilaian</option>';
   if(list.indexOf(keep)>=0)sel.value=keep;
   else{var a=labelAktif().kunciKM;if(a&&list.indexOf(a)>=0)sel.value=a}
-  var b=naBobot();NA_JENIS.forEach(function(j){$('#naB_'+j[0]).value=b[j[0]]});
+  var b=naBobot();NA_SEMUA.forEach(function(j){$('#naB_'+j[0]).value=b[j[0]]});
   naRenderSemua();
 }
 function naRenderSemua(){naRenderTotal();naRenderGrup();naRenderTabel();naRenderIsi()}
 function naRenderTotal(){
-  var b=naBobot(),t=0;NA_JENIS.forEach(function(j){t+=b[j[0]]});
+  var b=naBobot(),t=0;NA_SEMUA.forEach(function(j){t+=b[j[0]]});
   $('#naTotal').textContent='Jumlah bobot: '+t+'%'+(t===100?'.':'. Tidak harus 100; nilai akhir dihitung sebanding dengan bobotnya.');
 }
 function naRenderGrup(){
@@ -5248,9 +5474,9 @@ function naRenderTabel(){
   if(!km||!siswaKM(km).length){box.innerHTML='';return}
   var h=naHitung(km),K=KKM();
   var f=function(v){return v===null?'-':v};
-  box.innerHTML='<div style="overflow-x:auto"><table class="psTabel"><thead><tr><th class="nm">Nama</th><th>Tugas</th><th>Ulhar</th><th>UTS</th><th>UAS</th><th>Akhir</th><th>S</th><th>I</th><th>A</th></tr></thead><tbody>'+
+  box.innerHTML='<div style="overflow-x:auto"><table class="psTabel"><thead><tr><th class="nm">Nama</th><th>Tugas</th><th>Ulhar</th><th>UTS</th><th>UAS</th>'+NA_EKSTRA.filter(function(j){return h.bobot[j[0]]>0}).map(function(j){return '<th>'+j[1]+'</th>'}).join('')+'<th>Akhir</th><th>S</th><th>I</th><th>A</th></tr></thead><tbody>'+
     h.baris.map(function(b){
-      return '<tr><td class="nm">'+esc(b.nama)+'</td><td>'+f(b.per.tugas)+'</td><td>'+f(b.per.ulhar)+'</td><td>'+f(b.per.uts)+'</td><td>'+f(b.per.uas)+'</td><td><b>'+f(b.akhir)+(b.akhir!==null&&b.akhir<K?' ▼':'')+'</b></td><td>'+f(b.s)+'</td><td>'+f(b.i)+'</td><td>'+f(b.a)+'</td></tr>';
+      return '<tr><td class="nm">'+esc(b.nama)+'</td><td>'+f(b.per.tugas)+'</td><td>'+f(b.per.ulhar)+'</td><td>'+f(b.per.uts)+'</td><td>'+f(b.per.uas)+'</td>'+NA_EKSTRA.filter(function(j){return h.bobot[j[0]]>0}).map(function(j){return '<td>'+f(b.per[j[0]])+'</td>'}).join('')+'<td><b>'+f(b.akhir)+(b.akhir!==null&&b.akhir<K?' ▼':'')+'</b></td><td>'+f(b.s)+'</td><td>'+f(b.i)+'</td><td>'+f(b.a)+'</td></tr>';
     }).join('')+'</tbody></table></div>'+
     '<p class="hint small">▼ di bawah KKM ('+K+'). S, I, A adalah sakit, izin, dan tanpa keterangan dari Presensi (keseluruhan hari yang sudah disimpan'+(h.hari?': '+h.hari+' hari':'; belum ada presensi tersimpan')+'). Komponen yang belum ada nilainya diabaikan dan sisanya dihitung sebanding bobot.</p>';
 }
@@ -5270,7 +5496,7 @@ function naRenderIsi(){
 }
 function naTeks(){
   var km=naKM(),h=naHitung(km),b=h.bobot;
-  var out=['Nilai akhir '+km,'Bobot: '+NA_JENIS.map(function(j){return NA_SING[j[0]]+' '+b[j[0]]+'%'}).join(' · '),''];
+  var out=['Nilai akhir '+km,'Bobot: '+naBobotTeks(b,' · '),''];
   var f=function(v){return v===null?'-':v};
   h.baris.forEach(function(r,i){
     out.push((i+1)+'. '+r.nama+' — Tugas '+f(r.per.tugas)+' · Ulhar '+f(r.per.ulhar)+' · UTS '+f(r.per.uts)+' · UAS '+f(r.per.uas)+' → Akhir '+f(r.akhir)+
@@ -5285,9 +5511,9 @@ async function naXlsxBuat(){
   L.set(1,1,SEKOLAH,{b:1,sz:15,c:BIRU});L.gab(1,1,1,13);
   L.set(2,1,'Nilai Akhir — '+km,{b:1,sz:13});L.gab(2,1,2,13);
   L.set(3,1,'Wali kelas atau guru: '+guru+' · Diekspor: '+hari(),{sz:10,c:'4B5563'});L.gab(3,1,3,13);
-  L.set(4,1,'Bobot: '+NA_JENIS.map(function(j){return NA_SING[j[0]]+' '+b[j[0]]+'%'}).join(' · ')+'. Komponen tanpa nilai diabaikan; KKM '+K+'; tanda ▼ berarti di bawah KKM.',{sz:10,i:1,c:'4B5563'});L.gab(4,1,4,13);
+  L.set(4,1,'Bobot: '+naBobotTeks(b,' · ')+'. Komponen tanpa nilai diabaikan; KKM '+K+'; tanda ▼ berarti di bawah KKM.',{sz:10,i:1,c:'4B5563'});L.gab(4,1,4,13);
   L.tinggi[1]=24;L.tinggi[2]=21;
-  ['No','Nama','Tugas','Ulangan Harian','UTS','UAS','Nilai Akhir','Sakit','Izin','Tanpa ket.','Keaktifan','Sikap','Catatan sikap'].forEach(function(t,i){L.set(6,i+1,t,HEAD)});
+  ['No','Nama','Tugas','Ulangan Harian','UTS','UAS','Nilai Akhir','Sakit','Izin','Tanpa ket.','Keaktifan','Sikap','Catatan sikap','Hafalan','Bacaan','Tulisan'].forEach(function(t,i){L.set(6,i+1,t,HEAD)});
   L.tinggi[6]=32;
   var dash=function(v){return v===null?'-':v};
   h.baris.forEach(function(r,i){
@@ -5297,20 +5523,21 @@ async function naXlsxBuat(){
     L.set(row,7,r.akhir===null?'-':r.akhir,{bd:1,h:'center',b:1,fmt:'0.0',bg:bawah?'D1D5DB':z});
     L.set(row,8,dash(r.s),{bd:1,bg:z,h:'center'});L.set(row,9,dash(r.i),{bd:1,bg:z,h:'center'});L.set(row,10,dash(r.a),{bd:1,bg:z,h:'center'});
     L.set(row,11,r.ak?NA_AKTIF[r.ak]:'',{bd:1,bg:z,h:'center'});L.set(row,12,r.sk?NA_SIKAP[r.sk]:'',{bd:1,bg:z,h:'center'});L.set(row,13,r.skc,{bd:1,bg:z,wrap:1});
+    NA_EKSTRA.forEach(function(j,q){L.set(row,14+q,dash(r.per[j[0]]),o)});
     if(bawah)L.set(row,7,r.akhir+' ▼',{bd:1,h:'center',b:1,bg:'D1D5DB'});
   });
   var rf=7+h.baris.length+1;
   L.set(rf,1,'S, I, A diambil dari Presensi (keseluruhan hari yang sudah disimpan).',{sz:9,i:1,c:'4B5563'});L.gab(rf,1,rf,13);
   L.set(rf+2,10,'Wali Kelas,',{h:'center'});L.gab(rf+2,10,rf+2,13);
   L.set(rf+6,10,guru,{b:1,h:'center'});L.gab(rf+6,10,rf+6,13);
-  [4.5,26,9,11,9,9,12,8,8,10,15,15,28].forEach(function(w,i){L.lebar[i+1]=w});
+  [4.5,26,9,11,9,9,12,8,8,10,15,15,28,10,10,10].forEach(function(w,i){L.lebar[i+1]=w});
   L.beku={b:6,k:2};
   return X.blob();
 }
 
 /* ---- Peristiwa ---- */
 $('#naKM').addEventListener('change',function(){store.set('naKM',this.value);naRenderSemua()});
-NA_JENIS.forEach(function(j){
+NA_SEMUA.forEach(function(j){
   $('#naB_'+j[0]).addEventListener('input',function(){
     var b=naBobot(),v=parseFloat(this.value);
     b[j[0]]=isFinite(v)&&v>=0?Math.min(v,100):0;
@@ -5367,9 +5594,9 @@ function rgKonteksKomponen(){
   var km=$('#rgKM').value;
   if(!km||!$('#rgNilai').checked||!siswaKM(km).length)return '';
   var h=naHitung(km),b=h.bobot,f=function(v){return v===null?'-':v};
-  var out=['KOMPONEN NILAI '+km+' (bobot: '+NA_JENIS.map(function(j){return NA_SING[j[0]]+' '+b[j[0]]+'%'}).join(', ')+'; nilai akhir dihitung dari komponen yang ada)'];
+  var out=['KOMPONEN NILAI '+km+' (bobot: '+naBobotTeks(b,', ')+'; nilai akhir dihitung dari komponen yang ada)'];
   h.baris.forEach(function(r){
-    out.push('- '+r.nama+': tugas '+f(r.per.tugas)+', ulhar '+f(r.per.ulhar)+', UTS '+f(r.per.uts)+', UAS '+f(r.per.uas)+', akhir '+f(r.akhir)+
+    out.push('- '+r.nama+': tugas '+f(r.per.tugas)+', ulhar '+f(r.per.ulhar)+', UTS '+f(r.per.uts)+', UAS '+f(r.per.uas)+', hafalan '+f(r.per.hafalan)+', bacaan '+f(r.per.bacaan)+', tulisan '+f(r.per.tulisan)+', akhir '+f(r.akhir)+
       '; keaktifan '+(r.ak?NA_AKTIF[r.ak]:'belum diisi')+'; sikap '+(r.sk?NA_SIKAP[r.sk]+(r.skc?' ('+r.skc+')':''):'belum diisi'));
   });
   var t=out.join('\n');
@@ -5718,7 +5945,7 @@ $('#rgChat').addEventListener('click',function(e){
 
 /* ---------- Cadangan ---------- */
 /* Semua data lain yang dipakai aplikasi. Tidak ikut: key (API key), kameraId, tabTerakhir, saldoCek (khusus perangkat) */
-var KUNCI_CADANGAN=['catatanKolom','analisis','namaGuru','kkm','batasPengayaan','bankSoal','aturanAkhir','kategoriMateri','kriteriaSimpan','apresiasi','hargaModel','csvPakai','pakai','pakaiSeumur','tema','neon','animasi','resolusi','ulangSonnet','roster','hdrAuto','bobotNilai','keaktifan','sikap','naKM','presensi','presensiIsi','hariLibur','ruangChat','ruangModel','ruangKM','modelDraf','modelPeriksa','modelRemedial','modeAI'];
+var KUNCI_CADANGAN=['catatanKolom','analisis','namaGuru','kkm','batasPengayaan','bankSoal','aturanAkhir','kategoriMateri','kriteriaSimpan','apresiasi','hargaModel','csvPakai','pakai','pakaiSeumur','tema','neon','animasi','resolusi','ulangSonnet','roster','hdrAuto','bobotNilai','keaktifan','sikap','naKM','presensi','presensiIsi','hariLibur','hafalanItem','hafalanNilai','bacaTulis','hafalanKonv','ruangChat','ruangModel','ruangKM','modelDraf','modelPeriksa','modelRemedial','modeAI'];
 function blobCadangan(){
   var extra={};KUNCI_CADANGAN.forEach(function(k){var v=store.get(k,null);if(v!==null&&v!==undefined)extra[k]=v});
   var data={app:APP,versi:7,dibuat:new Date().toISOString(),extra:extra,catatanKolom:store.get('catatanKolom',{}),label:store.get('label',''),labelDetail:store.get('labelDetail',null),daftarMateri:store.get('daftarMateri',{}),tpMateri:store.get('tpMateri',{}),tpBab:store.get('tpBab',{}),labelCatat:store.get('labelCatat',[]),rubriks:store.get('rubriks',{}),rubrikAktif:store.get('rubrikAktif',''),kebijakanStandar:ambilKebijakanStandar(),hasilRP:store.get('hasilRP',[]),lembarRP:store.get('lembarRP',[]),jejakRP:store.get('jejakRP',{}),bandingRP:store.get('bandingRP',{}),daftarNama:store.get('roster',''),rosterKelas:rosterKelasObj(),model:store.get('model','claude-haiku-5-5'),hasil:hasil};
@@ -7908,6 +8135,7 @@ function segarkanTab(t){
   if(t==='rekap'){rkIsiFilter();renderRekap()}
   if(t==='nilaiakhir')naSegar();
   if(t==='presensi')psSegar();
+  if(t==='hafalan')hfSegar();
   if(t==='ruang')rgSegar();
   if(t==='set'){isiGabung();isiNamaItem()}
   if(t==='label')renderLabel();
