@@ -335,7 +335,7 @@ nav button.nav-sembunyi{display:flex}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#38e1ff"/></linearGradient><linearGradient id="gAmber" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fbbf24"/></linearGradient><filter id="fGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
-<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>INTELLIGENT GRADING ASSISTANT</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v204</span></div></header>
+<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>INTELLIGENT GRADING ASSISTANT</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v205</span></div></header>
 <button id="hdrPita" type="button" aria-label="Tampilkan header" title="Tampilkan header">▾ header</button>
 <div id="menuTema" class="menu-tema" role="menu" hidden><button type="button" role="menuitemradio" data-tema="neon" data-neon="cyan">✨ Neon Biru</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="ungu">✨ Neon Ungu</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="hijau">✨ Neon Hijau</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="merah">✨ Neon Merah</button><button type="button" role="menuitemradio" data-tema="light">☀ Terang</button><button type="button" role="menuitemradio" data-tema="dark">🌙 Gelap</button></div>
 <div id="panduan" class="pd" role="dialog" aria-modal="true" aria-labelledby="pdJudul" hidden>
@@ -985,6 +985,7 @@ nav button.nav-sembunyi{display:flex}
     <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:8px"><input type="checkbox" id="rgNilai" style="width:auto" checked> Sertakan nama dan nilai siswa</label>
     <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="rgTP" style="width:auto" checked> Sertakan TP dan deskripsi capaian tersimpan</label>
     <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="rgPresensi" style="width:auto" checked> Sertakan presensi kelas</label>
+    <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="rgHafalan" style="width:auto"> Sertakan hafalan, bacaan, dan tulisan Arab</label>
     <p class="hint small" id="rgInfoData">Data yang dipilih dikirim ke Anthropic memakai API key Anda. API key sendiri tidak pernah dikirim ke AI.</p>
   </div>
   <div class="card">
@@ -5792,7 +5793,24 @@ function rgUang(x){return '$'+(x<0.01?x.toFixed(4):x.toFixed(3))}
 function rgSimpan(){store.set('ruangChat',rgPesan.slice(-40))}
 
 /* Data aplikasi yang dikirim ke AI: ringkas, hanya untuk satu kelas dan mapel */
-function rgKonteks(){return [rgKonteksNilai(),rgKonteksKomponen(),rgKonteksPresensi()].filter(Boolean).join('\n\n')}
+function rgKonteksHafalan(){
+  if(!$('#rgHafalan').checked)return '';
+  var n=psNama();if(!n.length)return '';
+  var dgNama=$('#rgNilai').checked,it=hfItems(),kv=hfKonv(),K=KKM(),hn=hfObj('hafalanNilai'),bt=hfObj('bacaTulis'),ta=hfObj('tulisArab');
+  var out=['HAFALAN, BACAAN, DAN TULISAN ARAB KELAS (huruf A/B/C: Hafal Lancar = '+kv.A+', Hafal = '+kv.B+', Hafal Dibantu = '+kv.C+'; KKM '+K+')'];
+  out.push('Item hafalan: '+it.map(function(x){return x.nama+' ('+(x.jenis==='surat'?'surat':'hadits')+')'}).join('; '));
+  n.forEach(function(nm,i){
+    var lab=dgNama?nm:'Siswa '+(i+1);
+    var r=hfNilaiSiswa(nm),e=hfCari(hn,nm)||{};
+    var per=it.map(function(x){return x.nama+' '+(e[x.id]||'-')}).join(', ');
+    var t=hfCari(bt,nm)||{},tr=hfCari(ta,nm)||{};
+    var arab=it.filter(function(x){return tr[x.id]&&isFinite(tr[x.id].skor)}).map(function(x){var q=tr[x.id];return x.nama+' skor '+q.skor+' (kesesuaian '+hfRata(q.k)+', kerapian '+hfRata(q.r)+(q.ragu?', ragu':'')+(q.tem&&q.tem.length?'; temuan: '+q.tem.join(' / '):'')+')'});
+    out.push('- '+lab+': '+per+' | nilai hafalan '+(r.hafalan===null?'-':r.hafalan)+' | bacaan '+(r.bacaan===null?'-':r.bacaan)+(t.cb?' (catatan: '+t.cb+')':'')+' | tulisan '+(r.tulisan===null?'-':r.tulisan)+(t.ct?' (catatan: '+t.ct+')':'')+(arab.length?' | pindai Arab: '+arab.join('; '):''));
+  });
+  var txt=out.join('\n');
+  return txt.length>7000?txt.slice(0,7000)+'\n(hafalan dipangkas)':txt;
+}
+function rgKonteks(){return [rgKonteksNilai(),rgKonteksKomponen(),rgKonteksPresensi(),rgKonteksHafalan()].filter(Boolean).join('\n\n')}
 function rgKonteksNilai(){
   var km=$('#rgKM').value;if(!km)return '';
   var daftar=siswaKM(km);if(!daftar.length)return '';
@@ -6079,7 +6097,7 @@ $('#rgCepat').addEventListener('click',function(e){
   if(c.presensi){$('#rgPresensi').checked=true;$('#rgNilai').checked=true}
   $('#rgInput').value=c.teks;rgSegarModel();rgEstimasi();$('#rgInput').focus();
 });
-['rgKM','rgNilai','rgTP','rgPresensi'].forEach(function(id){$('#'+id).addEventListener('change',function(){if(id==='rgKM')store.set('ruangKM',this.value);rgEstimasi()})});
+['rgKM','rgNilai','rgTP','rgPresensi','rgHafalan'].forEach(function(id){$('#'+id).addEventListener('change',function(){if(id==='rgKM')store.set('ruangKM',this.value);rgEstimasi()})});
 $('#rgInput').addEventListener('input',rgEstimasi);
 $('#rgKirim').addEventListener('click',rgKirim);
 $('#rgBaru').addEventListener('click',function(){
