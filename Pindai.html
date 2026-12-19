@@ -335,7 +335,7 @@ nav button.nav-sembunyi{display:flex}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#38e1ff"/></linearGradient><linearGradient id="gAmber" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fbbf24"/></linearGradient><filter id="fGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
-<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>INTELLIGENT GRADING ASSISTANT</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v203</span></div></header>
+<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>INTELLIGENT GRADING ASSISTANT</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v204</span></div></header>
 <button id="hdrPita" type="button" aria-label="Tampilkan header" title="Tampilkan header">▾ header</button>
 <div id="menuTema" class="menu-tema" role="menu" hidden><button type="button" role="menuitemradio" data-tema="neon" data-neon="cyan">✨ Neon Biru</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="ungu">✨ Neon Ungu</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="hijau">✨ Neon Hijau</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="merah">✨ Neon Merah</button><button type="button" role="menuitemradio" data-tema="light">☀ Terang</button><button type="button" role="menuitemradio" data-tema="dark">🌙 Gelap</button></div>
 <div id="panduan" class="pd" role="dialog" aria-modal="true" aria-labelledby="pdJudul" hidden>
@@ -425,6 +425,7 @@ nav button.nav-sembunyi{display:flex}
 <ol>
 <li>Di bagian <b>Hafalan</b>, pilih hadits atau surat, lalu ketuk huruf untuk tiap siswa: <b>A</b> Hafal Lancar, <b>B</b> Hafal, <b>C</b> Hafal Dibantu. Ketuk lagi untuk mengosongkan. Pilihan ditandai ✓ sehingga aman untuk buta warna.</li>
 <li>Di bagian <b>Bacaan</b> dan <b>Tulisan</b>, isi satu skor 0 sampai 100 per siswa, dengan catatan bila perlu.</li>
+<li>Di bagian <b>Tulisan</b> ada kartu <b>Pindai tulisan Arab (AI)</b>. Pilih siswa dan surat, foto tulisannya (maksimal 3 foto), lalu tekan <b>Nilai tulisan dengan AI</b>. AI memberi skor <b>kesesuaian</b> (huruf, harakat, kelengkapan) dan <b>kerapian</b> (bentuk huruf, penyambungan, jarak). Periksa dan ubah angkanya, lalu <b>Simpan skor</b>. Tanda ⚠ RAGU berarti foto kurang jelas atau AI kurang yakin. Skor Tulisan semester dihitung dari rata-rata semua surat yang dipindai, kecuali skor manual diisi. Sebaiknya coba 5 sampai 10 lembar dulu dan bandingkan dengan penilaian Bapak/Ibu. Foto dikirim ke Anthropic untuk dinilai, tetapi tidak disimpan di HP.</li>
 <li>Rekap di bawah menampilkan jumlah A, B, C, item yang belum dinilai, nilai hafalan, bacaan, dan tulisan. Bisa disalin atau diunduh ke Excel.</li>
 <li>Angka untuk A, B, C bawaannya 100, 80, 60 dan bisa diubah. Daftar hadits dan surat bisa ditambah atau dihapus di bagian "Daftar hadits dan surat".</li>
 <li>Agar ikut nilai akhir, isi bobot <b>Hafalan</b>, <b>Bacaan</b>, dan <b>Tulisan</b> di menu Nilai Akhir (bawaannya 0%).</li>
@@ -453,7 +454,7 @@ nav button.nav-sembunyi{display:flex}
 </details>
 <details><summary>Data apa yang dikirim ke AI</summary>
 <ul>
-<li>Foto lembar jawaban, kunci, dan rubrik dikirim saat penilaian.</li>
+<li>Foto lembar jawaban, kunci, dan rubrik dikirim saat penilaian. Foto tulisan Arab di menu Hafalan juga dikirim saat dipindai.</li>
 <li>Di Ruang AI hanya data yang dicentang yang dikirim, termasuk nama siswa, nilai, dan presensi bila dipilih.</li>
 <li>Pada soal remedial, nama siswa tidak dikirim.</li>
 <li>API key hanya dipakai browser Bapak/Ibu untuk menghubungi Anthropic, tidak ikut ke AI dan tidak ikut cadangan.</li>
@@ -934,6 +935,21 @@ nav button.nav-sembunyi{display:flex}
   <div class="card">
     <div id="hfBagian" class="rgModel" role="group" aria-label="Bagian penilaian"><button type="button" data-bg="hafalan" aria-pressed="true">Hafalan</button><button type="button" data-bg="baca" aria-pressed="false">Bacaan</button><button type="button" data-bg="tulis" aria-pressed="false">Tulisan</button></div>
     <div id="hfIsi"></div>
+  </div>
+  <div class="card" id="hfPindai" hidden>
+    <div style="font-weight:700;margin-bottom:6px">📷 Pindai tulisan Arab (AI)</div>
+    <label for="hfPSiswa">Siswa</label><select id="hfPSiswa"></select>
+    <label for="hfPItem">Surat atau hadits</label><select id="hfPItem"></select>
+    <p class="hint small">Foto tulisan siswa (maksimal 3 foto). AI menilai bagian yang tampak, yaitu kesesuaian dengan teks dan kerapian. Hasilnya usulan: periksa dan ubah angkanya sebelum disimpan. Foto tidak disimpan di HP.</p>
+    <div class="row"><button type="button" id="hfPKamera">📷 Kamera aplikasi</button><button type="button" id="hfPKameraHp">📱 Kamera HP</button><button type="button" id="hfPGaleri">🖼 Galeri</button></div>
+    <input type="file" id="hfPFileHp" accept="image/*" capture="environment" hidden>
+    <input type="file" id="hfPFileGal" accept="image/*" multiple hidden>
+    <div class="thumbs" id="hfPThumbs"></div>
+    <label for="hfPModel" style="margin-top:8px">Model AI</label><select id="hfPModel"></select>
+    <button type="button" class="primary" id="hfPNilai" style="margin-top:8px">✨ Nilai tulisan dengan AI</button>
+    <div class="msg" id="hfPMsg"></div>
+    <div id="hfPHasil"></div>
+    <div id="hfPTersimpan"></div>
   </div>
   <div class="card">
     <div style="font-weight:700;margin-bottom:6px">Rekap hafalan, bacaan, dan tulisan</div>
@@ -2424,7 +2440,7 @@ function cocokkanNama(nama,list){
 
 /* ---------- Kamera belakang ---------- */
 function setMsgSiswa(t,isErr){var m=$('#msgSiswa');m.textContent=t||'';m.className='msg'+(isErr?' err':'')}
-function updateKamHint(){$('#kamHint').textContent='Halaman terfoto: '+pages.length+' dari '+MAX_HAL}
+function updateKamHint(){$('#kamHint').textContent=(kamArab?'Foto terambil: ':'Halaman terfoto: ')+kamList().length+' dari '+kamMax()}
 var kameraTerpilih=store.get('kameraId','');
 var torchOn=false;
 async function daftarKamera(diam){
@@ -2490,8 +2506,8 @@ function siapkanKontrol(){
   }else $('#zoomWrap').hidden=true;
 }
 async function bukaKamera(){
-  if(pages.length>=MAX_HAL){setMsgSiswa('Sudah '+MAX_HAL+' halaman. Tambahkan siswa ini ke antrean dulu.',true);return}
-  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){$('#fileKameraCadangan').click();return}
+  if(kamList().length>=kamMax()){if(kamArab)$('#hfPMsg').textContent='Sudah '+kamMax()+' foto. Tekan Nilai atau hapus satu foto.';else setMsgSiswa('Sudah '+MAX_HAL+' halaman. Tambahkan siswa ini ke antrean dulu.',true);return}
+  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){(kamArab?$('#hfPFileHp'):$('#fileKameraCadangan')).click();return}
   try{
     stream=await mulaiStream($('#pilihKamera').value||kameraTerpilih);
     var track=stream.getVideoTracks()[0];
@@ -2510,8 +2526,8 @@ async function bukaKamera(){
     daftarKamera(true);
     updateKamHint();
   }catch(e){
-    setMsgSiswa('Kamera dalam aplikasi tidak bisa dibuka. Memakai kamera bawaan HP.',true);
-    $('#fileKameraCadangan').click();
+    if(kamArab)$('#hfPMsg').textContent='Kamera dalam aplikasi tidak bisa dibuka. Memakai kamera bawaan HP.';else setMsgSiswa('Kamera dalam aplikasi tidak bisa dibuka. Memakai kamera bawaan HP.',true);
+    (kamArab?$('#hfPFileHp'):$('#fileKameraCadangan')).click();
   }
 }
 function tutupKamera(){
@@ -2538,7 +2554,7 @@ $('#pilihKamera').addEventListener('change',function(){
   setTimeout(function(){setSetMsg('')},2500);
 });
 $('#btnMuatKamera').addEventListener('click',function(){daftarKamera(false)});
-$('#btnKamera').addEventListener('click',bukaKamera);
+$('#btnKamera').addEventListener('click',function(){kamArab=false;bukaKamera()});
 /* Bunyi jepretan: dibuat langsung di browser, tanpa file tambahan */
 function bunyiJepret(){
   try{
@@ -2556,14 +2572,15 @@ function bunyiJepret(){
 $('#btnJepret').addEventListener('click',function(){
   var v=$('#video');
   if(!v.videoWidth)return;
-  if(pages.length>=MAX_HAL){setMsgSiswa('Maksimal '+MAX_HAL+' halaman per siswa.',true);return}
+  if(kamList().length>=kamMax()){if(kamArab)$('#hfPMsg').textContent='Maksimal '+kamMax()+' foto.';else setMsgSiswa('Maksimal '+MAX_HAL+' halaman per siswa.',true);return}
   bunyiJepret();
-  var s=Math.min(1,maxSisi()/Math.max(v.videoWidth,v.videoHeight));
+  var s=Math.min(1,(kamArab?Math.max(maxSisi(),1600):maxSisi())/Math.max(v.videoWidth,v.videoHeight));
   var c=document.createElement('canvas');
   c.width=Math.round(v.videoWidth*s);c.height=Math.round(v.videoHeight*s);
   c.getContext('2d').drawImage(v,0,0,c.width,c.height);
   var rc=rapikanCanvas(c);
-  if(!rc){setMsgSiswa('Halaman ini tampak kosong, tidak ditambahkan.',true);return}
+  if(!rc){if(kamArab)$('#hfPMsg').textContent='Foto tampak kosong, tidak ditambahkan.';else setMsgSiswa('Halaman ini tampak kosong, tidak ditambahkan.',true);return}
+  if(kamArab){arPages.push({id:++hfPUid,dataURL:rc.toDataURL('image/jpeg',0.9)});hfPRenderThumbs();updateKamHint();if(arPages.length>=kamMax())tutupKamera();return}
   pages.push({id:++uid,dataURL:rc.toDataURL('image/jpeg',0.88)});
   renderThumbs();updateKamHint();
   if(pages.length>=MAX_HAL){tutupKamera();setMsgSiswa('Sudah '+MAX_HAL+' halaman. Tambahkan siswa ini ke antrean.')}
@@ -5230,12 +5247,18 @@ function hfCari(obj,n){
 }
 function hfSkor(v){var x=parseFloat(v);return isFinite(x)&&x>=0&&x<=100?x:null}
 /* Nilai ringkas satu siswa: hafalan (rata-rata konversi A/B/C dari item yang sudah dinilai), bacaan, tulisan */
+function hfTulisanSiswa(n,bt){
+  var m=hfSkor(bt.tulis);if(m!==null)return m;
+  var ta=hfCari(hfObj('tulisArab'),n)||{},ids=hfItems().map(function(x){return x.id}),v=[];
+  Object.keys(ta).forEach(function(k){if(ids.indexOf(k)>=0&&ta[k]&&isFinite(ta[k].skor))v.push(ta[k].skor)});
+  return hfRata(v);
+}
 function hfNilaiSiswa(n){
   var it=hfItems(),kv=hfKonv(),hn=hfCari(hfObj('hafalanNilai'),n)||{},bt=hfCari(hfObj('bacaTulis'),n)||{};
   var a=0,b=0,c=0,sum=0,cnt=0;
   it.forEach(function(x){var v=hn[x.id];if(v==='A'||v==='B'||v==='C'){cnt++;sum+=kv[v];if(v==='A')a++;else if(v==='B')b++;else c++}});
   return {A:a,B:b,C:c,belum:it.length-cnt,total:it.length,
-    hafalan:cnt?Math.round(sum/cnt*10)/10:null,bacaan:hfSkor(bt.baca),tulisan:hfSkor(bt.tulis),cb:bt.cb||'',ct:bt.ct||''};
+    hafalan:cnt?Math.round(sum/cnt*10)/10:null,bacaan:hfSkor(bt.baca),tulisan:hfTulisanSiswa(n,bt),cb:bt.cb||'',ct:bt.ct||''};
 }
 function hfSegar(){
   var it=hfItems();
@@ -5243,6 +5266,8 @@ function hfSegar(){
   hfNamaList=psNama();
   var k=hfKonv();['A','B','C'].forEach(function(h){$('#hfK_'+h).value=k[h]});
   $$('#hfBagian button').forEach(function(b){var on=b.dataset.bg===hfBagian;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
+  $('#hfPindai').hidden=hfBagian!=='tulis';
+  if(hfBagian==='tulis')hfPPilihan();
   hfRenderIsi();hfRenderRekap();hfRenderItem();
 }
 function hfRenderIsi(){
@@ -5270,7 +5295,7 @@ function hfRenderIsi(){
         '<input type="number" class="hfSkor" data-i="'+i+'" min="0" max="100" step="0.5" inputmode="decimal" placeholder="0-100" aria-label="Skor '+judul+' '+esc(nm)+'" value="'+(v===null?'':v)+'" style="flex:1 1 130px">'+
         '<input type="text" class="hfCat" data-i="'+i+'" maxlength="150" placeholder="Catatan (opsional)" aria-label="Catatan '+judul+' '+esc(nm)+'" value="'+esc(e[fc]||'')+'" style="flex:2 1 160px"></div>';
     }).join('');
-    box.innerHTML='<p class="hint small">Skor '+judul+' berupa satu angka 0 sampai 100 per siswa untuk satu semester.</p><div class="msg" id="hfProg">Sudah dinilai: '+cn+' dari '+n.length+' siswa'+(cn?'. Rata-rata kelas '+(Math.round(tot/cn*10)/10):'')+'.</div>'+br;
+    box.innerHTML='<p class="hint small">Skor '+judul+' berupa satu angka 0 sampai 100 per siswa untuk satu semester.'+(f==='tulis'?' Bila diisi, skor manual ini menggantikan rata-rata hasil pindai AI. Kosongkan untuk memakai hasil pindai.':'')+'</p><div class="msg" id="hfProg">Sudah dinilai: '+cn+' dari '+n.length+' siswa'+(cn?'. Rata-rata kelas '+(Math.round(tot/cn*10)/10):'')+'.</div>'+br;
   }
 }
 function hfRenderRekap(){
@@ -5328,6 +5353,140 @@ async function hfXlsxBuat(){
   L.beku={b:6,k:2};
   return X.blob();
 }
+/* ---- Pindai tulisan Arab dengan AI ---- */
+var HF_REF={h1:'لَا يَدْخُلُ الْجَنَّةَ نَمَّامٌ',h2:'اِمْسِكْ عَلَيْكَ لِسَانَكَ',h3:'إِنَّ أَوَّلَ مَا يُحَاسَبُ بِهِ الْعَبْدُ يَوْمَ الْقِيَامَةِ مِنْ عَمَلِهِ صَلَاتُهُ',h4:'إِنَّ نُهِينَا أَنْ تُرَى عَوْرَاتُنَا'};
+var HF_KRIT={k:[['huruf','Huruf benar'],['harakat','Harakat'],['lengkap','Kelengkapan kata dan ayat']],r:[['bentuk','Bentuk huruf'],['sambung','Penyambungan'],['jarak','Jarak dan garis dasar']]};
+var HF_MODEL_ARAB=[['claude-sonnet-5-5','Sonnet (disarankan)'],['claude-opus-5-5','Opus (paling teliti, mahal)'],['claude-haiku-5-5','Haiku (hemat, kurang teliti)']];
+var arPages=[],kamArab=false,hfPRes=null,hfPUid=0;
+function kamList(){return kamArab?arPages:pages}
+function kamMax(){return kamArab?3:MAX_HAL}
+function hfRata(a){var t=0,n=0;a.forEach(function(v){if(isFinite(v)){t+=v;n++}});return n?Math.round(t/n*10)/10:null}
+function hfSkorArab(k,r){var a=hfRata(k),b=hfRata(r);return a===null||b===null?null:Math.round((a+b)/2*10)/10}
+function hfRefItem(x){return x.ref||HF_REF[x.id]||''}
+function hfPPilihan(){
+  var s=$('#hfPSiswa'),it=$('#hfPItem'),cs=s.value,ci=it.value;
+  s.innerHTML=hfNamaList.map(function(n,i){return '<option value="'+i+'">'+esc(n)+'</option>'}).join('');
+  var items=hfItems();
+  it.innerHTML=['surat','hadits'].map(function(j){var l=items.filter(function(x){return x.jenis===j});return l.length?'<optgroup label="'+(j==='surat'?'Surat':'Hadits')+'">'+l.map(function(x){return '<option value="'+esc(x.id)+'">'+esc(x.nama)+'</option>'}).join('')+'</optgroup>':''}).join('');
+  if(cs&&hfNamaList[+cs]!==undefined)s.value=cs;
+  if(ci&&items.some(function(x){return x.id===ci}))it.value=ci;
+  var m=$('#hfPModel');if(!m.options.length){m.innerHTML=HF_MODEL_ARAB.map(function(x){return '<option value="'+x[0]+'">'+x[1]+'</option>'}).join('');m.value=store.get('modelArab','claude-sonnet-5-5')}
+  hfPRenderThumbs();hfPRenderTersimpan();
+}
+function hfPRenderThumbs(){
+  var box=$('#hfPThumbs');box.innerHTML='';
+  arPages.forEach(function(p,i){
+    var d=document.createElement('div');d.className='thumb';
+    d.innerHTML='<img alt="Foto '+(i+1)+'"><button class="x" type="button" data-id="'+p.id+'" aria-label="Hapus foto">&times;</button><span class="no">Foto '+(i+1)+'</span>';
+    d.querySelector('img').src=p.dataURL;box.appendChild(d);
+  });
+}
+function hfPRenderTersimpan(){
+  var box=$('#hfPTersimpan'),id=$('#hfPItem').value,d=hfObj('tulisArab'),K=KKM();
+  if(!id){box.innerHTML='';return}
+  var baris=[];
+  hfNamaList.forEach(function(n){var e=(hfCari(d,n)||{})[id];if(e)baris.push({n:n,e:e})});
+  box.innerHTML='<div class="small" style="margin-top:10px;font-weight:700">Sudah dipindai untuk item ini: '+baris.length+' dari '+hfNamaList.length+' siswa</div>'+
+    baris.map(function(b){return '<div class="psBaris"><div class="n">'+esc(b.n)+'<div class="small">'+(b.e.ragu?'⚠ RAGU · ':'')+'Kesesuaian '+hfRata(b.e.k)+' · Kerapian '+hfRata(b.e.r)+'</div></div><b>'+b.e.skor+(b.e.skor<K?' ▼':'')+'</b><button type="button" class="hfPHapus" data-n="'+esc(b.n)+'" aria-label="Hapus hasil '+esc(b.n)+'" style="flex:0 0 auto">✕</button></div>'}).join('');
+}
+function hfPPrompt(x){
+  var ref=hfRefItem(x);
+  var sistem='Anda guru yang menilai tulisan Arab siswa kelas 5 SD. Nilai HANYA bagian yang tampak pada foto, dibandingkan dengan teks standar. Jangan menurunkan nilai karena foto kurang terang, miring, atau kertas kusut. Wajar bila tulisan anak belum sempurna: beri nilai adil, bukan sangat ketat. Jawab HANYA dengan JSON, tanpa teks lain.';
+  var tugas='Teks yang ditulis: '+(x.jenis==='surat'?'surat ':'hadits ')+x.nama+'.'+(ref?'\nTeks acuan hadits: '+ref:'\nGunakan teks standar mushaf Utsmani (Madinah) untuk surat ini.')+
+    '\n\nNilai dua kelompok, tiap kriteria 0 sampai 100 (90-100 hampir sempurna, 75-89 baik dengan sedikit kekeliruan, 60-74 cukup, di bawah 60 banyak kekeliruan):\n'+
+    '- kesesuaian: huruf (huruf sesuai teks standar), harakat (harakat dan tanda baca sesuai, bila siswa menuliskannya), lengkap (tidak ada kata atau ayat terlewat pada bagian yang terlihat)\n'+
+    '- kerapian: bentuk (bentuk huruf jelas dan proporsional), sambung (huruf bersambung benar), jarak (jarak antar kata teratur dan sejajar garis dasar)\n\n'+
+    'Format JSON: {"terbaca":true,"ayat_terlihat":"contoh: ayat 1 sampai 7","kesesuaian":{"huruf":0,"harakat":0,"lengkap":0},"kerapian":{"bentuk":0,"sambung":0,"jarak":0},"temuan":["maksimal 5 temuan singkat berbahasa Indonesia, sebut nomor ayat bila bisa"],"ragu":false,"alasan_ragu":""}\n'+
+    'Jika tulisan tidak terbaca atau fotonya tidak cukup jelas untuk dinilai, isi "terbaca":false, "ragu":true, dan jelaskan di "alasan_ragu". Isi "ragu":true juga bila Anda tidak yakin dengan penilaian.';
+  return {sistem:sistem,tugas:tugas};
+}
+function hfPAngka(v){var x=parseFloat(v);return isFinite(x)?Math.max(0,Math.min(100,Math.round(x*10)/10)):0}
+async function hfPNilai(){
+  var msg=$('#hfPMsg'),si=+$('#hfPSiswa').value,id=$('#hfPItem').value,nama=hfNamaList[si];
+  var x=hfItems().filter(function(y){return y.id===id})[0];
+  msg.classList.remove('err');
+  if(!nama||!x){msg.textContent='Pilih siswa dan surat dahulu.';msg.classList.add('err');return}
+  if(!arPages.length){msg.textContent='Foto tulisan siswa dahulu.';msg.classList.add('err');return}
+  if(!store.get('key','')){msg.textContent='API key belum diisi di menu Atur.';msg.classList.add('err');return}
+  var model=$('#hfPModel').value;store.set('modelArab',model);
+  var btn=$('#hfPNilai');btn.disabled=true;msg.textContent='Menilai tulisan '+nama+'...';
+  try{
+    var p=hfPPrompt(x);
+    var content=arPages.map(function(q){return {type:'image',source:{type:'base64',media_type:'image/jpeg',data:q.dataURL.split(',')[1]}}});
+    content.push({type:'text',text:p.tugas});
+    var j=parseJSON(await apiText(p.sistem,content,1200,0,model));
+    var ks=j.kesesuaian||{},kr=j.kerapian||{};
+    hfPRes={nama:nama,id:id,k:HF_KRIT.k.map(function(c){return hfPAngka(ks[c[0]])}),r:HF_KRIT.r.map(function(c){return hfPAngka(kr[c[0]])}),
+      tem:(Array.isArray(j.temuan)?j.temuan:[]).slice(0,5).map(function(t){return String(t).slice(0,200)}),
+      ragu:!!j.ragu||j.terbaca===false,alasan:String(j.alasan_ragu||'').slice(0,200),ayat:String(j.ayat_terlihat||'').slice(0,80),terbaca:j.terbaca!==false};
+    msg.textContent='Selesai. Periksa dan ubah angka bila perlu, lalu simpan.';
+    hfPRenderHasil();
+  }catch(e){msg.textContent='Gagal menilai: '+(e&&e.message?e.message:e);msg.classList.add('err')}
+  btn.disabled=false;
+}
+function hfPRenderHasil(){
+  var box=$('#hfPHasil');
+  if(!hfPRes){box.innerHTML='';return}
+  var r=hfPRes,x=hfItems().filter(function(y){return y.id===r.id})[0],nm=x?x.nama:'';
+  var inp=function(g,arr,krit){return krit.map(function(c,j){return '<div style="flex:1 1 90px"><label class="small" for="hfPN_'+g+j+'">'+c[1]+'</label><input type="number" class="hfPN" id="hfPN_'+g+j+'" data-g="'+g+'" data-j="'+j+'" min="0" max="100" step="0.5" inputmode="decimal" value="'+arr[j]+'"></div>'}).join('')};
+  box.innerHTML='<div class="card" style="margin-top:10px"><div style="font-weight:700">'+esc(r.nama)+' · '+esc(nm)+'</div>'+
+    (r.ragu?'<div class="psWarn p" style="margin-top:6px">⚠ RAGU: '+esc(r.alasan||'AI kurang yakin. Periksa foto dan nilainya.')+'</div>':'')+
+    (r.ayat?'<div class="small">Bagian terlihat: '+esc(r.ayat)+'</div>':'')+
+    '<div class="small" style="margin-top:8px;font-weight:700">Kesesuaian</div><div class="row">'+inp('k',r.k,HF_KRIT.k)+'</div>'+
+    '<div class="small" style="margin-top:8px;font-weight:700">Kerapian</div><div class="row">'+inp('r',r.r,HF_KRIT.r)+'</div>'+
+    '<div class="msg" id="hfPSkor" style="margin-top:8px"></div>'+
+    (r.tem.length?'<div class="small" style="font-weight:700">Temuan AI</div><ul>'+r.tem.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>':'')+
+    '<div class="row" style="margin-top:8px"><button type="button" class="primary" id="hfPSimpan">💾 Simpan skor</button><button type="button" id="hfPBuang">Buang</button></div></div>';
+  hfPHitung();
+}
+function hfPHitung(){
+  if(!hfPRes)return;
+  var a=hfRata(hfPRes.k),b=hfRata(hfPRes.r),s=hfSkorArab(hfPRes.k,hfPRes.r);
+  var el=$('#hfPSkor');if(el)el.textContent='Kesesuaian '+a+' · Kerapian '+b+' · Skor tulisan (rata-rata keduanya) '+s;
+}
+function hfPLanjut(){
+  var s=$('#hfPSiswa');if(+s.value<hfNamaList.length-1)s.value=String(+s.value+1);
+}
+/* ---- peristiwa pemindai ---- */
+function hfPTambahFile(list){
+  return (async function(){
+    for(var i=0;i<list.length;i++){
+      if(arPages.length>=3){$('#hfPMsg').textContent='Maksimal 3 foto per pemindaian.';break}
+      try{var d=await readBlobURL(list[i],Math.max(maxSisi(),1600),true);if(d)arPages.push({id:++hfPUid,dataURL:d})}catch(e){$('#hfPMsg').textContent=e.message}
+    }
+    hfPRenderThumbs();
+  })();
+}
+$('#hfPKamera').addEventListener('click',function(){kamArab=true;bukaKamera()});
+$('#hfPKameraHp').addEventListener('click',function(){$('#hfPFileHp').click()});
+$('#hfPGaleri').addEventListener('click',function(){$('#hfPFileGal').click()});
+$('#hfPFileHp').addEventListener('change',function(){hfPTambahFile(this.files);this.value=''});
+$('#hfPFileGal').addEventListener('change',function(){hfPTambahFile(this.files);this.value=''});
+$('#hfPThumbs').addEventListener('click',function(e){var b=e.target.closest('.x');if(!b)return;var id=+b.dataset.id;arPages=arPages.filter(function(p){return p.id!==id});hfPRenderThumbs()});
+$('#hfPItem').addEventListener('change',hfPRenderTersimpan);
+$('#hfPNilai').addEventListener('click',hfPNilai);
+$('#hfPHasil').addEventListener('input',function(e){
+  var t=e.target;if(!t.classList.contains('hfPN')||!hfPRes)return;
+  hfPRes[t.dataset.g][+t.dataset.j]=hfPAngka(t.value);hfPHitung();
+});
+$('#hfPHasil').addEventListener('click',function(e){
+  if(e.target.id==='hfPBuang'){hfPRes=null;hfPRenderHasil();return}
+  if(e.target.id!=='hfPSimpan'||!hfPRes)return;
+  var r=hfPRes,d=hfObj('tulisArab');
+  d[r.nama]=d[r.nama]||{};
+  d[r.nama][r.id]={k:r.k.slice(),r:r.r.slice(),skor:hfSkorArab(r.k,r.r),tem:r.tem.slice(),ragu:r.ragu,tgl:hari()};
+  store.set('tulisArab',d);
+  var nm=r.nama;hfPRes=null;arPages=[];hfPRenderHasil();hfPRenderThumbs();hfPLanjut();hfPRenderTersimpan();hfRenderRekap();
+  $('#hfPMsg').textContent='Tersimpan untuk '+nm+'.';toast('Skor tulisan tersimpan');
+});
+$('#hfPTersimpan').addEventListener('click',function(e){
+  var b=e.target.closest('button.hfPHapus');if(!b)return;
+  if(!confirm('Hapus hasil pindai '+b.dataset.n+' untuk item ini?'))return;
+  var d=hfObj('tulisArab'),id=$('#hfPItem').value,nm=b.dataset.n,key=Object.keys(d).filter(function(k){return k.toLowerCase()===nm.toLowerCase()})[0];
+  if(key&&d[key]){delete d[key][id];if(!Object.keys(d[key]).length)delete d[key]}
+  store.set('tulisArab',d);hfPRenderTersimpan();hfRenderRekap();
+});
+
 $('#hfBagian').addEventListener('click',function(e){var b=e.target.closest('button[data-bg]');if(!b)return;hfBagian=b.dataset.bg;hfSegar()});
 $('#hfIsi').addEventListener('change',function(e){if(e.target.id==='hfItem'){hfItemSel=e.target.value;hfRenderIsi()}});
 $('#hfIsi').addEventListener('click',function(e){
@@ -5945,7 +6104,7 @@ $('#rgChat').addEventListener('click',function(e){
 
 /* ---------- Cadangan ---------- */
 /* Semua data lain yang dipakai aplikasi. Tidak ikut: key (API key), kameraId, tabTerakhir, saldoCek (khusus perangkat) */
-var KUNCI_CADANGAN=['catatanKolom','analisis','namaGuru','kkm','batasPengayaan','bankSoal','aturanAkhir','kategoriMateri','kriteriaSimpan','apresiasi','hargaModel','csvPakai','pakai','pakaiSeumur','tema','neon','animasi','resolusi','ulangSonnet','roster','hdrAuto','bobotNilai','keaktifan','sikap','naKM','presensi','presensiIsi','hariLibur','hafalanItem','hafalanNilai','bacaTulis','hafalanKonv','ruangChat','ruangModel','ruangKM','modelDraf','modelPeriksa','modelRemedial','modeAI'];
+var KUNCI_CADANGAN=['catatanKolom','analisis','namaGuru','kkm','batasPengayaan','bankSoal','aturanAkhir','kategoriMateri','kriteriaSimpan','apresiasi','hargaModel','csvPakai','pakai','pakaiSeumur','tema','neon','animasi','resolusi','ulangSonnet','roster','hdrAuto','bobotNilai','keaktifan','sikap','naKM','presensi','presensiIsi','hariLibur','hafalanItem','hafalanNilai','bacaTulis','hafalanKonv','tulisArab','modelArab','ruangChat','ruangModel','ruangKM','modelDraf','modelPeriksa','modelRemedial','modeAI'];
 function blobCadangan(){
   var extra={};KUNCI_CADANGAN.forEach(function(k){var v=store.get(k,null);if(v!==null&&v!==undefined)extra[k]=v});
   var data={app:APP,versi:7,dibuat:new Date().toISOString(),extra:extra,catatanKolom:store.get('catatanKolom',{}),label:store.get('label',''),labelDetail:store.get('labelDetail',null),daftarMateri:store.get('daftarMateri',{}),tpMateri:store.get('tpMateri',{}),tpBab:store.get('tpBab',{}),labelCatat:store.get('labelCatat',[]),rubriks:store.get('rubriks',{}),rubrikAktif:store.get('rubrikAktif',''),kebijakanStandar:ambilKebijakanStandar(),hasilRP:store.get('hasilRP',[]),lembarRP:store.get('lembarRP',[]),jejakRP:store.get('jejakRP',{}),bandingRP:store.get('bandingRP',{}),daftarNama:store.get('roster',''),rosterKelas:rosterKelasObj(),model:store.get('model','claude-haiku-5-5'),hasil:hasil};
