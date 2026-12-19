@@ -332,7 +332,7 @@ nav button.nav-sembunyi{display:flex}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#38e1ff"/></linearGradient><linearGradient id="gAmber" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fbbf24"/></linearGradient><filter id="fGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
-<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>INTELLIGENT GRADING ASSISTANT</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v201</span></div></header>
+<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>INTELLIGENT GRADING ASSISTANT</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v202</span></div></header>
 <button id="hdrPita" type="button" aria-label="Tampilkan header" title="Tampilkan header">▾ header</button>
 <div id="menuTema" class="menu-tema" role="menu" hidden><button type="button" role="menuitemradio" data-tema="neon" data-neon="cyan">✨ Neon Biru</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="ungu">✨ Neon Ungu</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="hijau">✨ Neon Hijau</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="merah">✨ Neon Merah</button><button type="button" role="menuitemradio" data-tema="light">☀ Terang</button><button type="button" role="menuitemradio" data-tema="dark">🌙 Gelap</button></div>
 <div id="panduan" class="pd" role="dialog" aria-modal="true" aria-labelledby="pdJudul" hidden>
@@ -351,45 +351,111 @@ nav button.nav-sembunyi{display:flex}
 </details>
 <details><summary>Langkah cepat</summary>
 <ol>
-<li>Buka menu <b>Atur</b> (menu ke-9). Isi <b>API key</b>, lalu isi <b>KKM</b>.</li>
+<li>Buka menu <b>Atur</b> (menu ke-13, paling kanan). Isi <b>API key</b>, lalu isi <b>KKM</b> dan <b>Nama guru</b>.</li>
 <li>Buka menu <b>Nilai</b> (menu ke-1). Pilih <b>kelas</b>, <b>rombel</b>, <b>mapel</b>, <b>bab</b>, dan <b>materi</b>. Isi <b>Tujuan Pembelajaran (TP)</b>.</li>
 <li>Buka menu <b>Rubrik</b> (menu ke-2). Tulis kunci jawaban, atau buat draf kunci dari foto soal. Pilih kebijakan penilaian.</li>
 <li>Kembali ke menu <b>Nilai</b>. Isi nama siswa, lalu ambil foto lembar jawabannya dengan kamera belakang, atau pilih foto dari galeri. Tekan <b>Tambah siswa ini ke antrean</b>.</li>
 <li>Tunggu sampai proses selesai, lalu buka menu <b>Hasil</b> (menu ke-3) untuk melihat nilai dan alasannya.</li>
 <li>Periksa nilai yang ditandai <b>ragu</b>. Perbaiki bila perlu.</li>
 <li>Buka menu <b>Rekap</b> (menu ke-4) untuk mengunduh Excel atau PDF.</li>
+<li>Untuk akhir semester: isi <b>Presensi</b> (menu ke-11) sepanjang bulan, lalu buka <b>Nilai Akhir</b> (menu ke-7) dan <b>Rapor</b> (menu ke-6).</li>
 </ol>
 <p>Setelah lancar, ulangi langkah 4 sampai 6 untuk siswa berikutnya.</p>
 </details>
 <details><summary>Panduan per menu</summary>
-<p>Menu ada di <b>bar paling bawah layar</b>. Tiga menu tampil per halaman, dan titik kecil di atas bar menunjukkan halaman yang sedang dibuka. Geser bar ke kiri atau kanan untuk pindah halaman. Angka kecil di pojok tiap tombol adalah nomor menu.</p>
-<p><b>Halaman 1</b></p>
+<p>Menu ada di <b>bar paling bawah layar</b>. Ada 13 menu. Geser deretan menu ke kiri atau kanan untuk melihat menu yang tersembunyi. Angka kecil di pojok tiap tombol adalah nomor menu.</p>
 <ul>
-<li><b>1. Nilai</b>: memilih kelas, rombel, mapel, bab, materi, dan TP, serta memasukkan lembar jawaban siswa. Pilihan ini ikut berpindah ke menu lain.</li>
+<li><b>1. Nilai</b>: memilih kelas, rombel, mapel, bab, materi, dan TP, lalu memasukkan lembar jawaban siswa dari <b>Kamera aplikasi</b>, kamera HP, atau <b>Galeri</b> (maksimal 6 halaman per siswa). Jenis lembar: asli, remedial, remedial tahap 2, atau pengayaan. Tombol <b>Ambil TP bab</b> dan <b>Simpan TP ke bab</b> memakai bank TP. Pilihan ini ikut berpindah ke menu lain.</li>
 <li><b>2. Rubrik</b>: menulis atau membuat kunci jawaban, memilih rubrik, dan memilih kebijakan penilaian. Kebijakan bisa diunggah dari file docx, xlsx, pdf, atau txt.</li>
-<li><b>3. Hasil</b>: daftar nilai dan alasan tiap siswa. Bisa disaring menurut kelas, mapel, dan materi. Nilai yang ragu ditandai di sini.</li>
-</ul>
-<p><b>Halaman 2</b></p>
-<ul>
+<li><b>3. Hasil</b>: daftar nilai dan alasan tiap siswa. Bisa disaring dan diurutkan lewat <b>Filter dan urutan</b>. Nilai yang ragu ditandai di sini. Fitur lanjutan ada di bagian "Fitur lanjutan di Hasil" di bawah.</li>
 <li><b>4. Rekap</b>: rekap nilai per kelas dan per materi, dengan pilihan jenis. Bisa diunduh ke Excel (.xlsx) atau PDF.</li>
-<li><b>5. Analisis</b>: ringkasan nilai dan grafik per kelas, mapel, dan materi. Grafik bisa digabung atau dipisah per bab, lalu diunduh ke PDF atau Word. Tombol <b>Buat analisis AI</b> menyusun ulasan hasil.</li>
-<li><b>6. Rapor</b>: menyiapkan nilai untuk rapor siswa.</li>
+<li><b>5. Analisis</b>: ringkasan nilai dan grafik per kelas, mapel, dan materi. Pilih bab, satu rombel atau banding antar rombel, gabung atau pisah bab. Tombol <b>Buat analisis AI</b> menyusun ulasan hasil. Laporan bisa diunduh ke PDF atau Word.</li>
+<li><b>6. Rapor</b>: menyiapkan bahan rapor. Ada <b>Kategori capaian per materi</b> dan <b>Deskripsi capaian per siswa</b> (maksimal 300 karakter, dibuat AI lalu Bapak/Ibu tinjau). Pilih <b>Semua bab</b> untuk rapor semester. Tombol <b>Buat catatan untuk siswa yang belum punya</b> mengisi yang kosong saja. Hasil bisa diunduh sebagai <b>PDF satu berkas</b>, <b>ZIP per siswa</b>, atau <b>Excel</b>. Kartu siswa juga menampilkan nilai akhir dan kehadiran.</li>
+<li><b>7. Nilai Akhir</b>: menggabungkan Tugas, Ulangan Harian, UTS, UAS, kehadiran, keaktifan, dan sikap. Lihat bagian "Nilai Akhir" di bawah.</li>
+<li><b>8. Remedial</b>: daftar siswa yang perlu remedial dan lembar latihannya. Atur jumlah soal per lembar dan bahasa soal. Nama siswa tidak dikirim ke AI.</li>
+<li><b>9. Soal</b>: bank soal. Tombol <b>Buat soal dengan AI</b> membantu menyusun soal baru.</li>
+<li><b>10. Label</b>: daftar label kelas, mapel, dan bab. Lihat bagian "Label" di bawah.</li>
+<li><b>11. Presensi</b>: kalender kehadiran harian. Lihat bagian "Presensi" di bawah.</li>
+<li><b>12. Ruang AI</b>: ruang chat dengan AI yang bisa membaca data aplikasi. Lihat bagian "Ruang AI" di bawah.</li>
+<li><b>13. Atur</b>: API key dan model, ukuran foto, KKM, pemakaian dan saldo API, aturan nilai setelah remedial, batas pengayaan, tampilan, nama guru, apresiasi di laporan, cadangan data, gabung kelompok, dan kelola nama.</li>
 </ul>
-<p><b>Halaman 3</b></p>
+</details>
+<details><summary>Menu Atur lebih rinci</summary>
 <ul>
-<li><b>7. Remedial</b>: daftar siswa yang perlu remedial.</li>
-<li><b>8. Soal</b>: bank soal. Tombol <b>Buat soal dengan AI</b> membantu menyusun soal baru.</li>
-<li><b>9. Atur</b>: API key, KKM, tampilan warna, cadangan data, gabung kelompok, dan kelola nama.</li>
+<li><b>API key Anthropic</b> dan <b>Model</b> (Sonnet, Haiku, atau Opus). Tekan <b>Simpan pengaturan</b>.</li>
+<li><b>Ukuran foto</b>: Tinggi (paling teliti, paling mahal), Sedang, atau Hemat.</li>
+<li><b>Mode pemakaian AI</b>: <b>Mode hemat</b> memakai model murah untuk tugas ringan, <b>Mode teliti</b> memakai model lebih kuat. Model untuk kunci jawaban, pemeriksaan, dan remedial juga bisa dipilih sendiri-sendiri. Ada saklar <b>Nilai ulang siswa yang ragu dengan Sonnet</b>.</li>
+<li><b>KKM</b>: batas tuntas. Nilai di bawah KKM ditandai ▼.</li>
+<li><b>Aturan nilai akhir setelah remedial</b> dan <b>Batas nilai pengayaan</b>.</li>
+<li><b>Tampilan</b>: Futuristik neon, Ikuti pengaturan HP, Terang, atau Gelap, dan <b>Kurangi animasi</b>. Ada juga saklar <b>Header disembunyikan saat menggulir ke bawah</b>: header hilang saat menggulir ke bawah dan muncul saat menggulir ke atas, atau lewat pita kecil di atas.</li>
+<li><b>Nama guru</b> dan <b>Apresiasi di laporan</b>.</li>
+<li><b>Pemakaian dan saldo API</b>: harga, <b>Unggah CSV pemakaian</b>, <b>Hapus data CSV</b>, <b>Simpan saldo</b>.</li>
+<li><b>Gabungkan kelompok</b>: menyatukan dua kelompok yang sebenarnya sama. Tekan cadangan dulu, baru <b>Gabungkan</b>.</li>
+</ul>
+</details>
+<details><summary>Label (menu 10)</summary>
+<ol><li>Buka <b>Label</b>. Daftar tampil per kelas, mapel, dan bab, dengan filter <b>Semua</b>, <b>Kosong</b>, atau <b>Terisi</b>.</li><li>Centang label yang tidak dipakai lagi dan kosong, lalu tekan <b>Hapus yang dicentang (kosong saja)</b>. Label yang masih berisi nilai tidak bisa dihapus lewat tombol ini.</li></ol>
+<p>Bank TP tiap bab dipakai ulang di menu Nilai lewat <b>Ambil TP bab</b>.</p>
+</details>
+<details><summary>Presensi (menu 11)</summary>
+<ol>
+<li>Pilih bulan di kalender. Hanya Senin sampai Jumat yang dihitung hari sekolah.</li>
+<li>Ketuk tanggal. Semua siswa sudah bawaannya <b>Hadir</b>. Ubah hanya yang tidak hadir lewat pilihan <b>Izin</b>, <b>Sakit</b>, atau <b>Tanpa keterangan</b>, lalu isi alasan bila ada.</li>
+<li>Untuk hari libur atau tanggal merah, tandai hari itu sebagai libur satu kali ketuk dan isi keterangannya. Hari libur tidak dihitung dalam rekap.</li>
+<li>Rekap per bulan dan keseluruhan tampil di bawah, lengkap dengan peringatan siswa yang sering tidak hadir.</li>
+<li>Tombol <b>Salin</b>, <b>Excel</b>, dan <b>PDF</b> membagikan rekap. Excel berisi sheet Rekap, Matriks harian, dan Rincian.</li>
+</ol>
+<p>Arti tanda di kalender: biru dengan centang = sudah disimpan, emas bergaris miring dengan huruf L = libur, garis putus-putus = belum diisi, pudar = Sabtu atau Minggu. Status tidak dibedakan hanya dengan warna, sehingga aman untuk buta warna.</p>
+</details>
+<details><summary>Nilai Akhir (menu 7)</summary>
+<ol>
+<li>Pilih kelas dan mapel. Setiap kelompok bab atau materi diberi jenis: <b>Tugas</b>, <b>Ulangan Harian</b>, <b>UTS</b>, atau <b>UAS</b>. Pilihan <b>Otomatis</b> menebak dari nama materi.</li>
+<li>Atur <b>bobot</b>. Bawaannya 25% untuk tiap komponen. Bila ada komponen yang belum punya nilai, nilai akhir dihitung dari komponen yang ada saja.</li>
+<li>Kehadiran terisi otomatis dari menu Presensi (jumlah sakit, izin, dan tanpa keterangan).</li>
+<li>Isi <b>Keaktifan</b> (per mapel) dan <b>Sikap</b> (boleh dengan catatan) memakai 4 tingkat.</li>
+<li>Siswa di bawah KKM ditandai ▼. Hasil bisa disalin atau diunduh ke Excel.</li>
+</ol>
+<p>Catatan: bobot yang sama berlaku untuk semua mapel, dan kehadiran dihitung dari seluruh hari yang tersimpan, bukan per semester.</p>
+</details>
+<details><summary>Ruang AI (menu 12)</summary>
+<ol>
+<li>Pilih model: <b>Haiku</b> (murah dan cepat), <b>Sonnet</b> (seimbang), atau <b>Opus</b> (paling teliti, paling mahal). Estimasi biaya tampil sebelum kirim.</li>
+<li>Pilih data yang boleh dibaca AI, misalnya nilai, catatan rapor, atau presensi. Data yang tidak dicentang tidak dikirim.</li>
+<li>Ketik perintah, atau pakai perintah cepat seperti <b>Analisis kehadiran</b> dan <b>Catatan kehadiran orang tua</b>.</li>
+<li>Bila AI mengusulkan perubahan (misalnya menyimpan deskripsi rapor, menambah TP, mengubah presensi, atau menandai libur), usulan tampil sebagai kartu. Tidak ada yang berubah sebelum Bapak/Ibu menekan <b>Terapkan</b>. Tekan <b>Tolak</b> untuk membatalkan, atau <b>Urungkan</b> untuk membatalkan yang sudah diterapkan.</li>
+<li>Tombol percakapan baru mengosongkan riwayat.</li>
+</ol>
+<p>API key tidak pernah dikirim ke AI. Jawaban AI yang terpotong otomatis dilanjutkan, dan usulan perubahan pada jawaban yang terpotong dimatikan demi keamanan.</p>
+</details>
+<details><summary>Fitur lanjutan di Hasil</summary>
+<ul>
+<li><b>Ekspor dan cetak</b>: Excel, CSV, cetak, atau PDF semua.</li>
+<li><b>Lembar latihan (AI)</b> dan <b>Tulis ulang catatan (AI)</b>. Catatan lama yang belum diperbarui diberi penanda usang.</li>
+<li><b>Periksa yang ragu</b>: AI memeriksa ulang hanya hasil yang ditandai ragu.</li>
+<li><b>Nilai ulang dengan kunci</b>: bila kunci jawaban direvisi, nilai ulang satu soal (<b>Nilai ulang soal ini (AI)</b>) atau semua soal (<b>Nilai ulang semua soal dengan kunci</b>). Ada opsi melewati skor manual dan membuat ulang catatan perbaikan. Proses bisa dibatalkan di tengah jalan.</li>
+<li><b>Tulis ulang alasan dan skor (AI)</b> untuk satu soal.</li>
+<li><b>Kalibrasi</b>: membandingkan penilaian guru dengan penilaian AI.</li>
+<li><b>Hapus hasil yang difilter</b>: hati-hati, hanya menghapus hasil yang sedang tampil sesuai filter.</li>
+</ul>
+</details>
+<details><summary>Data apa yang dikirim ke AI</summary>
+<ul>
+<li>Foto lembar jawaban, kunci, dan rubrik dikirim saat penilaian.</li>
+<li>Di Ruang AI hanya data yang dicentang yang dikirim, termasuk nama siswa, nilai, dan presensi bila dipilih.</li>
+<li>Pada soal remedial, nama siswa tidak dikirim.</li>
+<li>API key hanya dipakai browser Bapak/Ibu untuk menghubungi Anthropic, tidak ikut ke AI dan tidak ikut cadangan.</li>
 </ul>
 </details>
 <details><summary>Cadangan data</summary>
 <p>Data nilai tersimpan di browser HP atau laptop ini. Karena itu, buat cadangan secara rutin, misalnya setiap selesai satu kelas.</p>
 <p><b>Membuat cadangan</b></p>
-<ol><li>Buka menu <b>Atur</b> (menu ke-9).</li><li>Tekan <b>Simpan cadangan (.json)</b>. File akan terunduh.</li><li>Simpan file itu di tempat yang aman, misalnya Google Drive atau folder penyimpanan.</li></ol>
+<ol><li>Buka menu <b>Atur</b> (menu ke-13).</li><li>Tekan <b>Simpan cadangan (.json)</b>. File akan terunduh.</li><li>Simpan file itu di tempat yang aman, misalnya Google Drive atau folder penyimpanan.</li></ol>
+<p>Cadangan berisi rubrik, daftar nama, label, hasil nilai, catatan rapor, presensi dan hari libur, bobot nilai akhir, keaktifan, sikap, dan riwayat Ruang AI. <b>API key tidak ikut</b>, jadi isi lagi di HP baru.</p>
 <p><b>Memulihkan cadangan</b></p>
 <ol><li>Buka menu <b>Atur</b>.</li><li>Tekan <b>Pulihkan dari cadangan</b>, lalu pilih file cadangan.</li></ol>
 <p><b>Pindah ke HP lain</b></p>
 <ol><li>Buat cadangan di HP lama.</li><li>Pindahkan file cadangan ke HP baru, misalnya lewat WhatsApp ke nomor sendiri atau Google Drive.</li><li>Di HP baru, buka aplikasi, lalu pulihkan dari cadangan.</li></ol>
+<p><b>Gabung dengan cadangan lain</b> menambahkan data dari cadangan kedua tanpa menghapus data yang ada, berguna bila dua HP dipakai menilai.</p>
 <p>Pada sebagian HP, tombol kirim langsung ke aplikasi lain tidak selalu berhasil untuk file. Jika itu terjadi, simpan file dahulu, lalu kirim secara manual.</p>
 </details>
 <details><summary>Pemakaian dan biaya API</summary>
@@ -419,7 +485,12 @@ nav button.nav-sembunyi{display:flex}
 <p><b>Foto lembar jawaban kurang jelas.</b> Foto ulang dengan cahaya yang cukup dan kertas lurus. Nilai yang ragu tetap ditandai agar Bapak/Ibu dapat memeriksanya.</p>
 <p><b>Ingin mengganti tampilan warna.</b> Buka menu Atur, lalu pilih Tampilan.</p>
 <p><b>Data hilang setelah ganti HP.</b> Pulihkan dari file cadangan. Karena itu, biasakan membuat cadangan secara rutin.</p>
-<p><b>Tombol menu tidak terlihat.</b> Pastikan layar tidak tertutup browser. Geser bar menu ke kiri atau kanan untuk menemukan menu yang dicari.</p>
+<p><b>Tombol menu tidak terlihat.</b> Pastikan layar tidak tertutup browser. Geser bar menu ke kiri atau kanan untuk menemukan menu yang dicari. Total ada 13 menu.</p>
+<p><b>Bagaimana membatalkan perubahan dari AI?</b> Di Ruang AI, tekan <b>Urungkan</b> pada kartu usulan yang sudah diterapkan.</p>
+<p><b>Ada tanda usang pada catatan.</b> Nilai atau kunci berubah setelah catatan dibuat. Pakai <b>Tulis ulang catatan (AI)</b> di Hasil.</p>
+<p><b>Hari libur tidak masuk hitungan kehadiran?</b> Benar. Tandai hari itu sebagai libur di Presensi.</p>
+<p><b>Jawaban AI di Ruang AI terpotong.</b> Aplikasi melanjutkannya otomatis. Bila tetap terpotong, pecah perintah menjadi bagian lebih kecil.</p>
+<p><b>Header hilang saat menggulir.</b> Itu pengaturan header otomatis. Tekan pita kecil di atas atau matikan saklarnya di Atur.</p>
 </details>
 <p class="hint" style="margin-top:18px">© 2026 Firman Anshari · SDIT Qardhan Hasana · Hak cipta dilindungi. Aplikasi ini untuk keperluan internal sekolah.</p>
 </div>
