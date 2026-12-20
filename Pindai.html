@@ -335,7 +335,7 @@ nav button.nav-sembunyi{display:flex}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#38e1ff"/></linearGradient><linearGradient id="gAmber" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fbbf24"/></linearGradient><filter id="fGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
-<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>INTELLIGENT GRADING ASSISTANT</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v205</span></div></header>
+<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>INTELLIGENT GRADING ASSISTANT</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v206</span></div></header>
 <button id="hdrPita" type="button" aria-label="Tampilkan header" title="Tampilkan header">▾ header</button>
 <div id="menuTema" class="menu-tema" role="menu" hidden><button type="button" role="menuitemradio" data-tema="neon" data-neon="cyan">✨ Neon Biru</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="ungu">✨ Neon Ungu</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="hijau">✨ Neon Hijau</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="merah">✨ Neon Merah</button><button type="button" role="menuitemradio" data-tema="light">☀ Terang</button><button type="button" role="menuitemradio" data-tema="dark">🌙 Gelap</button></div>
 <div id="panduan" class="pd" role="dialog" aria-modal="true" aria-labelledby="pdJudul" hidden>
@@ -356,7 +356,7 @@ nav button.nav-sembunyi{display:flex}
 <ol>
 <li>Buka menu <b>Atur</b> (menu ke-14, paling kanan). Isi <b>API key</b>, lalu isi <b>KKM</b> dan <b>Nama guru</b>.</li>
 <li>Buka menu <b>Nilai</b> (menu ke-1). Pilih <b>kelas</b>, <b>rombel</b>, <b>mapel</b>, <b>bab</b>, dan <b>materi</b>. Isi <b>Tujuan Pembelajaran (TP)</b>.</li>
-<li>Buka menu <b>Rubrik</b> (menu ke-2). Tulis kunci jawaban, atau buat draf kunci dari foto soal. Pilih kebijakan penilaian.</li>
+<li>Buka menu <b>Rubrik</b> (menu ke-2). Tulis kunci jawaban, atau buat draf kunci dari foto soal. Untuk referensi bab (TP, pemetaan soal, dan ringkasan materi), pakai <b>Unggah modul atau soal</b>. Contoh IPAS Bab 5 bisa dimuat dengan <b>Muat contoh IPAS Bab 5</b>. Pilih kebijakan penilaian.</li>
 <li>Kembali ke menu <b>Nilai</b>. Isi nama siswa, lalu ambil foto lembar jawabannya dengan kamera belakang, atau pilih foto dari galeri. Tekan <b>Tambah siswa ini ke antrean</b>.</li>
 <li>Tunggu sampai proses selesai, lalu buka menu <b>Hasil</b> (menu ke-3) untuk melihat nilai dan alasannya.</li>
 <li>Periksa nilai yang ditandai <b>ragu</b>. Perbaiki bila perlu.</li>
@@ -454,7 +454,7 @@ nav button.nav-sembunyi{display:flex}
 </details>
 <details><summary>Data apa yang dikirim ke AI</summary>
 <ul>
-<li>Foto lembar jawaban, kunci, dan rubrik dikirim saat penilaian. Foto tulisan Arab di menu Hafalan juga dikirim saat dipindai.</li>
+<li>Foto lembar jawaban, kunci, dan rubrik dikirim saat penilaian. Modul atau soal referensi dikirim ke AI saat diekstrak, dan hasilnya ditinjau sebelum disimpan. Foto tulisan Arab di menu Hafalan juga dikirim saat dipindai.</li>
 <li>Di Ruang AI hanya data yang dicentang yang dikirim, termasuk nama siswa, nilai, dan presensi bila dipilih.</li>
 <li>Pada soal remedial, nama siswa tidak dikirim.</li>
 <li>API key hanya dipakai browser Bapak/Ibu untuk menghubungi Anthropic, tidak ikut ke AI dan tidak ikut cadangan.</li>
@@ -681,6 +681,7 @@ nav button.nav-sembunyi{display:flex}
     <textarea id="rubrik" placeholder="Tulis kunci jawaban di sini, atau unggah file."></textarea>
     <div class="row" style="margin-top:6px"><button id="btnRapikanKunci">🔢 Rapikan nomor &amp; format</button></div>
     <div id="kunciCek" style="margin-top:8px"></div>
+<div class="card" style="margin-top:12px"><label>Referensi bab (TP, pemetaan soal, dan ringkasan materi)</label><p class="hint">Unggah modul ajar atau soal beserta kuncinya. Claude mengekstrak TP, mengaitkan tiap soal ke TP, dan menyusun ringkasan materi. Periksa hasilnya sebelum disimpan.</p><div class="row" style="margin-top:8px"><button id="btnRefBaru">📚 Unggah modul atau soal</button><button id="btnRefContoh">📥 Muat contoh IPAS Bab 5</button></div><input type="file" id="fileRef" accept=".docx,.txt,.pdf,image/*" hidden><div id="refStatus" class="hint" style="margin-top:8px"></div><div id="refTinjau" hidden style="margin-top:10px"><label>Mapel dan bab (harus sama dengan nama di menu Nilai)</label><div class="row"><input type="text" id="refMapel" placeholder="Mapel, contoh: IPAS"><input type="text" id="refBabIn" placeholder="Bab, contoh: Daerahku yang Bersejarah"></div><label style="margin-top:8px">TP (satu per baris: KODE | teks)</label><textarea id="refTP" rows="5"></textarea><label style="margin-top:8px">Pemetaan soal (satu per baris: no | TP | level)</label><textarea id="refPeta" rows="5"></textarea><label style="margin-top:8px">Ringkasan materi</label><textarea id="refRingkas" rows="6"></textarea><div class="row" style="margin-top:8px"><button class="primary" id="refSimpan">💾 Simpan referensi</button><button id="refBatal">Batal</button></div></div></div>
     <div id="daftarContoh" class="small" style="margin-top:8px"></div>
     <details id="editorKunciBox" style="margin-top:10px">
       <summary style="font-weight:600;cursor:pointer">Editor kunci (tabel)</summary>
@@ -6122,7 +6123,7 @@ $('#rgChat').addEventListener('click',function(e){
 
 /* ---------- Cadangan ---------- */
 /* Semua data lain yang dipakai aplikasi. Tidak ikut: key (API key), kameraId, tabTerakhir, saldoCek (khusus perangkat) */
-var KUNCI_CADANGAN=['catatanKolom','analisis','namaGuru','kkm','batasPengayaan','bankSoal','aturanAkhir','kategoriMateri','kriteriaSimpan','apresiasi','hargaModel','csvPakai','pakai','pakaiSeumur','tema','neon','animasi','resolusi','ulangSonnet','roster','hdrAuto','bobotNilai','keaktifan','sikap','naKM','presensi','presensiIsi','hariLibur','hafalanItem','hafalanNilai','bacaTulis','hafalanKonv','tulisArab','modelArab','ruangChat','ruangModel','ruangKM','modelDraf','modelPeriksa','modelRemedial','modeAI'];
+var KUNCI_CADANGAN=['catatanKolom','analisis','namaGuru','kkm','batasPengayaan','bankSoal','aturanAkhir','kategoriMateri','kriteriaSimpan','apresiasi','hargaModel','csvPakai','pakai','pakaiSeumur','tema','neon','animasi','resolusi','ulangSonnet','roster','hdrAuto','bobotNilai','keaktifan','sikap','naKM','presensi','presensiIsi','hariLibur','hafalanItem','hafalanNilai','bacaTulis','hafalanKonv','tulisArab','modelArab','ruangChat','ruangModel','ruangKM','modelDraf','modelPeriksa','modelRemedial','modeAI','refBab'];
 function blobCadangan(){
   var extra={};KUNCI_CADANGAN.forEach(function(k){var v=store.get(k,null);if(v!==null&&v!==undefined)extra[k]=v});
   var data={app:APP,versi:7,dibuat:new Date().toISOString(),extra:extra,catatanKolom:store.get('catatanKolom',{}),label:store.get('label',''),labelDetail:store.get('labelDetail',null),daftarMateri:store.get('daftarMateri',{}),tpMateri:store.get('tpMateri',{}),tpBab:store.get('tpBab',{}),labelCatat:store.get('labelCatat',[]),rubriks:store.get('rubriks',{}),rubrikAktif:store.get('rubrikAktif',''),kebijakanStandar:ambilKebijakanStandar(),hasilRP:store.get('hasilRP',[]),lembarRP:store.get('lembarRP',[]),jejakRP:store.get('jejakRP',{}),bandingRP:store.get('bandingRP',{}),daftarNama:store.get('roster',''),rosterKelas:rosterKelasObj(),model:store.get('model','claude-haiku-5-5'),hasil:hasil};
@@ -6513,6 +6514,90 @@ $('#btnJadikanStandar').addEventListener('click',function(){
   store.set('kebijakanStandar',teks);
   alert('Kebijakan ini sekarang menjadi standar untuk kunci baru.');
 });
+var REF_CONTOH_PG='A B C D B C D B B A C B A C D B C D B D'.split(' ');
+var REF_CONTOH_LVL=['C3','C4','C3','C5','C3','C4','C4','C5','C3','C4','C4','C5','C3','C4','C4','C5','C3','C4','C5','C5'];
+var REF_CONTOH_URAIAN=[
+ ['U1','Uraian (skor 5): Dua fungsi, yaitu identitas daerah dan pendidikan atau wisata budaya, masing-masing dengan contoh konkret.'],
+ ['U2','Uraian (skor 5): Melalui perdagangan, dakwah, dan pernikahan secara damai. Contoh: arsitektur masjid atau tradisi keagamaan yang berpadu unsur lokal.'],
+ ['U3','Uraian (skor 5): Jawaban terbuka. Dua cara dipilih dengan alasan yang logis dan sesuai kemampuan siswa SD.'],
+ ['U4','Uraian (skor 5): Pendapat kurang tepat karena takbenda juga menyimpan sejarah dan identitas, dan benda juga bisa rusak bila tidak dijaga. Beri contoh dari benda dan takbenda.']];
+var REF_CONTOH_TP=[['TP1','Mengidentifikasi sejarah daerah melalui peninggalan bersejarah serta warisan budaya benda dan takbenda'],['TP2','Menyebutkan macam-macam peninggalan bersejarah dan warisan budaya Nusantara, termasuk dari Kalimantan Selatan'],['TP3','Menjelaskan fungsi peninggalan bersejarah dan warisan budaya Nusantara'],['TP4','Menjelaskan pengaruh sejarah terhadap kehidupan masa kini'],['TP5','Menceritakan cara menjaga dan melestarikan warisan budaya Indonesia']];
+function refStatus(t,err){var m=$('#refStatus');if(m){m.textContent=t||'';m.className='hint'+(err?' err':'')}}
+function refBacaBaris(teks,n){return String(teks||'').split(/\r?\n/).map(function(s){return s.trim()}).filter(Boolean).map(function(s){return s.split('|').map(function(x){return x.trim()})}).filter(function(a){return a.length>=n})}
+function refIsiTinjau(d){
+  $('#refMapel').value=d.mapel||'';$('#refBabIn').value=d.bab||'';
+  $('#refTP').value=(d.tp||[]).map(function(x){return x.kode+' | '+x.teks}).join('\n');
+  $('#refPeta').value=(d.soal||[]).map(function(x){return x.no+' | '+x.tp+' | '+x.level}).join('\n');
+  $('#refRingkas').value=d.ringkasan||'';
+  $('#refTinjau').hidden=false;
+}
+async function refBacaFile(f){
+  var name=f.name.toLowerCase();
+  if(name.endsWith('.docx')){var buf=await f.arrayBuffer();return docxText(new TextDecoder().decode(await unzipEntry(buf,'word/document.xml')))}
+  if(name.endsWith('.doc'))throw new Error('Format .doc lama tidak bisa dibaca. Simpan sebagai .docx atau PDF, lalu unggah lagi.');
+  if(f.type==='text/plain'||name.endsWith('.txt'))return await f.text();
+  if(f.type==='application/pdf'||f.type.indexOf('image/')===0){
+    if(!store.get('key',''))throw new Error('Untuk PDF atau foto, isi API key dulu di tab Pengaturan.');
+    var blk;
+    if(f.type==='application/pdf'){if(f.size>25*1024*1024)throw new Error('PDF terlalu besar (maks 25 MB).');blk={type:'document',source:{type:'base64',media_type:'application/pdf',data:(await readDataURL(f)).split(',')[1]}}}
+    else blk={type:'image',source:{type:'base64',media_type:'image/jpeg',data:(await readBlobURL(f,2000)).split(',')[1]}};
+    return (await apiText('Kamu menyalin dokumen guru menjadi teks polos. Salin isi dokumen apa adanya, termasuk tujuan pembelajaran, soal, dan kunci. Jangan menambah komentar atau markdown.',[blk,{type:'text',text:'Salin isi dokumen ini sebagai teks.'}],8000,0,modelDefault('modelDraf'))).trim();
+  }
+  throw new Error('Jenis file tidak didukung. Gunakan .docx, .txt, PDF, atau foto.');
+}
+async function refStruktur(teks){
+  var sys='Kamu membantu guru SD. Dari teks modul ajar atau soal beserta kuncinya, keluarkan JSON saja tanpa markdown, dengan bentuk {"mapel":"","bab":"","tp":[{"kode":"TP1","teks":""}],"soal":[{"no":"1","tp":"TP1","level":"C3"}],"ringkasan":""}. Ambil tujuan pembelajaran dari bagian TP dan beri kode TP1, TP2, dan seterusnya. Kaitkan setiap soal dengan satu TP yang paling sesuai. Level memakai C1 sampai C6 menurut Taksonomi Bloom. Ringkasan berisi materi inti dalam bahasa Indonesia, 1 sampai 2 halaman, dan faktual. Jika tidak ada soal, isi soal dengan larik kosong.';
+  return parseJSON(await apiText(sys,[{type:'text',text:teks.slice(0,60000)}],8000,0,modelDefault('modelDraf')));
+}
+$('#btnRefBaru').addEventListener('click',function(){$('#fileRef').click()});
+$('#fileRef').addEventListener('change',async function(){
+  var f=this.files[0];this.value='';if(!f)return;
+  refStatus('Membaca '+f.name+'...');
+  try{
+    var teks=await refBacaFile(f);
+    if(!teks.trim())throw new Error('Tidak ada teks yang terbaca di file ini.');
+    refStatus('Claude sedang mengekstrak TP, pemetaan soal, dan ringkasan...');
+    refIsiTinjau(await refStruktur(teks));
+    refStatus('Selesai. Periksa TP, pemetaan soal, dan ringkasan, lalu tekan Simpan referensi.');
+  }catch(e){refStatus(e.message,true)}
+});
+function refSimpanDariTinjau(){
+  var mapel=$('#refMapel').value.trim(),bab=$('#refBabIn').value.trim();
+  if(!mapel||!bab){alert('Isi mapel dan bab dulu.');return}
+  var tpArr=refBacaBaris($('#refTP').value,2).map(function(a){return {kode:a[0],teks:a.slice(1).join(' | ')}}).filter(function(x){return x.teks});
+  if(!tpArr.length){alert('Daftar TP masih kosong.');return}
+  var peta={};refBacaBaris($('#refPeta').value,3).forEach(function(a){peta[a[0]]={tp:a[1],level:a[2]}});
+  var k=mapel+'|'+bab,bankR=store.get('refBab',{})||{};
+  bankR[k]={tp:tpArr,peta:peta,ringkasan:$('#refRingkas').value.trim(),dibuat:hari()};
+  store.set('refBab',bankR);
+  var bankTp=store.get('tpBab',{})||{};
+  bankTp[k]=tpArr.map(function(x){return x.kode+'. '+x.teks});
+  store.set('tpBab',bankTp);
+  $('#refTinjau').hidden=true;
+  refStatus('Referensi '+mapel+' - '+bab+' tersimpan: '+tpArr.length+' TP, '+Object.keys(peta).length+' soal terpetakan.');
+}
+$('#refSimpan').addEventListener('click',refSimpanDariTinjau);
+$('#refBatal').addEventListener('click',function(){$('#refTinjau').hidden=true});
+function refMuatContoh(){
+  var k='IPAS|Daerahku yang Bersejarah',id='rb-ipas-b5',r=ambilRubriks(),bankR=store.get('refBab',{})||{};
+  if((bankR[k]||r[id])&&!confirm('Kunci atau referensi IPAS Bab 5 sudah ada. Timpa dengan contoh?'))return;
+  var lines=REF_CONTOH_PG.map(function(x,i){return (i+1)+' PG (skor 1): '+x});
+  REF_CONTOH_URAIAN.forEach(function(u){lines.push(u[0]+' '+u[1])});
+  r[id]={nama:'IPAS Kelas 5 Bab 5 - Daerahku yang Bersejarah',kunci:lines.join('\n'),kebijakan:ambilKebijakanStandar()};
+  store.set('rubriks',r);store.set('rubrikAktif',id);
+  var peta={};
+  REF_CONTOH_LVL.forEach(function(lv,i){peta[String(i+1)]={tp:'TP'+(Math.floor(i/4)+1),level:lv}});
+  peta.U1={tp:'TP3',level:'C4'};peta.U2={tp:'TP4',level:'C4'};peta.U3={tp:'TP5',level:'C5'};peta.U4={tp:'TP1',level:'C5'};
+  var tpArr=REF_CONTOH_TP.map(function(x){return {kode:x[0],teks:x[1]}});
+  bankR[k]={tp:tpArr,peta:peta,ringkasan:'Prasejarah ditandai zaman batu dan zaman logam. Kerajaan Kutai (Prasasti Yupa), Tarumanegara (Prasasti Ciaruteun), dan Sriwijaya (kerajaan maritim Buddha) berasal dari masa Hindu-Buddha. Kesultanan Islam seperti Samudra Pasai, Demak, Banten, Cirebon, dan Mataram Islam menyebarkan Islam secara damai melalui perdagangan, dakwah, dan pernikahan. Di Kalimantan Selatan, contohnya Kesultanan Banjar dan Masjid Sultan Suriansyah. Warisan budaya terdiri atas benda dan takbenda, dengan empat fungsi: identitas, penerus nilai sejarah, pendidikan, dan wisata budaya. Cara menjaga warisan budaya antara lain mempelajarinya, memperkenalkannya, melestarikan tradisi, dan mematuhi aturan di situs.',dibuat:hari()};
+  store.set('refBab',bankR);
+  var bankTp=store.get('tpBab',{})||{};
+  bankTp[k]=tpArr.map(function(x){return x.kode+'. '+x.teks});
+  store.set('tpBab',bankTp);
+  isiRubrikUI();
+  refStatus('Kunci dan referensi IPAS Bab 5 dimuat. Kunci aktif sekarang: IPAS Kelas 5 Bab 5.');
+}
+$('#btnRefContoh').addEventListener('click',refMuatContoh);
 $('#pilihRubrik').addEventListener('change',function(){store.set('rubrikAktif',this.value);isiRubrikUI()});
 $('#btnRubrikBaru').addEventListener('click',function(){
   var nama=prompt('Nama kunci jawaban baru (misalnya: IPAS Bab 2 atau Ulangan Matematika):');
