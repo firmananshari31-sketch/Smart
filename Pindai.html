@@ -335,7 +335,7 @@ nav button.nav-sembunyi{display:flex}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#38e1ff"/></linearGradient><linearGradient id="gAmber" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fbbf24"/></linearGradient><filter id="fGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
-<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>INTELLIGENT GRADING ASSISTANT</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v209</span></div></header>
+<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>INTELLIGENT GRADING ASSISTANT</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v210</span></div></header>
 <button id="hdrPita" type="button" aria-label="Tampilkan header" title="Tampilkan header">▾ header</button>
 <div id="menuTema" class="menu-tema" role="menu" hidden><button type="button" role="menuitemradio" data-tema="neon" data-neon="cyan">✨ Neon Biru</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="ungu">✨ Neon Ungu</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="hijau">✨ Neon Hijau</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="merah">✨ Neon Merah</button><button type="button" role="menuitemradio" data-tema="light">☀ Terang</button><button type="button" role="menuitemradio" data-tema="dark">🌙 Gelap</button></div>
 <div id="panduan" class="pd" role="dialog" aria-modal="true" aria-labelledby="pdJudul" hidden>
@@ -1968,12 +1968,22 @@ function kanonikDari(teks,daftar){
   var n=normTeks(t),c=daftar.filter(function(d){return normTeks(d)===n})[0];
   return c||t;
 }
+function kunciSimpanan(){
+  /* kunci mapel|bab yang tersimpan dari referensi dan bank TP, supaya muncul di pilihan meski belum ada nilai */
+  var k=[];
+  [store.get('refBab',{}),store.get('tpBab',{})].forEach(function(b){Object.keys(b||{}).forEach(function(x){if(x.indexOf('|')>0)k.push(x)})});
+  return k;
+}
 function daftarMapel(){
-  return rkUnik(hasil.map(mapelDari).filter(function(m){return m!=='(tanpa mapel)'}));
+  var a=hasil.map(mapelDari).filter(function(m){return m!=='(tanpa mapel)'});
+  kunciSimpanan().forEach(function(x){a.push(x.split('|')[0])});
+  return rkUnik(a);
 }
 function daftarBab(mapel){
   var m=kanonikDari(mapel,daftarMapel());
-  return rkUnik(hasil.filter(function(o){return mapelDari(o)===m}).map(babDari).filter(function(b){return b!=='(tanpa bab)'}));
+  var a=hasil.filter(function(o){return mapelDari(o)===m}).map(babDari).filter(function(b){return b!=='(tanpa bab)'});
+  kunciSimpanan().forEach(function(x){var pa=x.split('|');if(pa[0]===m&&pa[1])a.push(pa[1])});
+  return rkUnik(a);
 }
 var mapelBaruAktif=false,babBaruAktif=false;
 function opsiDropdown(daftar,kosong,baru){
