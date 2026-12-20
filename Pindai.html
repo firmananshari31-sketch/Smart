@@ -335,7 +335,7 @@ nav button.nav-sembunyi{display:flex}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#38e1ff"/></linearGradient><linearGradient id="gAmber" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fbbf24"/></linearGradient><filter id="fGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
-<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>INTELLIGENT GRADING ASSISTANT</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v210</span></div></header>
+<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>INTELLIGENT GRADING ASSISTANT</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v212</span></div></header>
 <button id="hdrPita" type="button" aria-label="Tampilkan header" title="Tampilkan header">▾ header</button>
 <div id="menuTema" class="menu-tema" role="menu" hidden><button type="button" role="menuitemradio" data-tema="neon" data-neon="cyan">✨ Neon Biru</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="ungu">✨ Neon Ungu</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="hijau">✨ Neon Hijau</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="merah">✨ Neon Merah</button><button type="button" role="menuitemradio" data-tema="light">☀ Terang</button><button type="button" role="menuitemradio" data-tema="dark">🌙 Gelap</button></div>
 <div id="panduan" class="pd" role="dialog" aria-modal="true" aria-labelledby="pdJudul" hidden>
@@ -549,7 +549,7 @@ nav button.nav-sembunyi{display:flex}
     <div id="tpBankBox" class="card" style="margin-top:8px" hidden></div>
     <select id="materiPilih" style="margin-top:8px"></select>
     <input type="text" id="materi" placeholder="Tulis materi baru, contoh: Fotosintesis" style="margin-top:8px" hidden>
-    <textarea id="tp" rows="2" placeholder="Tujuan pembelajaran (opsional), contoh: Siswa dapat menjelaskan proses fotosintesis." style="margin-top:8px"></textarea>
+    <textarea id="tp" rows="2" placeholder="Tujuan pembelajaran (opsional), contoh: Siswa dapat menjelaskan proses fotosintesis." style="margin-top:8px"></textarea><div id="tpSumber" class="hint" style="margin-top:4px"></div>
     <datalist id="dlMapel"></datalist><datalist id="dlBab"></datalist>
     <input type="hidden" id="label">
     <p class="hint" id="labelHint"></p>
@@ -858,6 +858,7 @@ nav button.nav-sembunyi{display:flex}
     <div class="msg" id="lbMsg"></div>
   </div>
   <div id="lbDaftar"></div>
+  <div id="lbRef"></div>
 </section>
 <section id="tab-nilaiakhir" class="tab">
   <div class="card">
@@ -2002,6 +2003,21 @@ function isiDaftarLabel(){
   else if(babBaruAktif||bIn||!bDaftar.length){bSel.value='__baru__';$('#bab').hidden=false}
   else{bSel.value='';$('#bab').hidden=true}
 }
+function tpSumber(){
+  var t=String(($('#tp')&&$('#tp').value)||'').trim(),d=store.get('labelDetail',null)||{};
+  var ada=!!(d.mapel&&d.bab),mb=ada?d.mapel+'|'+d.bab:'';
+  var bank=mb?((store.get('tpBab',{})||{})[mb]||[]):[];
+  var ref=ada?refCari(d.mapel,d.bab):null;
+  var refTeks=ref?(ref.tp||[]).map(function(x){return x.kode+'. '+x.teks}).join('\n'):'';
+  if(t){
+    if(ref&&t===refTeks)return 'Sumber TP: referensi bab (dari unggahan modul atau soal).';
+    if(bank.length&&t===bank.join('\n'))return 'Sumber TP: bank TP bab (sudah disimpan).';
+    return 'Sumber TP: diisi langsung di kotak TP ini.';
+  }
+  if(ref)return 'Kotak TP kosong. Saat menilai, TP dipakai dari referensi bab.';
+  if(bank.length)return 'Kotak TP kosong. Tekan "Ambil TP bab" untuk memakai bank TP bab.';
+  return 'Belum ada TP untuk bab ini.';
+}
 function updateLabel(){
   sudahSinkron={};
   if(typeof updateFltBar==='function')updateFltBar();
@@ -2017,6 +2033,7 @@ function updateLabel(){
   store.set('label',v);
   store.set('labelDetail',d);
   if(d.kelas&&d.mapel&&d.bab&&!labelKetik)catatLabel(v);
+  if($('#tpSumber'))$('#tpSumber').textContent=tpSumber();
   $('#labelHint').textContent=v?'Label: '+v:'Isi kelas dan mapel agar hasil mudah dikenali.';
 }
 var labelKetik=false;
@@ -2160,6 +2177,7 @@ function renderLabel(){
     var L=r.getAttribute('data-l');
     if(terbuka[L]){var bx=r.querySelector('.lbMateriBox');bx.innerHTML=materiHTML(L);bx.hidden=false}
   });
+  renderRefLabel();
 }
 function materiLabel(L){
   var p=pisahLabel(L),mb=p.mapel+'|'+p.bab,set={};
@@ -2198,6 +2216,30 @@ function hapusMateriLabel(L,x,beserta){
   undoTimer=setTimeout(function(){$('#undoBar').hidden=true;undoSnapLabel=null},10000);
   segarkanLabel();
 }
+function renderRefLabel(){
+  var el=$('#lbRef');if(!el)return;
+  var keys={};
+  [store.get('refBab',{}),store.get('tpBab',{})].forEach(function(b,i){
+    Object.keys(b||{}).forEach(function(k){
+      if(k.indexOf('|')<=0)return;
+      keys[k]=keys[k]||{ref:0,tp:0};
+      if(i===0)keys[k].ref=1;else keys[k].tp=(b[k]||[]).length;
+    });
+  });
+  var ks=Object.keys(keys).sort();
+  if(!ks.length){el.innerHTML='';return}
+  el.innerHTML='<div class="card" style="margin-top:12px"><b>Mapel dan bab dari referensi</b><div class="small" style="margin:4px 0 8px">Entri ini ikut muncul di pilihan mapel dan bab. Hapus yang salah atau tidak dipakai. Nilai siswa tidak ikut terhapus.</div>'+ks.map(function(k){
+    var pa=k.split('|');
+    return '<div class="lbRefBaris" data-k="'+esc(k)+'" style="padding:8px 0;border-top:1px solid rgba(128,128,128,.3)"><b>'+esc(pa[0])+' · '+esc(pa[1])+'</b><div class="small">'+(keys[k].ref?'Referensi tersimpan':'Tanpa referensi')+' · TP: '+keys[k].tp+'</div><div class="row" style="margin-top:6px"><button type="button" class="lbRefHapus">Hapus</button></div></div>';
+  }).join('')+'</div>';
+}
+$('#lbRef').addEventListener('click',function(e){
+  var b=e.target.closest('.lbRefHapus');if(!b)return;
+  var k=b.closest('.lbRefBaris').getAttribute('data-k'),pa=k.split('|');
+  if(!confirm('Hapus referensi dan TP tersimpan untuk '+pa[0]+' · '+pa[1]+'? Nilai siswa tidak terhapus.'))return;
+  ['refBab','tpBab'].forEach(function(n){var d=store.get(n,{})||{};delete d[k];store.set(n,d)});
+  segarkanLabel();
+});
 function segarkanLabel(){
   isiDaftarLabel();isiDaftarMateri();
   if(typeof isiGabung==='function')isiGabung();
