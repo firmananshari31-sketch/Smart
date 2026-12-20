@@ -335,7 +335,7 @@ nav button.nav-sembunyi{display:flex}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#38e1ff"/></linearGradient><linearGradient id="gAmber" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fbbf24"/></linearGradient><filter id="fGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
-<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>INTELLIGENT GRADING ASSISTANT</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v206</span></div></header>
+<header><img class="logo" id="logo" alt="Logo SDIT Qardhan Hasana"><div class="htxt"><h1>INTELLIGENT GRADING ASSISTANT</h1><div class="sub">SDIT Qardhan Hasana</div></div><div class="hbtns"><button id="btnTema" type="button" aria-label="Pilih tampilan" aria-haspopup="true" aria-expanded="false" title="Pilih tampilan">🎨</button><button id="btnBantuan" class="btn-panduan" type="button" aria-label="Panduan dan cara cepat" title="Panduan dan cara cepat">📖 Panduan</button><span class="badge">v209</span></div></header>
 <button id="hdrPita" type="button" aria-label="Tampilkan header" title="Tampilkan header">▾ header</button>
 <div id="menuTema" class="menu-tema" role="menu" hidden><button type="button" role="menuitemradio" data-tema="neon" data-neon="cyan">✨ Neon Biru</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="ungu">✨ Neon Ungu</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="hijau">✨ Neon Hijau</button><button type="button" role="menuitemradio" data-tema="neon" data-neon="merah">✨ Neon Merah</button><button type="button" role="menuitemradio" data-tema="light">☀ Terang</button><button type="button" role="menuitemradio" data-tema="dark">🌙 Gelap</button></div>
 <div id="panduan" class="pd" role="dialog" aria-modal="true" aria-labelledby="pdJudul" hidden>
@@ -454,7 +454,7 @@ nav button.nav-sembunyi{display:flex}
 </details>
 <details><summary>Data apa yang dikirim ke AI</summary>
 <ul>
-<li>Foto lembar jawaban, kunci, dan rubrik dikirim saat penilaian. Modul atau soal referensi dikirim ke AI saat diekstrak, dan hasilnya ditinjau sebelum disimpan. Foto tulisan Arab di menu Hafalan juga dikirim saat dipindai.</li>
+<li>Foto lembar jawaban, kunci, dan rubrik dikirim saat penilaian. Modul atau soal referensi dikirim ke AI saat diekstrak, dan hasilnya ditinjau sebelum disimpan. Saat menilai, referensi bab dicocokkan dengan label meskipun penulisan nama bab sedikit berbeda, misalnya huruf besar atau tanda baca. Foto tulisan Arab di menu Hafalan juga dikirim saat dipindai.</li>
 <li>Di Ruang AI hanya data yang dicentang yang dikirim, termasuk nama siswa, nilai, dan presensi bila dipilih.</li>
 <li>Pada soal remedial, nama siswa tidak dikirim.</li>
 <li>API key hanya dipakai browser Bapak/Ibu untuk menghubungi Anthropic, tidak ikut ke AI dan tidak ikut cadangan.</li>
@@ -2006,12 +2006,14 @@ function updateLabel(){
   if($('#hdrCtx'))$('#hdrCtx').textContent=ctx||'Belum ada kelas dan mapel';
   store.set('label',v);
   store.set('labelDetail',d);
-  if(d.kelas&&d.mapel&&d.bab)catatLabel(v);
+  if(d.kelas&&d.mapel&&d.bab&&!labelKetik)catatLabel(v);
   $('#labelHint').textContent=v?'Label: '+v:'Isi kelas dan mapel agar hasil mudah dikenali.';
 }
+var labelKetik=false;
 ['#kelas','#rombel','#mapel','#bab','#tp'].forEach(function(s){
-  $(s).addEventListener(s==='#kelas'||s==='#rombel'?'change':'input',updateLabel);
+  $(s).addEventListener(s==='#kelas'||s==='#rombel'?'change':'input',function(ev){labelKetik=ev.type==='input';updateLabel();labelKetik=false});
 });
+$('#bab').addEventListener('change',function(){updateLabel()});
 /* Saat selesai mengetik, mapel dan bab disamakan dengan tulisan yang sudah ada */
 $('#mapel').addEventListener('change',function(){this.value=kanonikDari(this.value,daftarMapel());if(daftarMapel().indexOf(this.value)>=0)mapelBaruAktif=false;updateLabel()});
 $('#mapelPilih').addEventListener('change',function(){
@@ -3093,9 +3095,26 @@ function contohTeks(ra,noSoal){
   return '\n\nCONTOH PENILAIAN GURU (jawaban yang serupa harus diberi skor yang serupa):\n'+
     daftar.map(function(c){return '- Soal '+c.no+', tulisan "'+c.transkripsi+'" diberi skor '+c.skor+' dari '+c.skor_maks+'. Alasan guru: '+c.alasan}).join('\n');
 }
+function refNorm(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'')}
+function refCari(mapel,bab){
+  var r=store.get('refBab',{})||{},k=mapel+'|'+bab;
+  if(r[k])return r[k];
+  var m=refNorm(mapel),b1=refNorm(bab),b2=refNorm(String(bab).replace(/^\s*bab\.?\s*\d+\s*[-:.]?\s*/i,''));
+  for(var x in r){var pa=x.split('|');if(refNorm(pa[0])!==m)continue;var rb=refNorm(pa[1]);if(rb===b1||(b2&&rb===b2))return r[x]}
+  return null;
+}
 function tpTeks(){
-  var tp=(store.get('labelDetail',null)||{}).tp||'';
-  return tp?'\n\nTUJUAN PEMBELAJARAN:\n'+tp:'';
+  var d=store.get('labelDetail',null)||{};
+  var ref=(d.mapel&&d.bab)?refCari(d.mapel,d.bab):null;
+  var tp=d.tp||'';
+  if(!tp&&ref)tp=(ref.tp||[]).map(function(x){return x.kode+'. '+x.teks}).join('\n');
+  var out=tp?'\n\nTUJUAN PEMBELAJARAN:\n'+tp:'';
+  if(ref){
+    if(ref.ringkasan)out+='\n\nRINGKASAN MATERI (referensi guru; pakai untuk menilai jawaban yang benar tetapi berbeda kata dengan kunci):\n'+String(ref.ringkasan).slice(0,1500);
+    var peta=Object.keys(ref.peta||{}).map(function(no){return 'soal '+no+' terkait '+ref.peta[no].tp+' ('+ref.peta[no].level+')'});
+    if(peta.length)out+='\n\nPEMETAAN SOAL KE TP:\n'+peta.join('\n');
+  }
+  return out;
 }
 /* Aturan catatan perbaikan dan tips per soal, dipakai saat memindai dan saat nilai ulang dengan kunci */
 var ATURAN_CATATAN='"perbaikan" adalah catatan perbaikan untuk orang tua dan siswa: sapaan Ananda, hangat, bahasa Indonesia sederhana tanpa istilah penilaian. Maksimal 3 kalimat dengan urutan: hal yang sudah benar, satu hal yang perlu diperbaiki, lalu satu langkah latihan yang konkret. Untuk hal yang perlu diperbaiki, pilih soal yang salah dengan bobot skor maksimal terbesar; jika bobotnya sama, pilih yang selisih skornya paling besar. WAJIB merujuk minimal satu nomor soal, misalnya Pada soal 3, ... Jika ada TUJUAN PEMBELAJARAN, kalimat PERTAMA menyebut TP itu secara singkat dan apakah sudah tercapai, lalu merujuk nomor soal sebagai bukti. Jangan menulis angka skor, doa, kutipan ayat atau hadits, dan jangan mengarang hal yang tidak didukung jawaban siswa. Jika semua jawaban penuh, tulis satu atau dua kalimat apresiasi yang merujuk TP atau nomor soal dan ajakan mempertahankan. '+
@@ -7124,6 +7143,29 @@ function kelompokTP(list){
     return {id:'K'+(i+1),tp:k,lines:lines,list:peta[k]};
   });
 }
+function refUntukList(list){
+  var keys={};
+  (list||[]).forEach(function(o){var d=pisahLabel(o.label);if(d.mapel&&d.bab)keys[d.mapel+'|'+d.bab]=[d.mapel,d.bab]});
+  var ks=Object.keys(keys);
+  if(ks.length!==1)return null;
+  return refCari(keys[ks[0]][0],keys[ks[0]][1]);
+}
+function petaDariRef(ref,grup){
+  var tpKe={};(ref.tp||[]).forEach(function(x){tpKe[x.kode]=x.teks});
+  var hasil={};
+  Object.keys(ref.peta||{}).forEach(function(no){
+    var kode=(ref.peta[no]||{}).tp;if(!tpKe[kode])return;
+    var teksNorm=rgNormTP(tpKe[kode]);
+    grup.forEach(function(g){g.lines.forEach(function(t,j){
+      var tn=rgNormTP(t);
+      if(!tn)return;
+      if(tn===teksNorm||(teksNorm.length>=20&&tn.indexOf(teksNorm)>=0)||(tn.length>=20&&teksNorm.indexOf(tn)>=0)){
+        var id=g.id+'-T'+(j+1);(hasil[id]=hasil[id]||[]).push(normNo(no));
+      }
+    })});
+  });
+  return Object.keys(hasil).map(function(id){return {tp:id,soal:hasil[id]}});
+}
 $('#anBuat').addEventListener('click',async function(){
   var key=kunciAn(),list=siswaAn($('#anKelas').value);
   if(!list.length){alert('Belum ada hasil untuk filter ini.');return}
@@ -7149,6 +7191,7 @@ $('#anBuat').addEventListener('click',async function(){
     var bagPeta=iA>=0?raw.slice(0,iA):'',bagAn=iA>=0?raw.slice(iA+9).trim():raw.replace(/PETA:[\s\S]*?(?=Kekuatan:|$)/i,'').trim();
     var mPeta=bagPeta.match(/\[[\s\S]*\]/),peta=[];
     try{peta=mPeta?JSON.parse(mPeta[0]):[]}catch(e){peta=[]}
+    var refA=refUntukList(list);if(refA){var petaRef=petaDariRef(refA,grup);if(petaRef.length)peta=petaRef}
     var hasilTP=[];
     grup.forEach(function(g){
       var sg=statKM(g.list),persen={};
@@ -7164,6 +7207,7 @@ $('#anBuat').addEventListener('click',async function(){
       });
     });
     var blok=[];
+    if(refA)blok.push('Pemetaan soal memakai referensi bab dari guru.');
     if(hasilTP.length){
       var urut=hasilTP.slice().sort(function(a,b){return b.rata-a.rata});
       blok.push('Capaian per TP (dihitung dari hasil siswa):');
